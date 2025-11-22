@@ -1,3 +1,4 @@
+
 import { Header } from '@/components/header';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -8,7 +9,8 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Check } from 'lucide-react';
+import { Check, Package, GraduationCap } from 'lucide-react';
+import { Separator } from '@/components/ui/separator';
 
 const PricingCard = ({
   title,
@@ -61,6 +63,40 @@ const PricingCard = ({
   </Card>
 );
 
+const OneTimePurchaseCard = ({
+  title,
+  description,
+  price,
+  icon: Icon,
+}: {
+  title: string;
+  description: string;
+  price: string;
+  icon: React.ElementType;
+}) => (
+  <Card className="flex flex-col shadow-lg transition-transform duration-300 hover:scale-105">
+    <CardHeader>
+      <div className="flex items-center gap-4">
+        <Icon className="w-10 h-10 text-primary" />
+        <div>
+          <CardTitle className="text-xl">{title}</CardTitle>
+          <CardDescription>{description}</CardDescription>
+        </div>
+      </div>
+    </CardHeader>
+    <CardContent className="flex-grow">
+      {/* Additional content can go here if needed */}
+    </CardContent>
+    <CardFooter className="flex items-center justify-between mt-auto bg-muted/50 p-4">
+      <p className="text-2xl font-bold">{price}</p>
+      <Button>
+        <Package className="mr-2 h-4 w-4" />
+        Purchase
+      </Button>
+    </CardFooter>
+  </Card>
+);
+
 export default function ServicesPage() {
   return (
     <div className="flex flex-col w-full bg-background dark:bg-slate-950">
@@ -78,48 +114,79 @@ export default function ServicesPage() {
             </p>
           </div>
 
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            <PricingCard
-              title="The Forger"
-              description="For the individual creator and enthusiast."
-              price="$29"
-              period="/month"
-              features={[
-                'Secure User Workspaces',
-                'Visual Model Builder',
-                'Dataset Management',
-                'Access to Community Templates',
-                'Pay-As-You-Go Compute Credits',
-              ]}
-            />
-            <PricingCard
-              title="The Alchemist"
-              description="For the professional developer and small teams."
-              price="$99"
-              period="/month"
-              isPopular={true}
-              features={[
-                'All features from The Forger',
-                'Team Collaboration Tools',
-                'Advanced Model Analytics',
-                'Priority Access to New Architectures',
-                'Higher Compute Credit Rate',
-              ]}
-            />
-            <PricingCard
-              title="The Architect"
-              description="For enterprises requiring scale and support."
-              price="Custom"
-              period=""
-              features={[
-                'All features from The Alchemist',
-                'Private Cloud or On-Prem Deployment',
-                'Single Sign-On (SSO) Integration',
-                'Dedicated Support & Expert Workshops',
-                'Inference API Hosting & Audits',
-              ]}
-            />
+          <div className="mb-16">
+            <h2 className="text-3xl font-bold tracking-tight text-center mb-8">
+              Subscription Tiers
+            </h2>
+            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+              <PricingCard
+                title="The Forger"
+                description="For the individual creator and enthusiast."
+                price="$29"
+                period="/month"
+                features={[
+                  'Secure User Workspaces',
+                  'Visual Model Builder',
+                  'Dataset Management',
+                  'Access to Community Templates',
+                  'Pay-As-You-Go Compute Credits',
+                ]}
+              />
+              <PricingCard
+                title="The Alchemist"
+                description="For the professional developer and small teams."
+                price="$99"
+                period="/month"
+                isPopular={true}
+                features={[
+                  'All features from The Forger',
+                  'Team Collaboration Tools',
+                  'Advanced Model Analytics',
+                  'Priority Access to New Architectures',
+                  'Higher Compute Credit Rate',
+                ]}
+              />
+              <PricingCard
+                title="The Architect"
+                description="For enterprises requiring scale and support."
+                price="Custom"
+                period=""
+                features={[
+                  'All features from The Alchemist',
+                  'Private Cloud or On-Prem Deployment',
+                  'Single Sign-On (SSO) Integration',
+                  'Dedicated Support & Expert Workshops',
+                  'Inference API Hosting & Audits',
+                ]}
+              />
+            </div>
           </div>
+
+          <Separator className="my-12" />
+
+          <div className="mb-12">
+            <h2 className="text-3xl font-bold tracking-tight text-center mb-8">
+              Workshops & Blueprints
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto text-center mb-8">
+              One-time purchases for focused, high-value educational content and practical code.
+            </p>
+            <div className="grid gap-8 md:grid-cols-1 lg:grid-cols-2 max-w-4xl mx-auto">
+              <OneTimePurchaseCard
+                title="JAXformer Builder Workshop"
+                description="A comprehensive module on building a production-ready Transformer architecture from scratch with JAX."
+                price="$99"
+                icon={GraduationCap}
+              />
+              <OneTimePurchaseCard
+                title="Agent Tool Forge Blueprint"
+                description="Blueprint and runnable code for creating intelligent, secure LLM Agents with function calling and security."
+                price="$79"
+                icon={GraduationCap}
+              />
+            </div>
+          </div>
+
         </div>
       </main>
     </div>
