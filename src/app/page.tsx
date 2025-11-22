@@ -12,27 +12,6 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { ArrowRight, Target } from 'lucide-react';
 
-function StageCard({
-  icon: Icon,
-  children,
-}: {
-  icon: React.ElementType;
-  children: React.ReactNode;
-}) {
-  return (
-    <Card className="border-dashed bg-muted">
-      <CardHeader className="flex flex-row items-center gap-4">
-        <div className="w-12 h-12 rounded-full flex-shrink-0 flex items-center justify-center bg-muted-foreground/10">
-          <Icon className="w-6 h-6 text-muted-foreground" />
-        </div>
-        <div>
-          <CardTitle className="text-lg">Coming Soon</CardTitle>
-        </div>
-      </CardHeader>
-      <CardContent>{children}</CardContent>
-    </Card>
-  );
-}
 
 export default function Home() {
   return (
@@ -52,28 +31,29 @@ export default function Home() {
 
           <Card className="p-6">
             <CardHeader>
-              <CardTitle>Stage 0: Define Goal & Data</CardTitle>
-              <CardDescription>
-                This is the most critical stage. It's about defining the core
-                business problem your agent will solve and outlining the
-                necessary data it needs to succeed.
-              </CardDescription>
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 rounded-lg flex-shrink-0 flex items-center justify-center bg-primary/10">
+                    <Target className="w-8 h-8 text-primary" />
+                </div>
+                <div>
+                    <CardTitle>Stage 0: Define Goal & Data</CardTitle>
+                    <CardDescription>
+                        This is the most critical stage. It's about defining the core
+                        business problem your agent will solve and outlining the
+                        necessary data it needs to succeed.
+                    </CardDescription>
+                </div>
+              </div>
             </CardHeader>
             <CardContent>
-              <StageCard icon={Target}>
-                <CardDescription>
-                  The Data Forge will allow you to connect to various data
-                  sources like databases and object storage, and define the
-                  specific problem your agent needs to address. The system will
-                  act as a consultant, helping you craft the perfect
-                  specification.
-                </CardDescription>
-                <p className="text-xs font-mono text-muted-foreground mt-4">
-                  [Connect to `PostgreSQL` database: `prod_db`]
-                  <br />
-                  [Set Goal: "Analyze customer sentiment from `reviews` table"]
+              <div className="border-dashed border rounded-lg p-6 text-center bg-muted/50">
+                <p className="text-muted-foreground">
+                    This is your mission briefing. Before forging the engine (JAX model) or the tools, you must define the objective. For example: "Analyze customer sentiment from our database" or "Summarize inbound support tickets."
                 </p>
-              </StageCard>
+                <p className="text-xs font-mono text-muted-foreground mt-4">
+                  [Set Goal: "Find qualified sales leads from public data sources"]
+                </p>
+              </div>
               <div className="mt-8 flex justify-center">
                 <Button asChild size="lg">
                   <Link href="/pipeline">
