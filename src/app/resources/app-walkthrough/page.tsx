@@ -33,10 +33,10 @@ export default function AppWalkthroughPage() {
           <div className="mb-8">
             <Badge variant="outline">App Walkthrough</Badge>
             <h1 className="mt-4 text-4xl font-bold tracking-tight md:text-5xl">
-              Using JAXformer
+              Using JAXforge
             </h1>
             <p className="mt-4 text-xl text-muted-foreground">
-              This guide walks you through the core components of the JAXformer application, showing you how to generate code, configure models, and save your work.
+              This guide walks you through the core components of the JAXforge application, showing you how to generate code, configure models, and save your work.
             </p>
           </div>
 
@@ -44,7 +44,7 @@ export default function AppWalkthroughPage() {
 
           <Section title="Core Components">
             <p>
-              The JAXformer application is designed to simulate and streamline the process of building a Transformer model. It is divided into several key components on the main page, each serving a specific purpose.
+              The JAXforge application is designed to simulate and streamline the process of building a Transformer model. It is divided into several key components on the main page, each serving a specific purpose.
             </p>
             <div className="mt-6 grid grid-cols-1 gap-6">
                 <FeatureCard 
@@ -67,7 +67,7 @@ export default function AppWalkthroughPage() {
 
           <Section title="Your Keys, Your Control">
              <p>
-              We believe in transparency and user control. JAXformer is designed so that you are always in charge of your own intellectual property and resources.
+              We believe in transparency and user control. JAXforge is designed so that you are always in charge of your own intellectual property and resources.
             </p>
             <div className="mt-6 space-y-4">
               <div className="flex items-start gap-4">
@@ -86,7 +86,7 @@ export default function AppWalkthroughPage() {
 
           <Section title="Saving and Loading Configurations">
              <p>
-              One of the most powerful features of JAXformer is its integration with Firebase to manage your work.
+              One of the most powerful features of JAXforge is its integration with Firebase to manage your work.
             </p>
             <div className="mt-6 space-y-4">
               <div className="flex items-start gap-4">

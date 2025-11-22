@@ -12,7 +12,7 @@ export function Header() {
           <Link href="/" className="flex items-center space-x-2">
             <Icons.jax className="h-6 w-6 text-primary" />
             <span className="font-bold text-xl font-headline text-foreground">
-              JAXformer
+              JAXforge
             </span>
           </Link>
         </div>

@@ -72,9 +72,9 @@ export default function PipelinePage() {
               <div className="space-y-6">
                 <Card className="p-6">
                   <CardHeader>
-                    <CardTitle>Stage 1: Forge JAX Model (JAXformer)</CardTitle>
+                    <CardTitle>Stage 1: Forge JAX Model (JAXforge)</CardTitle>
                     <CardDescription>
-                      This is the JAXformer. Generate high-performance JAX/FLAX
+                      This is the JAXforge. Generate high-performance JAX/FLAX
                       code, configure hyperparameters, and understand the model
                       architecture.
                     </CardDescription>

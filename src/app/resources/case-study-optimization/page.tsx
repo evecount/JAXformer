@@ -36,7 +36,7 @@ export default function CaseStudyOptimizationPage() {
               Optimizing a Transformer for a Niche Task
             </h1>
             <p className="mt-4 text-xl text-muted-foreground">
-              A practical, step-by-step example of using JAXformer to build and fine-tune a model for a specialized problem: analyzing legal documents.
+              A practical, step-by-step example of using JAXforge to build and fine-tune a model for a specialized problem: analyzing legal documents.
             </p>
           </div>
 
@@ -53,7 +53,7 @@ export default function CaseStudyOptimizationPage() {
             </Card>
           </Section>
 
-          <Section title="Step-by-Step with JAXformer">
+          <Section title="Step-by-Step with JAXforge">
             <div className="space-y-6">
               <StepCard 
                 icon={<FileText className="w-8 h-8 text-accent"/>}

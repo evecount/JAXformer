@@ -1,10 +1,10 @@
 # Idea: AI Image Analysis Platform with a Centralized Tool Server
 
-This document captures a brainstorming idea for a potential spin-off or new feature set for the JAXformer platform.
+This document captures a brainstorming idea for a potential spin-off or new feature set for the JAXforge platform.
 
 ## Core Concept
 
-Create a new application or a dedicated section within JAXformer focused on **AI Image Analysis**.
+Create a new application or a dedicated section within JAXforge focused on **AI Image Analysis**.
 
 The central premise is to build a system where users can create and register "tools" (as declared functions) that perform specific image analysis tasks. This promotes the creation of purpose-built, reusable components.
 

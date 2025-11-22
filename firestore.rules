@@ -1,5 +1,5 @@
 /**
- * This ruleset enforces a strict, user-centric security model for the JAXformer application.
+ * This ruleset enforces a strict, user-centric security model for the JAXforge application.
  *
  * Core Philosophy:
  * The security model is built on two primary principles: strict user ownership for private

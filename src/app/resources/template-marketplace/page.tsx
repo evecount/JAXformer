@@ -24,7 +24,7 @@ export default function TemplateMarketplacePage() {
               The Marketplace: Build the Path Forward
             </h1>
             <p className="mt-4 text-xl text-muted-foreground">
-              The JAXformer platform isn't just a tool—it's a community. Our marketplace is where you share your expertise, contribute to the ecosystem, and provide the building blocks for the next generation of AI agents.
+              The JAXforge platform isn't just a tool—it's a community. Our marketplace is where you share your expertise, contribute to the ecosystem, and provide the building blocks for the next generation of AI agents.
             </p>
           </div>
 

@@ -24,7 +24,7 @@ export default function DeployingJaxModelPage() {
               From Concept to API: Deploying Your JAX Model
             </h1>
             <p className="mt-4 text-xl text-muted-foreground">
-              Bridge the gap between building a model in JAXformer and using it in a real-world application. This guide demystifies deployment.
+              Bridge the gap between building a model in JAXforge and using it in a real-world application. This guide demystifies deployment.
             </p>
           </div>
 
@@ -36,7 +36,7 @@ export default function DeployingJaxModelPage() {
             </p>
           </Section>
 
-          <Section title="JAXformer's Simplified Workflow">
+          <Section title="JAXforge's Simplified Workflow">
             <p>
               Our platform is designed to make this last step as seamless as the first. We handle the heavy lifting so you can focus on what matters: your model's logic.
             </p>
@@ -62,10 +62,10 @@ export default function DeployingJaxModelPage() {
            <Section title="The Path to Production">
             <Card className="bg-muted/30">
                 <CardHeader>
-                    <CardTitle className="flex items-center gap-2 text-xl"><Rocket className="w-8 h-8 text-chart-3" />Your Journey with JAXformer</CardTitle>
+                    <CardTitle className="flex items-center gap-2 text-xl"><Rocket className="w-8 h-8 text-chart-3" />Your Journey with JAXforge</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4 text-muted-foreground">
-                    <p>1. <span className="font-semibold">Build & Train:</span> Use the JAXformer UI to generate and refine your model architecture.</p>
+                    <p>1. <span className="font-semibold">Build & Train:</span> Use the JAXforge UI to generate and refine your model architecture.</p>
                     <p>2. <span className="font-semibold">Save & Version:</span> Store your model configurations and training artifacts securely in your workspace.</p>
                     <p>3. <span className="font-semibold">Deploy:</span> With a single click, push your trained model to our managed inference service.</p>
                     <p>4. <span className="font-semibold">Integrate:</span> Use the provided API key to call your model from any application, website, or service.</p>

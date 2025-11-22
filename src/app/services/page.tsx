@@ -174,7 +174,7 @@ export default function ServicesPage() {
             </p>
             <div className="grid gap-8 md:grid-cols-1 lg:grid-cols-2 max-w-4xl mx-auto">
               <OneTimePurchaseCard
-                title="JAXformer Builder Workshop"
+                title="JAXforge Builder Workshop"
                 description="A comprehensive module on building a production-ready Transformer architecture from scratch with JAX."
                 price="$99"
                 icon={GraduationCap}

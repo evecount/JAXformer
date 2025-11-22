@@ -17,7 +17,7 @@ const fontCode = Source_Code_Pro({
 });
 
 export const metadata: Metadata = {
-  title: 'JAXformer',
+  title: 'JAXforge',
   description: 'Build a transformer LLM from scratch using JAX',
 };
 

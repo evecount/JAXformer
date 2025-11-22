@@ -31,7 +31,7 @@ export function Footer() {
             <Link href="/" className="flex items-center space-x-2">
               <Icons.jax className="h-6 w-6 text-primary" />
               <span className="font-bold text-xl">
-                JAXformer
+                JAXforge
               </span>
             </Link>
             <p className="text-sm text-muted-foreground">
@@ -83,7 +83,7 @@ export function Footer() {
 
         </div>
         <div className="mt-8 border-t pt-4 text-center text-xs text-muted-foreground">
-            &copy; {new Date().getFullYear()} JAXformer. All rights reserved.
+            &copy; {new Date().getFullYear()} JAXforge. All rights reserved.
         </div>
       </div>
     </footer>
