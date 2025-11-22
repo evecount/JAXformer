@@ -29,6 +29,12 @@ export function Header() {
           >
             Resources
           </Link>
+          <Link
+            href="/marketplace"
+            className="text-foreground/60 transition-colors hover:text-foreground/80"
+          >
+            Marketplace
+          </Link>
         </nav>
         <div className="flex flex-1 items-center justify-end space-x-4">
           <AuthStatus />
