@@ -134,13 +134,54 @@
         "creatorId": {
           "type": "string",
           "description": "Reference to UserProfile. (Relationship: UserProfile 1:N Template)"
+        },
+        "timeSaved": {
+            "type": "string",
+            "description": "Estimated time saved by using the template, e.g., '20+ hours'."
         }
       },
       "required": [
         "id",
         "name",
         "jaxCode",
-        "creatorId"
+        "creatorId",
+        "price"
+      ]
+    },
+    "TemplatePurchase": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "TemplatePurchase",
+      "type": "object",
+      "description": "Represents a record of a user purchasing a template.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the purchase record."
+        },
+        "userId": {
+          "type": "string",
+          "description": "The ID of the user who made the purchase."
+        },
+        "templateId": {
+          "type": "string",
+          "description": "The ID of the template that was purchased."
+        },
+        "purchaseDate": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The timestamp of when the purchase was made."
+        },
+        "purchasePrice": {
+          "type": "number",
+          "description": "The price of the template at the time of purchase."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "templateId",
+        "purchaseDate",
+        "purchasePrice"
       ]
     }
   },
@@ -227,8 +268,28 @@
             }
           ]
         }
+      },
+      {
+        "path": "/users/{userId}/purchasedTemplates/{purchaseId}",
+        "definition": {
+          "entityName": "TemplatePurchase",
+          "schema": {
+            "$ref": "#/backend/entities/TemplatePurchase"
+          },
+          "description": "Stores records of templates a user has purchased. Path-based ownership ensures privacy.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "purchaseId",
+              "description": "The unique identifier for the purchase record."
+            }
+          ]
+        }
       }
     ],
-    "reasoning": "The Firestore structure is designed to ensure authorization independence, clarity, and scalability for the JAXformer application. We leverage path-based ownership for user-related data and a membership map approach for collaborative data (if any collaborative features are added later). Denormalization is used to avoid `get()` calls in security rules, promoting atomic operations and simplifying debugging.\n\n1.  **User Profiles:** User profiles are stored in `/users/{userId}`. This path-based ownership makes securing user-specific data straightforward.\n2.  **LLM Configurations:** LLM configurations are stored in `/users/{userId}/llmConfigurations/{llmConfigurationId}`.  This continues the path-based ownership pattern, ensuring only the user can access their configurations.\n3.  **Training Jobs:** Training jobs are stored in `/users/{userId}/llmConfigurations/{llmConfigurationId}/trainingJobs/{trainingJobId}`. This nested structure maintains the ownership hierarchy, simplifying security rules for training job access.\n4. **Templates:** Templates are stored in `/templates/{templateId}`. Every template document includes the `creatorId` field, creating authorization independence.\n\n**Authorization Independence and Denormalization:**\nAuthorization independence is achieved primarily through path-based ownership for user-specific data.  The `LLMConfiguration` and `TrainingJob` subcollections inherit authorization context from the parent `user`. The `Template` collection denormalizes the `creatorId` to allow easy validation of ownership. If collaborative features were added later, the `Template` document could also include a `members` map with user IDs and their roles, enabling collaborative access without needing `get()` calls in rules.\n\n**QAPs (Rules are not Filters):**\nThe structure supports secure list operations because each collection is structurally segregated based on ownership and access requirements.  Listing LLM configurations for a user is done via a collection group query on `/users/{userId}/llmConfigurations`. Listing Templates is secured via rules that check the user is authorized to read the template.\n"
+    "reasoning": "The Firestore structure is designed to ensure authorization independence, clarity, and scalability for the JAXformer application. We leverage path-based ownership for user-related data and a membership map approach for collaborative data (if any collaborative features are added later). Denormalization is used to avoid `get()` calls in security rules, promoting atomic operations and simplifying debugging.\n\n1.  **User Profiles:** User profiles are stored in `/users/{userId}`. This path-based ownership makes securing user-specific data straightforward.\n2.  **LLM Configurations:** LLM configurations are stored in `/users/{userId}/llmConfigurations/{llmConfigurationId}`.  This continues the path-based ownership pattern, ensuring only the user can access their configurations.\n3.  **Training Jobs:** Training jobs are stored in `/users/{userId}/llmConfigurations/{llmConfigurationId}/trainingJobs/{trainingJobId}`. This nested structure maintains the ownership hierarchy, simplifying security rules for training job access.\n4. **Templates:** Templates are stored in `/templates/{templateId}`. Every template document includes the `creatorId` field, creating authorization independence.\n5. **Template Purchases**: Records of purchases are stored under a user's private space at `/users/{userId}/purchasedTemplates/{purchaseId}` to ensure privacy.\n\n**Authorization Independence and Denormalization:**\nAuthorization independence is achieved primarily through path-based ownership for user-specific data.  The `LLMConfiguration` and `TrainingJob` subcollections inherit authorization context from the parent `user`. The `Template` collection denormalizes the `creatorId` to allow easy validation of ownership. If collaborative features were added later, the `Template` document could also include a `members` map with user IDs and their roles, enabling collaborative access without needing `get()` calls in rules.\n\n**QAPs (Rules are not Filters):**\nThe structure supports secure list operations because each collection is structurally segregated based on ownership and access requirements.  Listing LLM configurations for a user is done via a collection group query on `/users/{userId}/llmConfigurations`. Listing Templates is secured via rules that check the user is authorized to read the template.\n"
   }
 }
