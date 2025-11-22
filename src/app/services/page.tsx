@@ -10,7 +10,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Check, Package, GraduationCap } from 'lucide-react';
+import { Check, Package, GraduationCap, Zap, Sparkles } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 
 const PricingCard = ({
@@ -70,33 +70,32 @@ const OneTimePurchaseCard = ({
   price,
   icon: Icon,
 }: {
-  title: string;
-  description: string;
-  price: string;
-  icon: React.ElementType;
+  title:string;
+  description:string;
+  price:string;
+  icon: React.ElementType
 }) => (
-  <Card className="flex flex-col shadow-lg transition-transform duration-300 hover:scale-105">
-    <CardHeader>
-      <div className="flex items-center gap-4">
-        <Icon className="w-10 h-10 text-primary" />
-        <div>
-          <CardTitle className="text-xl">{title}</CardTitle>
-          <CardDescription>{description}</CardDescription>
+    <Card className="flex flex-col shadow-lg transition-transform duration-300 hover:scale-105">
+        <CardHeader>
+        <div className="flex items-start gap-4">
+            <div className="flex-shrink-0 w-12 h-12 rounded-lg flex items-center justify-center bg-primary/10">
+                <Icon className="w-8 h-8 text-primary" />
+            </div>
+            <div>
+                <CardTitle className="text-xl">{title}</CardTitle>
+                <CardDescription>{description}</CardDescription>
+            </div>
         </div>
-      </div>
-    </CardHeader>
-    <CardContent className="flex-grow">
-      {/* Additional content can go here if needed */}
-    </CardContent>
-    <CardFooter className="flex items-center justify-between mt-auto bg-muted/50 p-4">
-      <p className="text-2xl font-bold">{price}</p>
-      <Button>
-        <Package className="mr-2 h-4 w-4" />
-        Purchase
-      </Button>
-    </CardFooter>
-  </Card>
-);
+        </CardHeader>
+        <CardFooter className="flex items-center justify-between mt-auto bg-muted/50 p-4">
+            <p className="text-2xl font-bold">{price}</p>
+            <Button>
+                <Package className="mr-2 h-4 w-4" />
+                Purchase
+            </Button>
+        </CardFooter>
+    </Card>
+)
 
 export default function ServicesPage() {
   return (
@@ -128,9 +127,8 @@ export default function ServicesPage() {
                 features={[
                   'Secure User Workspaces',
                   'Visual Model Builder',
-                  'Dataset Management',
                   'Access to Community Templates',
-                  'Pay-As-You-Go Compute Credits',
+                  '50 Compute Credits/Month',
                 ]}
               />
               <PricingCard
@@ -144,7 +142,7 @@ export default function ServicesPage() {
                   'Team Collaboration Tools',
                   'Advanced Model Analytics',
                   'Priority Access to New Architectures',
-                  'Higher Compute Credit Rate',
+                  '250 Compute Credits/Month',
                 ]}
               />
               <PricingCard
@@ -157,13 +155,39 @@ export default function ServicesPage() {
                   'Private Cloud or On-Prem Deployment',
                   'Single Sign-On (SSO) Integration',
                   'Dedicated Support & Expert Workshops',
-                  'Inference API Hosting & Audits',
+                  'Custom Compute Credit Allocation',
                 ]}
               />
             </div>
           </div>
 
-          <Separator className="my-12" />
+          <Separator className="my-16" />
+
+           <div className="mb-16">
+             <h2 className="text-3xl font-bold tracking-tight text-center mb-8">
+              One-Time Credit Packs
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto text-center mb-8">
+              Just need to run a single job or test a new tool? Purchase a one-time credit pack.
+            </p>
+            <div className="grid gap-8 md:grid-cols-2 max-w-2xl mx-auto">
+               <OneTimePurchaseCard
+                    title="Compute Credit Pack"
+                    description="A bundle of 100 credits for pay-as-you-go access to JAX training and tool execution."
+                    price="$19"
+                    icon={Zap}
+                />
+                 <OneTimePurchaseCard
+                    title="Top-up Pack"
+                    description="A larger bundle of 500 credits for more intensive, on-demand compute tasks."
+                    price="$79"
+                    icon={Sparkles}
+                />
+            </div>
+          </div>
+
+
+          <Separator className="my-16" />
 
           <div className="mb-12">
             <h2 className="text-3xl font-bold tracking-tight text-center mb-8">
@@ -193,5 +217,3 @@ export default function ServicesPage() {
     </div>
   );
 }
-
-    
