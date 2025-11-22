@@ -51,7 +51,7 @@
     "LLMConfiguration": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "LLMConfiguration",
-      "type": "object,
+      "type": "object",
       "description": "Represents a saved LLM configuration, including hyperparameters and model metadata.",
       "properties": {
         "id": {
