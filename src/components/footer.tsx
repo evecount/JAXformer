@@ -18,6 +18,7 @@ const mainLinks = [
     { href: '/services', title: 'Services' },
     { href: '/resources', title: 'Resources' },
     { href: '/marketplace', title: 'Marketplace' },
+    { href: '/ai-lab', title: 'AI Lab' },
 ]
 
 export function Footer() {
