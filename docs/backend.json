@@ -1,258 +1,83 @@
 {
   "entities": {
-    "UserProfile": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "UserProfile",
-      "type": "object",
-      "description": "Represents a user profile in the JAXforge application.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the user."
-        },
-        "email": {
-          "type": "string",
-          "description": "Email address of the user.",
-          "format": "email"
-        },
-        "subscriptionTier": {
-          "type": "string",
-          "description": "The user's subscription tier (e.g., basic, premium, enterprise)."
-        },
-        "roles": {
-          "type": "array",
-          "description": "An array of roles assigned to the user (e.g., 'admin', 'creator'). Used for authorization.",
-          "items": {
-            "type": "string"
-          }
-        },
-        "computeCredits": {
-          "type": "number",
-          "description": "Number of compute credits available for pay-as-you-go tasks."
-        },
-        "purchasedModules": {
-            "type": "array",
-            "description": "An array of one-time purchase identifiers (e.g., 'jax_workshop_access').",
-            "items": {
-                "type": "string"
-            }
-        },
-        "createdAt": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Timestamp when the user profile was created."
-        }
-      },
-      "required": [
-        "id",
-        "email"
-      ]
-    },
     "LLMConfiguration": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "LLMConfiguration",
       "type": "object",
-      "description": "Represents a saved LLM configuration, including hyperparameters and model metadata.",
+      "description": "Represents a saved LLM configuration.",
       "properties": {
         "id": {
           "type": "string",
           "description": "Unique identifier for the LLM configuration."
         },
-        "userId": {
-          "type": "string",
-          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N LLMConfiguration)"
-        },
         "name": {
           "type": "string",
           "description": "Name of the LLM configuration."
         },
-        "description": {
+        "taskDescription": {
           "type": "string",
-          "description": "Description of the LLM configuration."
+          "description": "Description of the task for which the LLM is configured."
         },
-        "hyperparameters": {
+        "modelType": {
           "type": "string",
-          "description": "JSON string containing LLM hyperparameters."
+          "description": "Type of LLM model (e.g., transformer)."
         },
-        "createdAt": {
-          "type": "string",
-          "description": "Timestamp of when the LLM configuration was created.",
-          "format": "date-time"
-        }
-      },
-      "required": [
-        "id",
-        "userId",
-        "name",
-        "hyperparameters",
-        "createdAt"
-      ]
-    },
-    "TrainingJob": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "TrainingJob",
-      "type": "object",
-      "description": "Represents a training job for an LLM model.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the training job."
-        },
-        "llmConfigurationId": {
-          "type": "string",
-          "description": "Reference to LLMConfiguration. (Relationship: LLMConfiguration 1:N TrainingJob)"
-        },
-        "status": {
-          "type": "string",
-          "description": "Status of the training job (e.g., running, completed, failed)."
-        },
-        "startTime": {
-          "type": "string",
-          "description": "Timestamp of when the training job started.",
-          "format": "date-time"
-        },
-        "endTime": {
-          "type": "string",
-          "description": "Timestamp of when the training job ended.",
-          "format": "date-time"
-        },
-        "computeCreditsUsed": {
+        "numLayers": {
           "type": "number",
-          "description": "Number of compute credits used for the training job."
-        }
-      },
-      "required": [
-        "id",
-        "llmConfigurationId",
-        "status",
-        "startTime"
-      ]
-    },
-    "Template": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Template",
-      "type": "object",
-      "description": "Represents a JAX code template for specific tasks.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the code template."
+          "description": "Number of layers in the LLM."
         },
-        "name": {
-          "type": "string",
-          "description": "Name of the template (e.g., Mixture-of-Experts JAX Template)."
-        },
-        "description": {
-          "type": "string",
-          "description": "Description of what the template does."
-        },
-        "jaxCode": {
-          "type": "string",
-          "description": "The actual JAX/FLAX code for the template."
-        },
-        "price": {
+        "dModel": {
           "type": "number",
-          "description": "Price of the template (if sold on a marketplace)."
+          "description": "Dimensionality of the model."
         },
-        "creatorId": {
+        "numHeads": {
+          "type": "number",
+          "description": "Number of attention heads."
+        },
+        "dff": {
+          "type": "number",
+          "description": "Dimensionality of the feed-forward network."
+        },
+        "dropoutRate": {
+          "type": "number",
+          "description": "Dropout rate."
+        },
+        "activationFunction": {
           "type": "string",
-          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N Template)"
+          "description": "Activation function used in the LLM."
         },
-        "timeSaved": {
-            "type": "string",
-            "description": "Estimated time saved by using the template, e.g., '20+ hours'."
+        "optimizer": {
+          "type": "string",
+          "description": "Optimization algorithm used for training."
+        },
+        "learningRate": {
+          "type": "number",
+          "description": "Learning rate for training."
+        },
+        "batchSize": {
+          "type": "number",
+          "description": "Batch size for training."
+        },
+        "epochs": {
+          "type": "number",
+          "description": "Number of training epochs."
         }
       },
       "required": [
         "id",
         "name",
-        "jaxCode",
-        "creatorId",
-        "price"
-      ]
-    },
-    "TemplatePurchase": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "TemplatePurchase",
-      "type": "object",
-      "description": "Represents a record of a user purchasing a template.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the purchase record."
-        },
-        "userId": {
-          "type": "string",
-          "description": "The ID of the user who made the purchase."
-        },
-        "templateId": {
-          "type": "string",
-          "description": "The ID of the template that was purchased."
-        },
-        "purchaseDate": {
-          "type": "string",
-          "format": "date-time",
-          "description": "The timestamp of when the purchase was made."
-        },
-        "purchasePrice": {
-          "type": "number",
-          "description": "The price of the template at the time of purchase."
-        }
-      },
-      "required": [
-        "id",
-        "userId",
-        "templateId",
-        "purchaseDate",
-        "purchasePrice"
-      ]
-    },
-    "CognitiveContext": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "CognitiveContext",
-      "type": "object",
-      "description": "Represents a single memory or strategic thought for the Cognitive Retrieval and Decay System.",
-      "properties": {
-        "content": {
-          "type": "string",
-          "description": "The main body of the thought or memory."
-        },
-        "tags": {
-          "type": "array",
-          "description": "Contextual tags for filtering and retrieval (e.g., 'JAX', 'Tooling').",
-          "items": {
-            "type": "string"
-          }
-        },
-        "salience": {
-          "type": "number",
-          "description": "A score from 0.0 to 1.0 indicating importance, used for boosting retrieval results."
-        },
-        "parentId": {
-          "type": "string",
-          "description": "An optional ID to link this thought to a parent entity, like a project or another thought."
-        },
-        "timestamp": {
-          "type": "string",
-          "format": "date-time",
-          "description": "Timestamp when the memory was created, used for decay logic."
-        },
-        "last_used": {
-          "type": "string",
-          "format": "date-time",
-          "description": "Timestamp of the last time this memory was retrieved, used for decay."
-        },
-        "engagement_score": {
-          "type": "number",
-          "description": "A score reflecting how often and recently this memory has been engaged with."
-        }
-      },
-      "required": [
-        "content",
-        "salience",
-        "timestamp",
-        "last_used",
-        "engagement_score"
+        "taskDescription",
+        "modelType",
+        "numLayers",
+        "dModel",
+        "numHeads",
+        "dff",
+        "dropoutRate",
+        "activationFunction",
+        "optimizer",
+        "learningRate",
+        "batchSize",
+        "epochs"
       ]
     }
   },
@@ -265,123 +90,26 @@
   "firestore": {
     "structure": [
       {
-        "path": "/users/{userId}",
-        "definition": {
-          "entityName": "UserProfile",
-          "schema": {
-            "$ref": "#/backend/entities/UserProfile"
-          },
-          "description": "Stores user profile data. Path-based ownership for simple security rules.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier for the user."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/users/{userId}/llmConfigurations/{llmConfigurationId}",
+        "path": "/users/{userId}/llm_configurations/{llmConfigurationId}",
         "definition": {
           "entityName": "LLMConfiguration",
           "schema": {
             "$ref": "#/backend/entities/LLMConfiguration"
           },
-          "description": "Stores LLM configurations for a user. Path-based ownership inherited from the user document.",
+          "description": "Stores LLM configurations owned by a specific user. The 'userId' parameter identifies the owner, enabling path-based access control.",
           "params": [
             {
               "name": "userId",
-              "description": "The unique identifier for the user."
+              "description": "The unique identifier of the user who owns the LLM configuration."
             },
             {
               "name": "llmConfigurationId",
-              "description": "The unique identifier for the LLM configuration."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/users/{userId}/llmConfigurations/{llmConfigurationId}/trainingJobs/{trainingJobId}",
-        "definition": {
-          "entityName": "TrainingJob",
-          "schema": {
-            "$ref": "#/backend/entities/TrainingJob"
-          },
-          "description": "Stores training jobs associated with an LLM configuration.  Path-based ownership inherited from parent documents.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier for the user."
-            },
-            {
-              "name": "llmConfigurationId",
-              "description": "The unique identifier for the LLM configuration."
-            },
-            {
-              "name": "trainingJobId",
-              "description": "The unique identifier for the training job."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/templates/{templateId}",
-        "definition": {
-          "entityName": "Template",
-          "schema": {
-            "$ref": "#/backend/entities/Template"
-          },
-          "description": "Stores JAX code templates. Includes denormalized 'creatorId' field for authorization independence.",
-          "params": [
-            {
-              "name": "templateId",
-              "description": "The unique identifier for the template."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/users/{userId}/templatePurchases/{purchaseId}",
-        "definition": {
-          "entityName": "TemplatePurchase",
-          "schema": {
-            "$ref": "#/backend/entities/TemplatePurchase"
-          },
-          "description": "Stores records of templates a user has purchased. Path-based ownership ensures privacy.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier for the user."
-            },
-            {
-              "name": "purchaseId",
-              "description": "The unique identifier for the purchase record."
-            }
-          ]
-        }
-      },
-       {
-        "path": "/users/{userId}/cognitive_context/{contextId}",
-        "definition": {
-          "entityName": "CognitiveContext",
-          "schema": {
-            "$ref": "#/backend/entities/CognitiveContext"
-          },
-          "description": "Stores individual memories for the Cognitive Retrieval and Decay System. Path-based ownership ensures privacy.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier for the user."
-            },
-            {
-              "name": "contextId",
-              "description": "The unique identifier for the cognitive context entry."
+              "description": "The unique identifier of the LLM configuration."
             }
           ]
         }
       }
     ],
-    "reasoning": "The Firestore structure is designed to ensure authorization independence, clarity, and scalability for the JAXforge application. We leverage path-based ownership for user-related data and a membership map approach for collaborative data (if any collaborative features are added later). Denormalization is used to avoid `get()` calls in security rules, promoting atomic operations and simplifying debugging.\n\n1.  **User Profiles:** User profiles are stored in `/users/{userId}`. This path-based ownership makes securing user-specific data straightforward.\n2.  **LLM Configurations:** LLM configurations are stored in `/users/{userId}/llmConfigurations/{llmConfigurationId}`.  This continues the path-based ownership pattern, ensuring only the user can access their configurations.\n3.  **Training Jobs:** Training jobs are stored in `/users/{userId}/llmConfigurations/{llmConfigurationId}/trainingJobs/{trainingJobId}`. This nested structure maintains the ownership hierarchy, simplifying security rules for training job access.\n4. **Templates:** Templates are stored in `/templates/{templateId}`. Every template document includes the `creatorId` field, creating authorization independence.\n5. **Template Purchases**: Records of purchases are stored under a user's private space at `/users/{userId}/templatePurchases/{purchaseId}` to ensure privacy.\n6. **Cognitive Context**: Stores individual memories for the Cognitive Retrieval and Decay System. Path-based ownership ensures privacy.\n\n**Authorization Independence and Denormalization:**\nAuthorization independence is achieved primarily through path-based ownership for user-specific data.  The `LLMConfiguration`, `TrainingJob`, and `CognitiveContext` subcollections inherit authorization context from the parent `user`. The `Template` collection denormalizes the `creatorId` to allow easy validation of ownership. If collaborative features were added later, the `Template` document could also include a `members` map with user IDs and their roles, enabling collaborative access without needing `get()` calls in rules.\n\n**QAPs (Rules are not Filters):**\nThe structure supports secure list operations because each collection is structurally segregated based on ownership and access requirements.  Listing LLM configurations for a user is done via a collection group query on `/users/{userId}/llmConfigurations`. Listing Templates is secured via rules that check the user is authorized to read the template.\n"
+    "reasoning": "The Firestore structure is designed to securely store and manage LLM configurations within the JAXformer application.  The primary focus is on user-owned LLM configurations, ensuring that each user can manage their own configurations independently.  Authorization Independence is achieved through path-based ownership, eliminating the need for complex `get()` calls in security rules. This allows atomic operations (transactions/batches) without compromising security. Segregation of user data ensures homogeneous security postures for all documents within a user's collection of configurations.  QAPs (Rules are not Filters) is supported by ensuring that listings can be performed securely within the scope of a user's configurations. Since there are no global roles or collaborative features in the user request, this design focuses on the private data use case, which simplifies the security model. Timestamps or denormalized data are omitted due to the lack of need in the user request."
   }
 }
-    
