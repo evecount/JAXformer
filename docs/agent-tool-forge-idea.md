@@ -8,12 +8,12 @@ The platform is divided into three main modules, creating a seamless workflow fr
 
 ### 1. Forge New Agent Tool
 
--   **User Input:** A user provides a high-level description of a task that a new tool should perform (e.g., "Calculate the net worth of a tech company based on its annual revenue").
+-   **User Input:** A user provides a high-level description of a task that a new tool should perform (e.g., "Calculate the net worth of a tech company based on its annual revenue"). This is the user-friendly "labeled data" that defines the tool's purpose.
 -   **AI-Powered Generation:** The system takes this description and uses a specialized LLM prompt to generate the necessary components for an agentic tool.
 
-### 2. Tool Blueprints (Schema and Execution)
+### 2. Tool Blueprints (The "Hyperplanes")
 
--   **Gemini Function Declaration (LLM Blueprint):** The system generates the precise JSON schema that the LLM needs to understand *when* and *how* to call the tool. This includes detailed descriptions for the function and its parameters.
+-   **Gemini Function Declaration (LLM Blueprint):** The system generates the precise JSON schema that the LLM needs to understand *when* and *how* to call the tool. This is the "hyperplane" or decision boundary that the agent uses. It includes detailed descriptions for the function and its parameters.
 -   **Tool Execution Code (Runnable JavaScript):** The system also generates the corresponding JavaScript function that actually performs the task. This code is designed to be safely executed in a sandboxed environment.
 
 ### 3. Live Agent Chat Playground
@@ -24,6 +24,6 @@ The platform is divided into three main modules, creating a seamless workflow fr
 
 ## Business & Strategic Value
 
--   **Empowerment:** This platform would empower users (from IT professionals to developers) to create sophisticated AI agents without needing to write complex tool-calling logic from scratch.
+-   **Empowerment:** This platform empowers users to create sophisticated AI agents without needing to understand the underlying complexity of function calling. They only need to define the "what," not the "how."
 -   **Rapid Prototyping:** It serves as an incredibly fast way to prototype, test, and refine agentic workflows.
--   **Marketplace Potential:** This concept could be the foundation for its own marketplace, where users can share, sell, and use pre-built "forged" tools for various domains. This creates a powerful community and a flywheel of innovation, similar to the JAXformer Template Marketplace but for agentic tools.
+-   **Marketplace Potential:** This concept could be the foundation for a marketplace where users can share and monetize pre-built "forged" tools, creating a powerful community and a flywheel of innovation.
