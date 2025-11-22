@@ -13,47 +13,68 @@ import {
   Dialog,
   DialogContent,
   DialogDescription,
+  DialogFooter,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Clock, ShoppingCart, Code } from 'lucide-react';
+import { Clock, ShoppingCart, Code, PlusCircle } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { useToast } from '@/hooks/use-toast';
+import { useFirestore, useUser } from '@/firebase';
+import { saveTemplate } from '@/services/template-service';
+import React from 'react';
 
 // Mocked data for templates
 const mockTemplates = [
-    {
-        id: 'moe-template',
-        name: 'Mixture-of-Experts (MoE) JAX Template',
-        creatorId: 'JAXformer Labs',
-        description: 'A highly optimized implementation of a Mixture-of-Experts layer in JAX/FLAX, perfect for scaling model capacity efficiently. Increase parameters without a proportional compute increase.',
-        price: 99,
-        timeSaved: '40+ hours',
-        jaxCode: `from flax import linen as nn
-# ... (Example implementation of MoE layer) ...`
-    },
-    {
-        id: 'rope-template',
-        name: 'RoPE Positional Encoding Module',
-        creatorId: 'Community Contributor',
-        description: 'Replace standard positional encodings with Rotary Positional Embeddings (RoPE) for better performance on long sequences. The new standard in many leading LLMs.',
-        price: 29,
-        timeSaved: '10+ hours',
-        jaxCode: `def apply_rotary_pos_emb(x, freqs):
-# ... (Example implementation of RoPE) ...`
-    },
-    {
-        id: 'tpu-attention-template',
-        name: 'TPU-Optimized Attention & SwiGLU FFN',
-        creatorId: 'Performance Gurus',
-        description: 'A custom multi-head attention and SwiGLU FFN block designed for maximum throughput on Google TPUs. A drop-in replacement for faster and more accurate model computation.',
-        price: 49,
-        timeSaved: '20+ hours',
-        jaxCode: `class OptimizedAttention(nn.Module):
-# ... (Example implementation of TPU-optimized attention) ...`
-    }
+  {
+    id: 'moe-template',
+    name: 'Mixture-of-Experts (MoE) JAX Template',
+    creatorId: 'JAXformer Labs',
+    description:
+      'A highly optimized implementation of a Mixture-of-Experts layer in JAX/FLAX, perfect for scaling model capacity efficiently. Increase parameters without a proportional compute increase.',
+    price: 99,
+    timeSaved: '40+ hours',
+    jaxCode: `from flax import linen as nn
+# ... (Example implementation of MoE layer) ...`,
+  },
+  {
+    id: 'rope-template',
+    name: 'RoPE Positional Encoding Module',
+    creatorId: 'Community Contributor',
+    description:
+      'Replace standard positional encodings with Rotary Positional Embeddings (RoPE) for better performance on long sequences. The new standard in many leading LLMs.',
+    price: 29,
+    timeSaved: '10+ hours',
+    jaxCode: `def apply_rotary_pos_emb(x, freqs):
+# ... (Example implementation of RoPE) ...`,
+  },
+  {
+    id: 'tpu-attention-template',
+    name: 'TPU-Optimized Attention & SwiGLU FFN',
+    creatorId: 'Performance Gurus',
+    description:
+      'A custom multi-head attention and SwiGLU FFN block designed for maximum throughput on Google TPUs. A drop-in replacement for faster and more accurate model computation.',
+    price: 49,
+    timeSaved: '20+ hours',
+    jaxCode: `class OptimizedAttention(nn.Module):
+# ... (Example implementation of TPU-optimized attention) ...`,
+  },
 ];
 
 function TemplateCard({ template }: { template: (typeof mockTemplates)[0] }) {
@@ -65,16 +86,16 @@ function TemplateCard({ template }: { template: (typeof mockTemplates)[0] }) {
             <div className="flex items-center justify-between">
               <CardTitle>{template.name}</CardTitle>
               {template.timeSaved && (
-                 <Badge
-                    variant="secondary"
-                    className="flex items-center gap-1.5"
-                  >
-                    <Clock className="h-3.5 w-3.5" />
-                    <div>
-                      <div className="text-xs -mb-1">Est. Time Saved</div>
-                      <div>{template.timeSaved}</div>
-                    </div>
-                  </Badge>
+                <Badge
+                  variant="secondary"
+                  className="flex items-center gap-1.5 text-xs"
+                >
+                  <Clock className="h-3.5 w-3.5" />
+                  <div className="text-right">
+                    <div className="-mb-1 font-normal">Est. Time Saved</div>
+                    <div className="font-bold">{template.timeSaved}</div>
+                  </div>
+                </Badge>
               )}
             </div>
             <CardDescription>by {template.creatorId}</CardDescription>
@@ -103,12 +124,16 @@ function TemplateCard({ template }: { template: (typeof mockTemplates)[0] }) {
         <div className="py-4 space-y-6">
           <div>
             <h3 className="font-semibold mb-2">Description</h3>
-            <p className="text-sm text-muted-foreground">{template.description}</p>
+            <p className="text-sm text-muted-foreground">
+              {template.description}
+            </p>
           </div>
           <div>
             <h3 className="font-semibold mb-2">Installation</h3>
             <pre className="code-block">
-              <code>{`# Add this to your dependencies\n'${template.name.toLowerCase().replace(/\s/g, '-')}'`}</code>
+              <code>{`# Add this to your dependencies\n'${template.name
+                .toLowerCase()
+                .replace(/\s/g, '-')}'`}</code>
             </pre>
           </div>
           <div>
@@ -123,25 +148,209 @@ function TemplateCard({ template }: { template: (typeof mockTemplates)[0] }) {
   );
 }
 
+const templateFormSchema = z.object({
+  name: z.string().min(10, 'Name must be at least 10 characters long.'),
+  description: z
+    .string()
+    .min(20, 'Description must be at least 20 characters long.'),
+  jaxCode: z.string().min(20, 'JAX code must be at least 20 characters long.'),
+  price: z.coerce.number().positive('Price must be a positive number.'),
+  timeSaved: z.string().optional(),
+});
+
+type TemplateFormValues = z.infer<typeof templateFormSchema>;
+
+function ContributeTemplateDialog() {
+  const [open, setOpen] = React.useState(false);
+  const { user, isUserLoading } = useUser();
+  const firestore = useFirestore();
+  const { toast } = useToast();
+
+  const form = useForm<TemplateFormValues>({
+    resolver: zodResolver(templateFormSchema),
+    defaultValues: {
+      name: '',
+      description: '',
+      jaxCode: '',
+      price: 0,
+      timeSaved: '',
+    },
+  });
+
+  const { isSubmitting } = form.formState;
+
+  async function onSubmit(values: TemplateFormValues) {
+    if (!user) {
+      toast({
+        variant: 'destructive',
+        title: 'Authentication Error',
+        description: 'You must be signed in to contribute a template.',
+      });
+      return;
+    }
+    try {
+      saveTemplate(firestore, user.uid, values);
+      toast({
+        title: 'Template Submitted!',
+        description:
+          'Thank you for your contribution. Your template is now in the marketplace.',
+      });
+      form.reset();
+      setOpen(false);
+    } catch (error) {
+      console.error('Error saving template:', error);
+      toast({
+        variant: 'destructive',
+        title: 'Submission Failed',
+        description:
+          'There was an error submitting your template. Please try again.',
+      });
+    }
+  }
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>
+        <Button>
+          <PlusCircle className="mr-2 h-4 w-4" />
+          Contribute Template
+        </Button>
+      </DialogTrigger>
+      <DialogContent className="sm:max-w-[625px]">
+        <DialogHeader>
+          <DialogTitle>Contribute a JAX Template</DialogTitle>
+          <DialogDescription>
+            Share your expertise with the community. Fill out the form below to
+            add your template to the marketplace.
+          </DialogDescription>
+        </DialogHeader>
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+            <FormField
+              control={form.control}
+              name="name"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Template Name</FormLabel>
+                  <FormControl>
+                    <Input
+                      placeholder="e.g., TPU-Optimized Attention"
+                      {...field}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="description"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Description</FormLabel>
+                  <FormControl>
+                    <Textarea
+                      placeholder="Describe what your template does and why it's valuable."
+                      className="resize-y"
+                      {...field}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="jaxCode"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>JAX/FLAX Code</FormLabel>
+                  <FormControl>
+                    <Textarea
+                      placeholder="Paste your full JAX/FLAX code snippet here."
+                      className="font-code min-h-[150px] resize-y"
+                      {...field}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <div className="grid grid-cols-2 gap-4">
+              <FormField
+                control={form.control}
+                name="price"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Price ($)</FormLabel>
+                    <FormControl>
+                      <Input type="number" placeholder="e.g., 49" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="timeSaved"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Est. Time Saved</FormLabel>
+                    <FormControl>
+                      <Input placeholder="e.g., 20+ hours" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+            <DialogFooter>
+              <Button
+                type="submit"
+                disabled={isSubmitting || !user}
+                className="w-full sm:w-auto"
+              >
+                {isSubmitting
+                  ? 'Submitting...'
+                  : 'Submit to Marketplace'}
+              </Button>
+            </DialogFooter>
+            {!user && !isUserLoading && (
+              <p className="text-xs text-center text-destructive">
+                Please sign in to contribute a template.
+              </p>
+            )}
+          </form>
+        </Form>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 export default function MarketplacePage() {
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <Header />
       <main className="flex-1 p-4 md:p-6 lg:p-8">
         <div className="container mx-auto">
-          <div className="mb-12 text-center">
-            <h1 className="text-4xl font-bold tracking-tight md:text-5xl">
-              Template Marketplace
-            </h1>
-            <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-              Accelerate your development with battle-tested JAX/FLAX code
-              templates from the community.
-            </p>
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-12 gap-4">
+            <div className="text-center md:text-left">
+              <h1 className="text-4xl font-bold tracking-tight md:text-5xl">
+                Template Marketplace
+              </h1>
+              <p className="mt-4 text-lg text-muted-foreground max-w-2xl">
+                Accelerate your development with battle-tested JAX/FLAX code
+                templates from the community.
+              </p>
+            </div>
+            <div className="flex-shrink-0 text-center md:text-right">
+              <ContributeTemplateDialog />
+            </div>
           </div>
 
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {mockTemplates.map((template) => (
-                <TemplateCard key={template.id} template={template} />
+              <TemplateCard key={template.id} template={template} />
             ))}
           </div>
         </div>

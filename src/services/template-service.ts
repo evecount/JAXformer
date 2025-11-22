@@ -16,12 +16,13 @@ export type Template = {
   jaxCode: string; // The actual code
   price: number;
   timeSaved?: string; // e.g., "20+ hours"
+  createdAt: any;
 };
 
 export function saveTemplate(
   db: Firestore,
   userId: string,
-  template: Omit<Template, 'id' | 'creatorId'>
+  template: Omit<Template, 'id' | 'creatorId' | 'createdAt'>
 ) {
   if (!userId) {
     throw new Error('User must be authenticated to save a template.');
