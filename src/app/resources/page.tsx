@@ -15,6 +15,12 @@ import { placeholderImages } from '@/lib/placeholder-images';
 
 const articles = [
   {
+    title: 'The "Why" Behind the Forge Pipeline',
+    description: "Understand the strategic purpose of each stage, from defining a goal to deploying a complete agent.",
+    href: '/resources/why-the-pipeline',
+    image: placeholderImages.find((p) => p.id === 'pipeline-thumb'),
+  },
+  {
     title: 'JAXformer App Walkthrough',
     description: 'Learn how to use the core features of the JAXformer application, from code generation to configuration management.',
     href: '/resources/app-walkthrough',

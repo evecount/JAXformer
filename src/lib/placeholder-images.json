@@ -1,6 +1,12 @@
 {
   "placeholderImages": [
     {
+      "id": "pipeline-thumb",
+      "description": "A flowchart or assembly line representing a multi-stage process.",
+      "imageUrl": "https://images.unsplash.com/photo-1542347582-8b443c75c879?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmbG93Y2hhcnR8ZW58MHx8fHwxNzczMDY1ODg4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "flowchart process"
+    },
+    {
       "id": "app-walkthrough-thumb",
       "description": "A user interacting with a futuristic digital interface or dashboard.",
       "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e28f81?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx1c2VyJTIwaW50ZXJmYWNlJTIwZGFzaGJvYXJkfGVufDB8fHx8MTc3MjQ1MDQxNXww&ixlib=rb-4.1.0&q=80&w=1080",

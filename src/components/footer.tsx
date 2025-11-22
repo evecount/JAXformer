@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Icons } from './icons';
 
 const resources = [
+  { href: '/resources/why-the-pipeline', title: 'The "Why" Behind the Pipeline' },
   { href: '/resources/app-walkthrough', title: 'App Walkthrough' },
   { href: '/resources/jax-concepts', title: 'JAX & Transformer Concepts' },
   { href: '/resources/jax-performance', title: 'JAX for Performance' },
