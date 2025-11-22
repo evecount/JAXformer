@@ -56,8 +56,8 @@ export default function Home() {
               </div>
               <div className="mt-8 flex justify-center">
                 <Button asChild size="lg">
-                  <Link href="/pipeline">
-                    Begin Forging in the Pipeline
+                  <Link href="/agent-zero">
+                    Begin Consultation
                     <ArrowRight className="ml-2" />
                   </Link>
                 </Button>
