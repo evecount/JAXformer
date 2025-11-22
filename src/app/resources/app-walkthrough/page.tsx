@@ -26,7 +26,7 @@ const FeatureCard = ({ icon, title, description }: { icon: React.ReactNode; titl
 
 export default function AppWalkthroughPage() {
   return (
-    <div className="flex flex-col min-h-screen bg-background">
+    <div className="flex flex-col w-full bg-background">
       <Header />
       <main className="flex-1 py-8 px-4 md:py-12 md:px-6">
         <article className="container mx-auto prose prose-invert max-w-4xl">

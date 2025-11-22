@@ -18,7 +18,7 @@ const FeatureListItem = ({ children }: { children: React.ReactNode }) => (
 
 export default function ServicesPage() {
   return (
-    <div className="flex flex-col min-h-screen bg-background dark:bg-slate-950">
+    <div className="flex flex-col w-full bg-background dark:bg-slate-950">
       <Header />
       <main className="flex-1 p-4 md:p-6 lg:p-8">
         <div className="container mx-auto">

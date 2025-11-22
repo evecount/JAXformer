@@ -4,6 +4,7 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
 import { FirebaseClientProvider } from '@/firebase';
+import { Footer } from '@/components/footer';
 
 const fontBody = Inter({
   subsets: ['latin'],
@@ -46,7 +47,12 @@ export default function RootLayout({
           fontCode.variable
         )}
       >
-        <FirebaseClientProvider>{children}</FirebaseClientProvider>
+        <FirebaseClientProvider>
+          <div className="flex flex-col min-h-screen">
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </div>
+        </FirebaseClientProvider>
         <Toaster />
       </body>
     </html>
