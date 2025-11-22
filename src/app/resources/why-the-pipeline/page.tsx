@@ -37,7 +37,7 @@ export default function WhyThePipelinePage() {
               The "Why" Behind the Forge Pipeline
             </h1>
             <p className="mt-4 text-xl text-muted-foreground">
-              JAXformer isn't just one tool; it's the first step in a complete journey. This guide explains the purpose of each stage in our agent creation pipeline.
+              JAXforge isn't just one tool; it's the first step in a complete journey. This guide explains the purpose of each stage in our agent creation pipeline.
             </p>
           </div>
 
@@ -56,7 +56,7 @@ export default function WhyThePipelinePage() {
                  <StageCard 
                     icon={<Cog className="w-10 h-10 text-chart-1"/>}
                     title="Stage 1: Forge JAX Model"
-                    description="This is the JAXformer. Once the goal is clear, you need an 'engine'. This stage forges the high-performance JAX/FLAX model code—the core computational block that will power your agent's intelligence."
+                    description="This is the JAXforge. Once the goal is clear, you need an 'engine'. This stage forges the high-performance JAX/FLAX model code—the core computational block that will power your agent's intelligence."
                 />
                  <StageCard 
                     icon={<Wrench className="w-10 h-10 text-accent"/>}
@@ -75,8 +75,4 @@ export default function WhyThePipelinePage() {
                 />
             </div>
           </Section>
-        </article>
-      </main>
-    </div>
-  );
-}
+        </article

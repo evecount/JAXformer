@@ -1,8 +1,6 @@
 import Link from 'next/link';
 import { AuthStatus } from './auth-status';
 import { Icons } from './icons';
-import { cn } from '@/lib/utils';
-import { buttonVariants } from './ui/button';
 
 export function Header() {
   return (

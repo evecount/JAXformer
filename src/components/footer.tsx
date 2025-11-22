@@ -20,31 +20,32 @@ const mainLinks = [
     { href: '/services', title: 'Services' },
     { href: '/resources', title: 'Resources' },
     { href: '/marketplace', title: 'Marketplace' },
-]
+    { href: '/about', title: 'About' },
+];
 
 export function Footer() {
   return (
-    <footer className="border-t bg-background">
-      <div className="container mx-auto py-8 px-4 md:py-12 md:px-6">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-          <div className="space-y-4 col-span-2 md:col-span-1">
-            <Link href="/" className="flex items-center space-x-2">
-              <Icons.jax className="h-6 w-6 text-primary" />
-              <span className="font-bold text-xl">
+    <footer className="border-t py-12">
+      <div className="container mx-auto px-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8">
+          <div className="col-span-2 lg:col-span-1">
+             <Link href="/" className="flex items-center space-x-2 mb-4">
+                <Icons.jax className="h-8 w-8 text-primary" />
+                <span className="font-bold text-2xl font-headline text-foreground">
                 JAXforge
-              </span>
+                </span>
             </Link>
-            <p className="text-sm text-muted-foreground">
-              Build, train, and deploy high-performance JAX models from scratch.
+            <p className="text-muted-foreground text-sm">
+              The ecosystem for building, training, and deploying high-performance, bespoke AI.
             </p>
           </div>
-
-          <div>
-            <h3 className="font-semibold tracking-tight mb-4">Platform</h3>
+          
+          <div className="md:ml-auto">
+            <h3 className="font-semibold mb-4">Quick Links</h3>
             <ul className="space-y-2">
               {mainLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  <Link href={link.href} className="text-muted-foreground hover:text-foreground text-sm transition-colors">
                     {link.title}
                   </Link>
                 </li>
@@ -52,38 +53,22 @@ export function Footer() {
             </ul>
           </div>
           
-          <div>
-            <h3 className="font-semibold tracking-tight mb-4">Knowledge Hub</h3>
-            <ul className="space-y-2">
-              {resources.slice(0, 5).map((link) => (
-                 <li key={link.href}>
-                  <Link href={link.href} className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+          <div className="col-span-2 md:col-span-2">
+            <h3 className="font-semibold mb-4">Resources</h3>
+            <ul className="space-y-2 columns-1 sm:columns-2">
+              {resources.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="text-muted-foreground hover:text-foreground text-sm transition-colors">
                     {link.title}
                   </Link>
                 </li>
               ))}
-               <li>
-                  <Link href="/resources" className="text-sm text-primary hover:underline">
-                    View all...
-                  </Link>
-                </li>
-            </ul>
-          </div>
-
-           <div>
-            <h3 className="font-semibold tracking-tight mb-4">Community</h3>
-            <ul className="space-y-2">
-               <li>
-                  <Link href="/resources/template-marketplace" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                    Become a Contributor
-                  </Link>
-                </li>
             </ul>
           </div>
 
         </div>
-        <div className="mt-8 border-t pt-4 text-center text-xs text-muted-foreground">
-            &copy; {new Date().getFullYear()} JAXforge. All rights reserved.
+        <div className="mt-8 pt-8 border-t text-center text-sm text-muted-foreground">
+          <p>&copy; {new Date().getFullYear()} JAXforge. All rights reserved.</p>
         </div>
       </div>
     </footer>

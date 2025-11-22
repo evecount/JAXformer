@@ -73,7 +73,4 @@ export default function DeployingJaxModelPage() {
             </Card>
            </section>
         </article>
-      </main>
-    </div>
-  );
-}
+      

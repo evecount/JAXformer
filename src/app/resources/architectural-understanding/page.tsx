@@ -1,4 +1,3 @@
-
 import { Header } from '@/components/header';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
@@ -55,7 +54,7 @@ export default function ArchitecturalUnderstandingPage() {
 
           <Section title="Separation of Concerns">
             <p>
-                Each part of the JAXformer application has a distinct role. Understanding this separation is key to grasping how the system works as a whole.
+                Each part of the JAXforge application has a distinct role. Understanding this separation is key to grasping how the system works as a whole.
             </p>
             <div className="my-6 overflow-x-auto">
                 <Table>

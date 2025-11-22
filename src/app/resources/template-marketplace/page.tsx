@@ -73,10 +73,4 @@ export default function TemplateMarketplacePage() {
                         <p className="text-muted-foreground">Implementations of cutting-edge research or novel architectural modules like Mixture-of-Experts layers.</p>
                     </div>
                 </CardContent>
-            </Card>
-          </Section>
-        </article>
-      </main>
-    </div>
-  );
-}
+            

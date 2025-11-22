@@ -1,5 +1,3 @@
-
-
 import { Header } from '@/components/header';
 import {
   Card,
@@ -21,8 +19,8 @@ const articles = [
     image: placeholderImages.find((p) => p.id === 'pipeline-thumb'),
   },
   {
-    title: 'JAXformer App Walkthrough',
-    description: 'Learn how to use the core features of the JAXformer application, from code generation to configuration management.',
+    title: 'JAXforge App Walkthrough',
+    description: 'Learn how to use the core features of the JAXforge application, from code generation to configuration management.',
     href: '/resources/app-walkthrough',
     image: placeholderImages.find((p) => p.id === 'app-walkthrough-thumb'),
   },
@@ -68,7 +66,7 @@ const articles = [
   },
   {
     title: 'Case Study: Optimizing a Transformer for a Niche Task',
-    description: 'A practical, step-by-step example of using JAXformer to build and fine-tune a model for a specialized problem.',
+    description: 'A practical, step-by-step example of using JAXforge to build and fine-tune a model for a specialized problem.',
     href: '/resources/case-study-optimization',
     image: placeholderImages.find((p) => p.id === 'case-study-thumb'),
   },
