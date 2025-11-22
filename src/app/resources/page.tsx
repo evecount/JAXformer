@@ -47,6 +47,24 @@ const articles = [
     href: '/resources/customization-innovation',
     image: placeholderImages.find((p) => p.id === 'customization-innovation-thumb'),
   },
+   {
+    title: 'From Concept to API: Deploying Your JAX Model',
+    description: "Bridge the gap between building a model and using it in a real-world application with our inference API hosting.",
+    href: '/resources/deploying-jax-model',
+    image: placeholderImages.find((p) => p.id === 'deploy-model-thumb'),
+  },
+  {
+    title: 'The Template Marketplace: Monetize Your Expertise',
+    description: "Learn how to contribute to the community and earn revenue by sharing your optimized JAX code templates.",
+    href: '/resources/template-marketplace',
+    image: placeholderImages.find((p) => p.id === 'marketplace-thumb'),
+  },
+  {
+    title: 'Case Study: Optimizing a Transformer for a Niche Task',
+    description: 'A practical, step-by-step example of using JAXformer to build and fine-tune a model for a specialized problem.',
+    href: '/resources/case-study-optimization',
+    image: placeholderImages.find((p) => p.id === 'case-study-thumb'),
+  },
 ];
 
 export default function ResourcesPage() {
