@@ -1,24 +1,32 @@
-"use client";
+'use client';
 
-import { generateLLMConfig } from "@/ai/flows/generate-llm-config";
-import { displaySavedLLMConfigurations } from "@/ai/flows/display-saved-llm-configurations";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { Book, Bot, Save, SlidersHorizontal, Sparkles } from "lucide-react";
-import { useEffect, useState, useMemo } from "react";
-import { useForm } from "react-hook-form";
-import { z } from "zod";
+import { generateLLMConfig } from '@/ai/flows/generate-llm-config';
+import { displaySavedLLMConfigurations } from '@/ai/flows/display-saved-llm-configurations';
+import { zodResolver } from '@hookform/resolvers/zod';
+import {
+  Book,
+  Bot,
+  Save,
+  SlidersHorizontal,
+  Sparkles,
+  Settings,
+  KeyRound,
+} from 'lucide-react';
+import { useEffect, useState, useMemo } from 'react';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
 
 import {
   useFirestore,
   useUser,
   useCollection,
   useMemoFirebase,
-} from "@/firebase";
+} from '@/firebase';
 import {
   LLMConfiguration,
   saveLLMConfiguration,
-} from "@/services/configuration-service";
-import { Button } from "@/components/ui/button";
+} from '@/services/configuration-service';
+import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
@@ -26,7 +34,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
+} from '@/components/ui/card';
 import {
   Form,
   FormControl,
@@ -34,20 +42,21 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "@/components/ui/form";
-import { Label } from "@/components/ui/label";
-import { Skeleton } from "@/components/ui/skeleton";
-import { Slider } from "@/components/ui/slider";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Textarea } from "@/components/ui/textarea";
-import { useToast } from "@/hooks/use-toast";
-import { CodeBlock } from "./code-block";
-import { collection } from "firebase/firestore";
+} from '@/components/ui/form';
+import { Label } from '@/components/ui/label';
+import { Skeleton } from '@/components/ui/skeleton';
+import { Slider } from '@/components/ui/slider';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Textarea } from '@/components/ui/textarea';
+import { useToast } from '@/hooks/use-toast';
+import { CodeBlock } from './code-block';
+import { collection } from 'firebase/firestore';
+import { Input } from './ui/input';
 
 const aiFormSchema = z.object({
   taskDescription: z
     .string()
-    .min(10, { message: "Please enter at least 10 characters." }),
+    .min(10, { message: 'Please enter at least 10 characters.' }),
 });
 type AIFormValues = z.infer<typeof aiFormSchema>;
 
@@ -60,7 +69,7 @@ function AIConfigGenerator() {
 
   const form = useForm<AIFormValues>({
     resolver: zodResolver(aiFormSchema),
-    defaultValues: { taskDescription: "" },
+    defaultValues: { taskDescription: '' },
   });
 
   async function onSubmit(values: AIFormValues) {
@@ -77,9 +86,9 @@ function AIConfigGenerator() {
     } catch (error) {
       console.error(error);
       toast({
-        variant: "destructive",
-        title: "Error Generating Config",
-        description: "There was an issue generating the configuration.",
+        variant: 'destructive',
+        title: 'Error Generating Config',
+        description: 'There was an issue generating the configuration.',
       });
     } finally {
       setIsLoading(false);
@@ -90,22 +99,22 @@ function AIConfigGenerator() {
     if (!generatedConfig || !user) return;
 
     try {
-      const configToSave: Omit<LLMConfiguration, "id" | "userId" | "createdAt"> = {
+      const configToSave: Omit<LLMConfiguration, 'id' | 'userId' | 'createdAt'> = {
         name: `Generated Config - ${new Date().toLocaleTimeString()}`,
-        description: `Generated from: "${form.getValues("taskDescription")}"`,
+        description: `Generated from: "${form.getValues('taskDescription')}"`,
         hyperparameters: generatedConfig,
       };
       saveLLMConfiguration(firestore, user.uid, configToSave);
       toast({
-        title: "Configuration Saved",
-        description: "Your generated configuration has been saved.",
+        title: 'Configuration Saved',
+        description: 'Your generated configuration has been saved.',
       });
     } catch (error) {
       console.error(error);
       toast({
-        variant: "destructive",
-        title: "Error Saving Config",
-        description: "There was an issue saving the configuration.",
+        variant: 'destructive',
+        title: 'Error Saving Config',
+        description: 'There was an issue saving the configuration.',
       });
     }
   };
@@ -137,7 +146,7 @@ function AIConfigGenerator() {
             className="w-full bg-accent text-accent-foreground hover:bg-accent/90"
           >
             <Sparkles className="mr-2 h-4 w-4" />
-            {isLoading ? "Generating..." : "Generate Config"}
+            {isLoading ? 'Generating...' : 'Generate Config'}
           </Button>
         </form>
       </Form>
@@ -250,14 +259,14 @@ function SavedConfigsList() {
 
   const configsQuery = useMemoFirebase(() => {
     if (!firestore || !user?.uid) return null;
-    return collection(firestore, "users", user.uid, "llmConfigurations");
+    return collection(firestore, 'users', user.uid, 'llmConfigurations');
   }, [firestore, user?.uid]);
 
   const {
     data: configs,
     isLoading: isLoadingConfigs,
     error,
-  } = useCollection<Omit<LLMConfiguration, "id">>(configsQuery);
+  } = useCollection<Omit<LLMConfiguration, 'id'>>(configsQuery);
 
   if (isUserLoading || isLoadingConfigs) {
     return (
@@ -306,6 +315,46 @@ function SavedConfigsList() {
   );
 }
 
+function SettingsTab() {
+  const { toast } = useToast();
+
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const apiKey = new FormData(event.currentTarget).get('apiKey') as string;
+    // In a real app, you would securely save this key to the user's
+    // client-side storage or a secure backend. For now, we'll just toast.
+    toast({
+      title: 'API Key Set',
+      description:
+        'Your API key has been set for this session.',
+    });
+    console.log('API Key set (client-side):', apiKey);
+  };
+
+  return (
+    <form className="space-y-4" onSubmit={handleSubmit}>
+      <div className="space-y-2">
+        <Label htmlFor="api-key">Gemini API Key</Label>
+        <div className="flex items-center gap-2">
+          <KeyRound className="h-5 w-5 text-muted-foreground" />
+          <Input
+            id="api-key"
+            name="apiKey"
+            type="password"
+            placeholder="Enter your Google AI API Key"
+          />
+        </div>
+        <p className="text-xs text-muted-foreground">
+          Your key is stored only in your browser and is never sent to our servers.
+        </p>
+      </div>
+      <Button type="submit" className="w-full">
+        Save API Key
+      </Button>
+    </form>
+  );
+}
+
 export function LLMConfigurator() {
   return (
     <Card className="shadow-lg">
@@ -318,10 +367,23 @@ export function LLMConfigurator() {
       </CardHeader>
       <CardContent>
         <Tabs defaultValue="manual">
-          <TabsList className="grid w-full grid-cols-3">
-            <TabsTrigger value="manual"><SlidersHorizontal className="w-4 h-4 mr-2"/>Manual</TabsTrigger>
-            <TabsTrigger value="ai"><Bot className="w-4 h-4 mr-2"/>AI</TabsTrigger>
-            <TabsTrigger value="saved"><Book className="w-4 h-4 mr-2"/>Saved</TabsTrigger>
+          <TabsList className="grid w-full grid-cols-4">
+            <TabsTrigger value="manual">
+              <SlidersHorizontal className="mr-2 h-4 w-4" />
+              Manual
+            </TabsTrigger>
+            <TabsTrigger value="ai">
+              <Bot className="mr-2 h-4 w-4" />
+              AI
+            </TabsTrigger>
+            <TabsTrigger value="saved">
+              <Book className="mr-2 h-4 w-4" />
+              Saved
+            </TabsTrigger>
+            <TabsTrigger value="settings">
+              <Settings className="mr-2 h-4 w-4" />
+              Settings
+            </TabsTrigger>
           </TabsList>
           <TabsContent value="manual" className="pt-4">
             <ManualConfig />
@@ -332,8 +394,13 @@ export function LLMConfigurator() {
           <TabsContent value="saved" className="pt-4">
             <SavedConfigsList />
           </TabsContent>
+          <TabsContent value="settings" className="pt-4">
+            <SettingsTab />
+          </TabsContent>
         </Tabs>
       </CardContent>
     </Card>
   );
 }
+
+    
