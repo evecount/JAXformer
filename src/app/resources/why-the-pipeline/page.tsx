@@ -75,4 +75,8 @@ export default function WhyThePipelinePage() {
                 />
             </div>
           </Section>
-        </article
+        </article>
+      </main>
+    </div>
+  );
+}
