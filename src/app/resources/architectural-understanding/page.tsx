@@ -39,7 +39,7 @@ export default function ArchitecturalUnderstandingPage() {
               When you build a Transformer from the ground up, you directly implement the scaled dot-product attention formula. This provides a concrete understanding of how the Query, Key, and Value matrices interact and how the scaling factor `d_k` prevents vanishing gradients.
             </p>
             <CodeBlock>
-              {'Attention(Q, K, V) = softmax( (Q * K^T) / sqrt(d_k) ) * V'}
+              {'Attention(Q, K, V) = σ( (Q * Kᵀ) / √dₖ ) * V'}
             </CodeBlock>
           </Section>
 
