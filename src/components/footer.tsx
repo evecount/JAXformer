@@ -15,6 +15,7 @@ const resources = [
 
 const mainLinks = [
     { href: '/', title: 'Home' },
+    { href: '/pipeline', title: 'Pipeline' },
     { href: '/services', title: 'Services' },
     { href: '/resources', title: 'Resources' },
     { href: '/marketplace', title: 'Marketplace' },

@@ -18,6 +18,12 @@ export function Header() {
         </div>
         <nav className="flex items-center gap-4 text-sm lg:gap-6">
           <Link
+            href="/pipeline"
+            className="text-foreground/60 transition-colors hover:text-foreground/80"
+          >
+            Pipeline
+          </Link>
+          <Link
             href="/services"
             className="text-foreground/60 transition-colors hover:text-foreground/80"
           >
