@@ -1,6 +1,8 @@
 # Idea: The Agent Forge - An Upgrade Station for AI
 
-This document outlines the concept for the "Agent Forge," a platform that empowers users to customize and enhance their AI agents. We are not a factory for mass-produced agents; we are an **indie outfitter** providing specialized, edge-use tools.
+This document outlines the concept for the "Agent Forge," a platform that empowers users to customize and enhance their AI agents. While other platforms focus on making agents plentiful, we specialize in making them powerful.
+
+We are not a factory for mass-produced agents; we are an **indie outfitter** providing specialized, edge-use tools.
 
 ## Core Concept: The Upgrade Workflow
 
