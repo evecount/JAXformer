@@ -83,18 +83,17 @@ export function JaxCodeGenerator() {
   }
 
   return (
-    <Card className="shadow-lg">
+    <Card className="shadow-lg w-full">
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)}>
           <CardHeader>
-            <CardTitle>JAX/FLAX Code Generation</CardTitle>
-            <CardDescription>
-              Describe the transformer component you want to build, and the AI
-              will generate the JAX/FLAX code for it.
+            <CardTitle className="text-lg">Model Requirements</CardTitle>
+            <CardDescription className="text-sm">
+              Define the constraints for your JAX/FLAX component.
             </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <CardContent className="space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <FormField
                 control={form.control}
                 name="taskType"
@@ -139,7 +138,7 @@ export function JaxCodeGenerator() {
                       <RadioGroup
                         onValueChange={field.onChange}
                         defaultValue={field.value}
-                        className="flex space-x-4"
+                        className="flex space-x-4 pt-2"
                       >
                         <FormItem className="flex items-center space-x-2 space-y-0">
                           <FormControl>
@@ -166,42 +165,7 @@ export function JaxCodeGenerator() {
                 )}
               />
             </div>
-            <FormField
-              control={form.control}
-              name="database"
-              render={({ field }) => (
-                <FormItem className="space-y-3">
-                  <FormLabel>Database Integration</FormLabel>
-                  <FormControl>
-                    <RadioGroup
-                      onValueChange={field.onChange}
-                      defaultValue={field.value}
-                      className="flex flex-wrap gap-4"
-                    >
-                      <FormItem className="flex items-center space-x-2 space-y-0">
-                        <FormControl>
-                          <RadioGroupItem value="none" />
-                        </FormControl>
-                        <FormLabel className="font-normal">None</FormLabel>
-                      </FormItem>
-                      <FormItem className="flex items-center space-x-2 space-y-0">
-                        <FormControl>
-                          <RadioGroupItem value="firestore" />
-                        </FormControl>
-                        <FormLabel className="font-normal">Firestore</FormLabel>
-                      </FormItem>
-                      <FormItem className="flex items-center space-x-2 space-y-0">
-                        <FormControl>
-                          <RadioGroupItem value="bigquery" />
-                        </FormControl>
-                        <FormLabel className="font-normal">BigQuery</FormLabel>
-                      </FormItem>
-                    </RadioGroup>
-                  </FormControl>
-                   <FormMessage />
-                </FormItem>
-              )}
-            />
+            
             <FormField
               control={form.control}
               name="taskDescription"
@@ -211,7 +175,7 @@ export function JaxCodeGenerator() {
                   <FormControl>
                     <Textarea
                       placeholder="e.g., 'A multi-head attention layer with dropout for a transformer encoder block.'"
-                      className="min-h-[100px] resize-y font-body"
+                      className="min-h-[80px] resize-y font-body"
                       {...field}
                     />
                   </FormControl>
@@ -219,6 +183,42 @@ export function JaxCodeGenerator() {
                 </FormItem>
               )}
             />
+             <FormField
+                control={form.control}
+                name="database"
+                render={({ field }) => (
+                  <FormItem className="space-y-3">
+                    <FormLabel>Database Integration</FormLabel>
+                    <FormControl>
+                      <RadioGroup
+                        onValueChange={field.onChange}
+                        defaultValue={field.value}
+                        className="flex flex-wrap gap-4 pt-2"
+                      >
+                        <FormItem className="flex items-center space-x-2 space-y-0">
+                          <FormControl>
+                            <RadioGroupItem value="none" />
+                          </FormControl>
+                          <FormLabel className="font-normal">None</FormLabel>
+                        </FormItem>
+                        <FormItem className="flex items-center space-x-2 space-y-0">
+                          <FormControl>
+                            <RadioGroupItem value="firestore" />
+                          </FormControl>
+                          <FormLabel className="font-normal">Firestore</FormLabel>
+                        </FormItem>
+                        <FormItem className="flex items-center space-x-2 space-y-0">
+                          <FormControl>
+                            <RadioGroupItem value="bigquery" />
+                          </FormControl>
+                          <FormLabel className="font-normal">BigQuery</FormLabel>
+                        </FormItem>
+                      </RadioGroup>
+                    </FormControl>
+                   <FormMessage />
+                  </FormItem>
+                )}
+              />
           </CardContent>
           <CardFooter>
             <Button
