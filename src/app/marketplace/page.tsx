@@ -1,3 +1,4 @@
+
 import { Header } from '@/components/header';
 import {
   Card,
@@ -19,7 +20,7 @@ const mockTemplates = [
       'A highly optimized implementation of a Mixture-of-Experts layer in JAX/FLAX, perfect for scaling model capacity without a proportional increase in compute.',
     price: 49.99,
     creator: 'AI Gurus Inc.',
-    timeSaved: 'Est. 20+ hours',
+    timeSaved: '20+ hours',
   },
   {
     id: '2',
@@ -28,7 +29,7 @@ const mockTemplates = [
       'Replace standard positional encodings with Rotary Positional Embeddings (RoPE) for better performance on long sequences.',
     price: 19.99,
     creator: 'Scale AI',
-    timeSaved: 'Est. 8+ hours',
+    timeSaved: '8+ hours',
   },
   {
     id: '3',
@@ -37,7 +38,7 @@ const mockTemplates = [
       'A custom multi-head attention implementation designed for maximum throughput on Google TPUs. Includes flash attention-like optimizations.',
     price: 79.99,
     creator: 'JaxMasters',
-    timeSaved: 'Est. 40+ hours',
+    timeSaved: '40+ hours',
   },
   {
     id: '4',
@@ -46,7 +47,7 @@ const mockTemplates = [
       'An advanced Feed-Forward Network block using the SwiGLU activation function for improved performance over standard ReLU/GeLU.',
     price: 24.99,
     creator: 'DeepResearch',
-    timeSaved: 'Est. 12+ hours',
+    timeSaved: '12+ hours',
   },
 ];
 
@@ -77,7 +78,10 @@ export default function MarketplacePage() {
                     <CardTitle>{template.name}</CardTitle>
                     <Badge variant="secondary" className="flex items-center gap-1.5">
                       <Clock className="h-3.5 w-3.5" />
-                      {template.timeSaved}
+                      <div>
+                        <div className="text-xs -mb-1">Est. Time Saved</div>
+                        <div>{template.timeSaved}</div>
+                      </div>
                     </Badge>
                   </div>
                   <CardDescription>by {template.creator}</CardDescription>
