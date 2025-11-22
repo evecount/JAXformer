@@ -1,1 +1,6 @@
-// Flows will be imported for their side effects in this file.
+import { config } from 'dotenv';
+config();
+
+import '@/ai/flows/generate-llm-config.ts';
+import '@/ai/flows/generate-jax-code.ts';
+import '@/ai/flows/display-saved-llm-configurations.ts';
