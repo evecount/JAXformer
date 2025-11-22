@@ -25,6 +25,22 @@
           "items": {
             "type": "string"
           }
+        },
+        "computeCredits": {
+          "type": "number",
+          "description": "Number of compute credits available for pay-as-you-go tasks."
+        },
+        "purchasedModules": {
+            "type": "array",
+            "description": "An array of one-time purchase identifiers (e.g., 'jax_workshop_access').",
+            "items": {
+                "type": "string"
+            }
+        },
+        "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Timestamp when the user profile was created."
         }
       },
       "required": [
@@ -278,7 +294,7 @@
       },
       {
         "path": "/users/{userId}/purchasedTemplates/{purchaseId}",
-        "definition":. {
+        "definition": {
           "entityName": "TemplatePurchase",
           "schema": {
             "$ref": "#/backend/entities/TemplatePurchase"
@@ -300,4 +316,3 @@
     "reasoning": "The Firestore structure is designed to ensure authorization independence, clarity, and scalability for the JAXforge application. We leverage path-based ownership for user-related data and a membership map approach for collaborative data (if any collaborative features are added later). Denormalization is used to avoid `get()` calls in security rules, promoting atomic operations and simplifying debugging.\n\n1.  **User Profiles:** User profiles are stored in `/users/{userId}`. This path-based ownership makes securing user-specific data straightforward.\n2.  **LLM Configurations:** LLM configurations are stored in `/users/{userId}/llmConfigurations/{llmConfigurationId}`.  This continues the path-based ownership pattern, ensuring only the user can access their configurations.\n3.  **Training Jobs:** Training jobs are stored in `/users/{userId}/llmConfigurations/{llmConfigurationId}/trainingJobs/{trainingJobId}`. This nested structure maintains the ownership hierarchy, simplifying security rules for training job access.\n4. **Templates:** Templates are stored in `/templates/{templateId}`. Every template document includes the `creatorId` field, creating authorization independence.\n5. **Template Purchases**: Records of purchases are stored under a user's private space at `/users/{userId}/purchasedTemplates/{purchaseId}` to ensure privacy.\n\n**Authorization Independence and Denormalization:**\nAuthorization independence is achieved primarily through path-based ownership for user-specific data.  The `LLMConfiguration` and `TrainingJob` subcollections inherit authorization context from the parent `user`. The `Template` collection denormalizes the `creatorId` to allow easy validation of ownership. If collaborative features were added later, the `Template` document could also include a `members` map with user IDs and their roles, enabling collaborative access without needing `get()` calls in rules.\n\n**QAPs (Rules are not Filters):**\nThe structure supports secure list operations because each collection is structurally segregated based on ownership and access requirements.  Listing LLM configurations for a user is done via a collection group query on `/users/{userId}/llmConfigurations`. Listing Templates is secured via rules that check the user is authorized to read the template.\n"
   }
 }
-    
