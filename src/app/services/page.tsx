@@ -7,13 +7,58 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
 import { Check } from 'lucide-react';
 
-const FeatureListItem = ({ children }: { children: React.ReactNode }) => (
-  <li className="flex items-center gap-2">
-    <Check className="h-4 w-4 text-green-500" />
-    <span className="text-muted-foreground">{children}</span>
-  </li>
+const PricingCard = ({
+  title,
+  description,
+  price,
+  period,
+  features,
+  isPopular = false,
+}: {
+  title: string;
+  description: string;
+  price: string;
+  period: string;
+  features: string[];
+  isPopular?: boolean;
+}) => (
+  <Card
+    className={`flex flex-col shadow-lg transition-transform duration-300 hover:scale-105 ${
+      isPopular ? 'border-primary ring-2 ring-primary' : ''
+    }`}
+  >
+    <CardHeader className="relative">
+      {isPopular && (
+        <Badge className="absolute top-0 -translate-y-1/2 left-1/2 -translate-x-1/2">
+          Popular
+        </Badge>
+      )}
+      <CardTitle className="text-2xl">{title}</CardTitle>
+      <CardDescription>{description}</CardDescription>
+    </CardHeader>
+    <CardContent className="flex-grow space-y-6">
+      <div>
+        <span className="text-4xl font-bold">{price}</span>
+        <span className="text-muted-foreground">{period}</span>
+      </div>
+      <ul className="space-y-3">
+        {features.map((feature, i) => (
+          <li key={i} className="flex items-start gap-3">
+            <Check className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
+            <span className="text-muted-foreground">{feature}</span>
+          </li>
+        ))}
+      </ul>
+    </CardContent>
+    <div className="p-6 pt-0 mt-auto">
+      <Button className="w-full" variant={isPopular ? 'default' : 'outline'}>
+        Get Started
+      </Button>
+    </div>
+  </Card>
 );
 
 export default function ServicesPage() {
@@ -24,7 +69,7 @@ export default function ServicesPage() {
         <div className="container mx-auto">
           <div className="text-center mb-12">
             <h1 className="text-4xl font-bold tracking-tight md:text-5xl">
-              Build, Train, and Deploy JAX Models
+              Find Your Path on the Pipeline
             </h1>
             <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
               A complete ecosystem for the high-performance machine learning
@@ -33,125 +78,47 @@ export default function ServicesPage() {
             </p>
           </div>
 
-          <div className="grid gap-8">
-            <Card className="shadow-lg">
-              <CardHeader>
-                <div className="flex items-center justify-between">
-                  <CardTitle className="text-3xl">
-                    Core Platform Subscription
-                  </CardTitle>
-                  <Badge color="cyan">POPULAR</Badge>
-                </div>
-                <CardDescription>
-                  Your personal, secure, and scalable environment for LLM
-                  development.
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  <div className="rounded-lg border bg-card/50 p-4 shadow-sm">
-                    <h3 className="font-semibold">Secure User Workspaces</h3>
-                    <p className="text-sm text-muted-foreground mt-2">
-                      Authorized sign-on and private workspaces to keep your
-                      projects safe.
-                    </p>
-                  </div>
-                  <div className="rounded-lg border bg-card/50 p-4 shadow-sm">
-                    <h3 className="font-semibold">Intuitive Model Builder</h3>
-                    <p className="text-sm text-muted-foreground mt-2">
-                      Visually construct and configure your transformer models
-                      from the ground up.
-                    </p>
-                  </div>
-                  <div className="rounded-lg border bg-card/50 p-4 shadow-sm">
-                    <h3 className="font-semibold">Dataset Management</h3>
-                    <p className="text-sm text-muted-foreground mt-2">
-                      Upload, store, and manage your private datasets for model
-                      training.
-                    </p>
-                  </div>
-                  <div className="rounded-lg border bg-card/50 p-4 shadow-sm">
-                    <h3 className="font-semibold">Pre-Baked Model Access</h3>
-                    <p className="text-sm text-muted-foreground mt-2">
-                      Get started quickly by using one of our foundational,
-                      pre-trained models.
-                    </p>
-                  </div>
-                  <div className="rounded-lg border bg-card/50 p-4 shadow-sm">
-                    <h3 className="font-semibold">Model Sharing</h3>
-                    <p className="text-sm text-muted-foreground mt-2">
-                      Share your creations with the community on a dedicated subdomain.
-                    </p>
-                  </div>
-                  <div className="rounded-lg border bg-card/50 p-4 shadow-sm">
-                    <h3 className="font-semibold">Pay-As-You-Go Compute</h3>
-                     <p className="text-sm text-muted-foreground mt-2">
-                      Access powerful TPU/GPU resources. Only pay for what you use.
-                    </p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            <div className="grid gap-8 md:grid-cols-2">
-              <Card className="shadow-lg">
-                <CardHeader>
-                  <CardTitle>Community & Training</CardTitle>
-                  <CardDescription>
-                    Engage with the community and accelerate your learning curve.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div>
-                    <h4 className="font-semibold">Hackathons & Live Events</h4>
-                    <p className="text-sm text-muted-foreground mt-1">
-                      Compete, collaborate, and learn at our online and in-person events.
-                    </p>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold">Commissioned Workshops</h4>
-                    <p className="text-sm text-muted-foreground mt-1">
-                      Book our experts for private, tailored training sessions for your organization.
-                    </p>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold">Online Learning Modules</h4>
-                    <p className="text-sm text-muted-foreground mt-1">
-                      Access a library of tutorials and courses, from JAX fundamentals to advanced optimization.
-                    </p>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card className="shadow-lg">
-                <CardHeader>
-                  <CardTitle>Enterprise Solutions</CardTitle>
-                  <CardDescription>
-                    Scalable, secure solutions for professional teams.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div>
-                    <h4 className="font-semibold">Private Cloud Deployments</h4>
-                    <p className="text-sm text-muted-foreground mt-1">
-                      Isolated environments with SSO, dedicated compute, and advanced security features.
-                    </p>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold">Inference API Hosting</h4>
-                    <p className="text-sm text-muted-foreground mt-1">
-                      We handle the infrastructure, so you can focus on your application.
-                    </p>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold">Expert Model Audits</h4>
-                    <p className="text-sm text-muted-foreground mt-1">
-                      Commission our team to review and optimize your existing JAX/FLAX models for peak performance.
-                    </p>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            <PricingCard
+              title="The Forger"
+              description="For the individual creator and enthusiast."
+              price="$29"
+              period="/month"
+              features={[
+                'Secure User Workspaces',
+                'Visual Model Builder',
+                'Dataset Management',
+                'Access to Community Templates',
+                'Pay-As-You-Go Compute Credits',
+              ]}
+            />
+            <PricingCard
+              title="The Alchemist"
+              description="For the professional developer and small teams."
+              price="$99"
+              period="/month"
+              isPopular={true}
+              features={[
+                'All features from The Forger',
+                'Team Collaboration Tools',
+                'Advanced Model Analytics',
+                'Priority Access to New Architectures',
+                'Higher Compute Credit Rate',
+              ]}
+            />
+            <PricingCard
+              title="The Architect"
+              description="For enterprises requiring scale and support."
+              price="Custom"
+              period=""
+              features={[
+                'All features from The Alchemist',
+                'Private Cloud or On-Prem Deployment',
+                'Single Sign-On (SSO) Integration',
+                'Dedicated Support & Expert Workshops',
+                'Inference API Hosting & Audits',
+              ]}
+            />
           </div>
         </div>
       </main>
