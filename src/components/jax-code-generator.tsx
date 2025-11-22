@@ -3,9 +3,11 @@
 import { generateJaxCode } from "@/ai/flows/generate-jax-code";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Sparkles } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
+import { useSearchParams } from 'next/navigation';
+
 
 import { Button } from "@/components/ui/button";
 import {
@@ -48,7 +50,8 @@ const formSchema = z.object({
 
 type FormValues = z.infer<typeof formSchema>;
 
-export function JaxCodeGenerator() {
+function JaxCodeGeneratorComponent() {
+  const searchParams = useSearchParams();
   const [generatedCode, setGeneratedCode] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
@@ -62,6 +65,18 @@ export function JaxCodeGenerator() {
       taskDescription: "",
     },
   });
+
+  useEffect(() => {
+    const templateName = searchParams.get('templateName');
+    const templateDescription = searchParams.get('templateDescription');
+    const templateCode = searchParams.get('templateCode');
+
+    if (templateName && templateDescription && templateCode) {
+      form.setValue('taskDescription', `Based on the template: "${templateName}". \n\n${templateDescription}`);
+      setGeneratedCode(templateCode);
+    }
+  }, [searchParams, form]);
+
 
   async function onSubmit(values: FormValues) {
     setIsLoading(true);
@@ -257,3 +272,14 @@ export function JaxCodeGenerator() {
     </Card>
   );
 }
+
+
+export function JaxCodeGenerator() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <JaxCodeGeneratorComponent />
+    </Suspense>
+  )
+}
+
+    

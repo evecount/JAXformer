@@ -20,7 +20,7 @@ import {
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Clock, ShoppingCart, Code, PlusCircle } from 'lucide-react';
+import { Clock, ShoppingCart, Code, PlusCircle, ArrowRight } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
@@ -40,6 +40,7 @@ import { useFirestore, useUser, useCollection, useMemoFirebase, WithId } from '@
 import { saveTemplate, Template } from '@/services/template-service';
 import React from 'react';
 import { collection } from 'firebase/firestore';
+import Link from 'next/link';
 
 const mockTemplates: WithId<Template>[] = [
   {
@@ -76,6 +77,7 @@ const mockTemplates: WithId<Template>[] = [
 
 
 function TemplateCard({ template }: { template: WithId<Template> }) {
+  const useTemplateLink = `/pipeline?templateName=${encodeURIComponent(template.name)}&templateDescription=${encodeURIComponent(template.description)}&templateCode=${encodeURIComponent(template.jaxCode)}`;
   return (
     <Dialog>
       <DialogTrigger asChild>
@@ -105,9 +107,10 @@ function TemplateCard({ template }: { template: WithId<Template> }) {
           </CardContent>
           <CardFooter className="flex items-center justify-between mt-auto bg-muted/50 p-4">
             <p className="text-2xl font-bold">${template.price}</p>
-            <Button>
-              <ShoppingCart className="mr-2 h-4 w-4" />
-              Add to Cart
+            <Button asChild>
+              <Link href={useTemplateLink}>
+                Use Template <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
             </Button>
           </CardFooter>
         </Card>
@@ -141,6 +144,13 @@ function TemplateCard({ template }: { template: WithId<Template> }) {
             </pre>
           </div>
         </div>
+        <DialogFooter>
+            <Button asChild size="lg">
+                 <Link href={useTemplateLink}>
+                    Use Template in JAXforge <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+            </Button>
+        </DialogFooter>
       </DialogContent>
     </Dialog>
   );
@@ -395,3 +405,5 @@ export default function MarketplacePage() {
     </div>
   );
 }
+
+    
