@@ -1,0 +1,138 @@
+/**
+ * This ruleset enforces a strict, user-centric security model for the JAXformer application.
+ *
+ * Core Philosophy:
+ * The security model is built on two primary principles: strict user ownership for private
+ * data and controlled public access for shared resources. This creates a clear and secure
+ * separation between a user's personal assets and community-contributed content.
+ *
+ * Data Structure:
+ * - /users/{userId}: This is the root for all data private to a user, including their
+ *   profile, LLM configurations, and training jobs. Access is strictly controlled by the {userId}.
+ * - /templates/{templateId}: This is a top-level collection for JAX code templates, which
+ *   are intended to be publicly readable to foster a community marketplace. Write access is
+ *   restricted to the original creator of the template.
+ *
+ * Key Security Decisions:
+ * - User Isolation: A user can only access data within their own `/users/{userId}` path.
+ * - No User Enumeration: Listing the top-level `/users` collection is explicitly disallowed
+ *   to protect user privacy.
+ * - Public Read, Private Write: The `/templates` collection is publicly readable by anyone
+ *   (including unauthenticated users) but can only be created or modified by the authenticated
+ *   creator.
+ * - Default Deny: All operations are denied by default and must be explicitly granted.
+ *
+ * Denormalization for Authorization:
+ * To ensure fast and simple security rules, we avoid cross-document `get()` calls.
+ * The `/templates/{templateId}` documents contain a denormalized `creatorId` field.
+ * This allows rules to verify ownership for write operations directly from the document
+ * being accessed, which is significantly more performant and secure.
+ *
+ * Structural Segregation:
+ * User-private data (profiles, configurations) is stored in a separate data tree
+ * (`/users/{userId}`) from the public-facing data (`/templates`). This structural choice
+ * simplifies rules for list operations and prevents accidental data leakage.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // --------------------------------------------------------------------------------
+    // Helper Functions
+    // --------------------------------------------------------------------------------
+
+    /**
+     * Verifies that the user is authenticated.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * Verifies that the authenticated user's UID matches the provided userId.
+     * This is the primary function for enforcing user ownership.
+     */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /**
+     * Verifies that a document already exists.
+     * Crucial for all update and delete operations to prevent modifying non-existent data.
+     */
+    function isExistingDocument() {
+      return resource != null;
+    }
+
+    /**
+     * A composite check to verify that a user is the owner of an existing document.
+     * Used for update and delete operations on user-owned data.
+     */
+    function isExistingOwner(userId) {
+      return isOwner(userId) && isExistingDocument();
+    }
+
+    // --------------------------------------------------------------------------------
+    // Collection Rules
+    // --------------------------------------------------------------------------------
+
+    /**
+     * @description Controls access to user profile documents.
+     * @path /users/{userId}
+     * @allow (create) A new user creating their own profile: `request.auth.uid == userId`.
+     * @deny (get) A user trying to read another user's profile.
+     * @deny (list) Any user trying to list all user profiles in the system.
+     * @principle Restricts access to a user's own data tree and prevents user enumeration.
+     */
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId) && request.resource.data.id == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
+      allow delete: if false;
+
+      /**
+       * @description Controls access to a user's saved LLM configurations.
+       * @path /users/{userId}/llmConfigurations/{llmConfigurationId}
+       * @allow (create, get, list) An authenticated user managing their own configurations.
+       * @deny (get) A user trying to access configurations owned by another user.
+       * @principle Enforces strict ownership for all user-generated sub-collections.
+       */
+      match /llmConfigurations/{llmConfigurationId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) && request.resource.data.userId == userId;
+        allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+        allow delete: if isExistingOwner(userId);
+
+        /**
+         * @description Controls access to training jobs associated with an LLM configuration.
+         * @path /users/{userId}/llmConfigurations/{llmConfigurationId}/trainingJobs/{trainingJobId}
+         * @allow (create, get, list) An authenticated user managing training jobs for their own configurations.
+         * @deny (get) A user trying to access training jobs owned by another user.
+         * @principle Inherits ownership rules from the parent user document.
+         */
+        match /trainingJobs/{trainingJobId} {
+          allow get, list: if isOwner(userId);
+          allow create: if isOwner(userId);
+          allow update: if isExistingOwner(userId);
+          allow delete: if isExistingOwner(userId);
+        }
+      }
+    }
+
+    /**
+     * @description Controls access to the public marketplace of JAX code templates.
+     * @path /templates/{templateId}
+     * @allow (get, list) Any user, including unauthenticated ones, can browse all templates.
+     * @allow (create) An authenticated user creating a new template, correctly assigning themselves as the creator.
+     * @deny (update) A user attempting to modify a template created by someone else.
+     * @principle Implements a "Public Read, Owner-Only Write" model using a denormalized `creatorId` field.
+     */
+    match /templates/{templateId} {
+      allow get, list: if true;
+      allow create: if isSignedIn() && request.resource.data.creatorId == request.auth.uid;
+      allow update: if isExistingDocument() && isOwner(resource.data.creatorId) && request.resource.data.creatorId == resource.data.creatorId;
+      allow delete: if isExistingDocument() && isOwner(resource.data.creatorId);
+    }
+  }
+}
