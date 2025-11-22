@@ -8,9 +8,17 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Clock, ShoppingCart } from 'lucide-react';
+import { Clock, ShoppingCart, Code } from 'lucide-react';
 
 const mockTemplates = [
   {
@@ -21,6 +29,15 @@ const mockTemplates = [
     price: 49.99,
     creator: 'AI Gurus Inc.',
     timeSaved: '20+ hours',
+    installCode: `pip install jaxformer-moe-layer`,
+    usageCode: `from jaxformer.layers import MoELayer
+
+# Integrate into your model
+moe_layer = MoELayer(
+  num_experts=8,
+  d_model=512,
+  ...
+)`,
   },
   {
     id: '2',
@@ -30,6 +47,12 @@ const mockTemplates = [
     price: 19.99,
     creator: 'Scale AI',
     timeSaved: '8+ hours',
+    installCode: `pip install jaxformer-rope-encoding`,
+    usageCode: `from jaxformer.embeddings import RoPE
+
+# Apply to your query and key matrices
+query = RoPE(query)
+key = RoPE(key)`,
   },
   {
     id: '3',
@@ -39,6 +62,14 @@ const mockTemplates = [
     price: 79.99,
     creator: 'JaxMasters',
     timeSaved: '40+ hours',
+    installCode: `pip install jaxformer-tpu-attention`,
+    usageCode: `from jaxformer.attention import TpuOptimizedAttention
+
+# Use as a drop-in replacement
+attention_output = TpuOptimizedAttention(
+  num_heads=8,
+  d_model=512
+)(x)`,
   },
   {
     id: '4',
@@ -48,6 +79,12 @@ const mockTemplates = [
     price: 24.99,
     creator: 'DeepResearch',
     timeSaved: '12+ hours',
+    installCode: `pip install jaxformer-swiglu-ffn`,
+    usageCode: `from jaxformer.layers import SwiGLUFFN
+
+# Your new FFN block
+ffn = SwiGLUFFN(d_ff=2048, d_model=512)
+x = ffn(x)`,
   },
 ];
 
@@ -69,36 +106,68 @@ export default function MarketplacePage() {
 
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {mockTemplates.map((template) => (
-              <Card
-                key={template.id}
-                className="flex flex-col overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105 hover:shadow-xl"
-              >
-                <CardHeader>
-                  <div className="flex items-center justify-between">
-                    <CardTitle>{template.name}</CardTitle>
-                    <Badge variant="secondary" className="flex items-center gap-1.5">
-                      <Clock className="h-3.5 w-3.5" />
-                      <div>
-                        <div className="text-xs -mb-1">Est. Time Saved</div>
-                        <div>{template.timeSaved}</div>
+              <Dialog key={template.id}>
+                <DialogTrigger asChild>
+                  <Card className="flex flex-col overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105 hover:shadow-xl cursor-pointer">
+                    <CardHeader>
+                      <div className="flex items-center justify-between">
+                        <CardTitle>{template.name}</CardTitle>
+                        <Badge
+                          variant="secondary"
+                          className="flex items-center gap-1.5"
+                        >
+                          <Clock className="h-3.5 w-3.5" />
+                          <div>
+                            <div className="text-xs -mb-1">Est. Time Saved</div>
+                            <div>{template.timeSaved}</div>
+                          </div>
+                        </Badge>
                       </div>
-                    </Badge>
+                      <CardDescription>by {template.creator}</CardDescription>
+                    </CardHeader>
+                    <CardContent className="flex-grow">
+                      <p className="text-sm text-muted-foreground">
+                        {template.description}
+                      </p>
+                    </CardContent>
+                    <CardFooter className="flex items-center justify-between mt-auto bg-muted/50 p-4">
+                      <p className="text-2xl font-bold">${template.price}</p>
+                      <Button>
+                        <ShoppingCart className="mr-2 h-4 w-4" />
+                        Add to Cart
+                      </Button>
+                    </CardFooter>
+                  </Card>
+                </DialogTrigger>
+                <DialogContent className="max-w-2xl">
+                  <DialogHeader>
+                    <DialogTitle className="flex items-center gap-2 text-2xl">
+                      <Code className="w-6 h-6" /> {template.name}
+                    </DialogTitle>
+                    <DialogDescription>
+                      by {template.creator}
+                    </DialogDescription>
+                  </DialogHeader>
+                  <div className="py-4 space-y-6">
+                    <div>
+                      <h3 className="font-semibold mb-2">Description</h3>
+                      <p className="text-sm text-muted-foreground">{template.description}</p>
+                    </div>
+                    <div>
+                      <h3 className="font-semibold mb-2">Installation</h3>
+                      <pre className="code-block">
+                        <code>{template.installCode}</code>
+                      </pre>
+                    </div>
+                     <div>
+                      <h3 className="font-semibold mb-2">Example Usage</h3>
+                       <pre className="code-block">
+                        <code>{template.usageCode}</code>
+                      </pre>
+                    </div>
                   </div>
-                  <CardDescription>by {template.creator}</CardDescription>
-                </CardHeader>
-                <CardContent className="flex-grow">
-                  <p className="text-sm text-muted-foreground">
-                    {template.description}
-                  </p>
-                </CardContent>
-                <CardFooter className="flex items-center justify-between mt-auto bg-muted/50 p-4">
-                  <p className="text-2xl font-bold">${template.price}</p>
-                  <Button>
-                    <ShoppingCart className="mr-2 h-4 w-4" />
-                    Add to Cart
-                  </Button>
-                </CardFooter>
-              </Card>
+                </DialogContent>
+              </Dialog>
             ))}
           </div>
         </div>
