@@ -55,16 +55,16 @@ export default function PipelinePage() {
           <Tabs defaultValue="stage-1" className="w-full">
             <TabsList className="grid w-full grid-cols-2 md:grid-cols-4 h-auto md:h-16">
               <TabsTrigger value="stage-1" className="md:h-14 md:text-base py-2">
-                <Cog className="mr-2" /> Stage 1: Forge Model
+                <Cog className="mr-2" /> JAXforge
               </TabsTrigger>
               <TabsTrigger value="stage-2" className="md:h-14 md:text-base py-2">
-                <Wrench className="mr-2" /> Stage 2: Forge Tools
+                <Wrench className="mr-2" /> ToolForge
               </TabsTrigger>
               <TabsTrigger value="stage-3" className="md:h-14 md:text-base py-2">
-                <Bot className="mr-2" /> Stage 3: Forge Agent
+                <Bot className="mr-2" /> AgentForge
               </TabsTrigger>
               <TabsTrigger value="stage-4" className="md:h-14 md:text-base py-2">
-                <Rocket className="mr-2" /> Stage 4: Deploy
+                <Rocket className="mr-2" /> DeployForge
               </TabsTrigger>
             </TabsList>
 
