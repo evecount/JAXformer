@@ -34,7 +34,7 @@ export default function AgentZeroPage() {
     const initialMessage = {
       role: 'model' as const,
       content:
-        "Welcome to Stage 0. Define the Agent's Core Objective and Target User.",
+        "Welcome. Let's define the operational parameters for your new agent. What is their primary role and objective?",
     };
     setHistory([initialMessage]);
   }, []);
