@@ -21,10 +21,10 @@ export default function TemplateMarketplacePage() {
           <div className="mb-8">
             <Badge variant="outline">Community</Badge>
             <h1 className="mt-4 text-4xl font-bold tracking-tight md:text-5xl">
-              The Template Marketplace: Monetize Your Expertise
+              The Marketplace: Build the Path Forward
             </h1>
             <p className="mt-4 text-xl text-muted-foreground">
-              The JAXformer platform isn't just a tool—it's a community. Our marketplace is where you can share your knowledge, contribute to the ecosystem, and earn revenue.
+              The JAXformer platform isn't just a tool—it's a community. Our marketplace is where you share your expertise, contribute to the ecosystem, and provide the building blocks for the next generation of AI agents.
             </p>
           </div>
 
@@ -32,7 +32,7 @@ export default function TemplateMarketplacePage() {
 
           <Section title="A Flywheel of Innovation">
             <p>
-              The Template Marketplace is built on a simple idea: the collective knowledge of our community is our greatest asset. By allowing power users to contribute and sell their optimized JAX code templates, we create a virtuous cycle.
+              The Marketplace is built on a simple idea: we don't sell agents, we sell the path. By allowing power users to contribute and sell their optimized components—or "agent upgrades"—we create a virtuous cycle for everyone.
             </p>
              <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
               <Card className="text-center">
@@ -41,7 +41,7 @@ export default function TemplateMarketplacePage() {
               </Card>
               <Card className="text-center">
                 <CardHeader><Lightbulb className="w-10 h-10 mx-auto text-accent" /></CardHeader>
-                <CardContent><p className="font-semibold">Experts Optimize</p></CardContent>
+                <CardContent><p className="font-semibold">Experts Contribute Upgrades</p></CardContent>
               </Card>
               <Card className="text-center">
                 <CardHeader><Handshake className="w-10 h-10 mx-auto text-chart-3" /></CardHeader>
@@ -56,21 +56,21 @@ export default function TemplateMarketplacePage() {
             </p>
             <Card className="mt-6 bg-muted/30">
                 <CardHeader>
-                    <CardTitle>What Makes a Great Template?</CardTitle>
-                    <CardDescription>We look for templates that are well-documented, reusable, and offer a clear advantage over standard implementations.</CardDescription>
+                    <CardTitle>What Makes a Great Upgrade?</CardTitle>
+                    <CardDescription>We look for components that are well-documented, reusable, and offer a clear advantage over standard implementations.</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
                     <div>
-                        <h4 className="font-semibold">1. Performance</h4>
-                        <p className="text-muted-foreground">Templates that are optimized for specific hardware (e.g., TPU-v5e) or that implement more efficient algorithms.</p>
+                        <h4 className="font-semibold">1. Base Templates (Stage 1-4)</h4>
+                        <p className="text-muted-foreground">High-quality, foundational templates for any stage of the pipeline, from JAX models to agent personas.</p>
                     </div>
                      <div>
-                        <h4 className="font-semibold">2. Novelty</h4>
-                        <p className="text-muted-foreground">Implementations of cutting-edge research papers or novel architectural components like Mixture-of-Experts layers.</p>
+                        <h4 className="font-semibold">2. Performance Upgrades</h4>
+                        <p className="text-muted-foreground">Components that are optimized for specific hardware (e.g., TPU-v5e) or that implement more efficient algorithms.</p>
                     </div>
                      <div>
-                        <h4 className="font-semibold">3. Clarity</h4>
-                        <p className="text-muted-foreground">Clean, well-commented code that is easy for others to understand and integrate into their own projects.</p>
+                        <h4 className="font-semibold">3. Novel Components</h4>
+                        <p className="text-muted-foreground">Implementations of cutting-edge research or novel architectural modules like Mixture-of-Experts layers.</p>
                     </div>
                 </CardContent>
             </Card>
