@@ -1,3 +1,4 @@
+
 import { Header } from '@/components/header';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -125,7 +126,7 @@ export default function JaxConceptsPage() {
               The Multi-Head Attention formula is:
             </p>
             <CodeBlock>
-              {'Attention(Q, K, V) = softmax( (Q * K^T) / sqrt(d_k) ) * V'}
+              {'Attention(Q, K, V) = σ( (Q * Kᵀ) / √dₖ ) * V'}
             </CodeBlock>
           </Section>
 
