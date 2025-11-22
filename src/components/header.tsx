@@ -35,12 +35,6 @@ export function Header() {
           >
             Marketplace
           </Link>
-          <Link
-            href="/ai-lab"
-            className="text-foreground/60 transition-colors hover:text-foreground/80"
-          >
-            AI Lab
-          </Link>
         </nav>
         <div className="flex flex-1 items-center justify-end space-x-4">
           <AuthStatus />
