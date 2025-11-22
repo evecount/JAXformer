@@ -21,11 +21,10 @@ export default function Home() {
         <div className="container mx-auto">
           <div className="text-center mb-12">
             <h1 className="text-4xl font-bold tracking-tight md:text-5xl">
-              The Agent Forge Pipeline
+              Stage 0: The Mission Briefing
             </h1>
             <p className="mt-4 text-lg text-muted-foreground max-w-3xl mx-auto">
-              Start here to define your agent's purpose. A complete workflow
-              for creating bespoke AI, from raw concept to a deployable agent.
+              Every mission begins here. Consult with our specialist, Q, to define your agent's purpose and engineer its component specifications.
             </p>
           </div>
 
@@ -36,7 +35,7 @@ export default function Home() {
                     <Target className="w-8 h-8 text-primary" />
                 </div>
                 <div>
-                    <CardTitle>Stage 0: Define Goal & Data</CardTitle>
+                    <CardTitle>Define Goal & Data</CardTitle>
                     <CardDescription>
                         This is the most critical stage. It's about defining the core
                         business problem your agent will solve and outlining the
