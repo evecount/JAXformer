@@ -9,7 +9,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { ArrowRight, Bot, Cog, Wrench } from 'lucide-react';
+import { Bot, Cog, Database, Rocket, Target, Wrench } from 'lucide-react';
 
 function StageCard({
   stage,
@@ -19,7 +19,7 @@ function StageCard({
   children,
   disabled = false,
 }: {
-  stage: number;
+  stage: string;
   title: string;
   description: string;
   icon: React.ElementType;
@@ -71,15 +71,44 @@ export default function Home() {
             </h1>
             <p className="mt-4 text-lg text-muted-foreground max-w-3xl mx-auto">
               An end-to-end workflow for creating bespoke AI. Move from a raw
-              concept to a fully-formed, deployable agent in three stages.
+              concept to a fully-formed, deployable agent in five stages.
             </p>
           </div>
 
           <div className="space-y-4">
+            {/* Stage 0 */}
+            <Card className="p-6 opacity-70">
+              <StageCard
+                stage="0"
+                title="Define Goal & Data"
+                description="Connect data sources and define the business problem to be solved."
+                icon={Target}
+                disabled
+              >
+                <Card className="bg-muted border-dashed">
+                  <CardHeader>
+                    <CardTitle className="text-lg">Coming Soon</CardTitle>
+                    <CardDescription>
+                      The Data Forge will allow you to connect to various data sources like databases and object storage, and define the specific problem your agent needs to address.
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-xs font-mono text-muted-foreground">
+                      [Connect to `PostgreSQL` database: `prod_db`]
+                      <br />
+                      [Set Goal: "Analyze customer sentiment from `reviews` table"]
+                    </p>
+                  </CardContent>
+                </Card>
+              </StageCard>
+            </Card>
+            
+            <PipelineConnector />
+
             {/* Stage 1 */}
             <Card className="p-6">
               <StageCard
-                stage={1}
+                stage="1"
                 title="Forge JAX Model"
                 description="Generate high-performance JAX/FLAX code from your requirements."
                 icon={Cog}
@@ -93,7 +122,7 @@ export default function Home() {
             {/* Stage 2 */}
             <Card className="p-6 opacity-70">
               <StageCard
-                stage={2}
+                stage="2"
                 title="Forge Agent Tools"
                 description="Create custom, callable tools for your agent to use."
                 icon={Wrench}
@@ -123,7 +152,7 @@ export default function Home() {
             {/* Stage 3 */}
             <Card className="p-6 opacity-70">
               <StageCard
-                stage={3}
+                stage="3"
                 title="Forge Agent"
                 description="Define your agent's persona, equip it with tools, and deploy it."
                 icon={Bot}
@@ -141,6 +170,35 @@ export default function Home() {
                       System Prompt: "You are 'Axel', a friendly fitness coach..."
                       <br />
                       Equipped Tools: [`generateWorkoutPlan`, `findExerciseVideo`]
+                    </p>
+                  </CardContent>
+                </Card>
+              </StageCard>
+            </Card>
+            
+            <PipelineConnector />
+
+            {/* Stage 4 */}
+            <Card className="p-6 opacity-70">
+              <StageCard
+                stage="4"
+                title="Deploy & Monitor Agent"
+                description="Push your agent to production and observe its performance."
+                icon={Rocket}
+                disabled
+              >
+                <Card className="bg-muted border-dashed">
+                  <CardHeader>
+                    <CardTitle className="text-lg">Coming Soon</CardTitle>
+                    <CardDescription>
+                      The Deployment Forge will provide one-click deployment to a scalable, secure environment, complete with logging, monitoring, and performance dashboards for your live agent.
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                     <p className="text-xs font-mono text-muted-foreground">
+                      [Deploying agent 'Axel' to `prod` environment...]
+                      <br />
+                      [Live dashboard: 99.8% success rate on `generateWorkoutPlan` tool]
                     </p>
                   </CardContent>
                 </Card>
