@@ -2,11 +2,13 @@
 
 This document outlines the concept for an "Agent Forge," a platform that empowers users to create, customize, and deploy fully-formed AI agents. This idea is a natural extension of the "Agent Tool Forge," moving from creating an agent's *capabilities* (tools) to defining its *entire being*.
 
-## Core Concept
+## Core Concept: The Consultative Builder
 
-The Agent Forge is a comprehensive platform where users can build autonomous AI agents for specific tasks or roles. Instead of just creating a single tool, users would define an agent's persona, grant it a set of tools to use, and deploy it as an interactive application or API.
+The Agent Forge is a comprehensive, AI-powered platform where users can build autonomous AI agents for specific tasks. Its key differentiator is that it doesn't just follow instructions; it acts as a **consultative expert**.
 
-This creates a clear hierarchy: The **Tool Forge** creates the building blocks (the tools), and the **Agent Forge** assembles those blocks into a final product (the agent).
+Instead of requiring users to know exactly what an AI needs, the Forge intelligently guides them. For example, if a user wants to build a sales lead generator, the Forge would prompt them for the necessary data schemas and examples of ideal leads, ensuring the final agent is tailored to the user's unique, specific needs. It's a collaborative process where the Forge elicits the main differentiators from the user to build a truly bespoke agent from start to finish.
+
+This creates a clear hierarchy: The **Tool Forge** creates the building blocks (the tools), and the **Agent Forge** assembles those blocks into a final, intelligent product (the agent).
 
 ## The Workflow: From Concept to Deployed Agent
 
