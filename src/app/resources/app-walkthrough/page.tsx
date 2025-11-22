@@ -50,7 +50,7 @@ export default function AppWalkthroughPage() {
                 <FeatureCard 
                     icon={<Code className="w-8 h-8 text-primary"/>}
                     title="JAX/FLAX Code Generation"
-                    description="This is the AI-powered heart of the app. Describe a component of a Transformer model, like a 'multi-head attention layer,' and our Gemini-powered agent will generate the corresponding JAX/FLAX code. This is perfect for quickly scaffolding parts of your model."
+                    description="This is the AI-powered heart of the app. Instead of just a simple text box, it uses a multi-field input (Task Type, Latency, Database) to act as a 'prompt builder'. By providing these structured details, you help construct a high-quality, nuanced prompt for our Gemini-powered agent, resulting in more optimized and context-aware JAX/FLAX code."
                 />
                  <FeatureCard 
                     icon={<SlidersHorizontal className="w-8 h-8 text-accent"/>}
