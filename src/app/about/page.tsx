@@ -32,46 +32,46 @@ export default function AboutPage() {
       <main className="flex-1 py-8 px-4 md:py-12 md:px-6">
         <article className="container mx-auto prose prose-invert max-w-4xl">
           <div className="mb-8">
-            <Badge variant="outline">About The Pipeline</Badge>
+            <Badge variant="outline">Our Philosophy</Badge>
             <h1 className="mt-4 text-4xl font-bold tracking-tight md:text-5xl">
-              The Philosophy of the Forge
+              The Indie Outfitter for AI
             </h1>
             <p className="mt-4 text-xl text-muted-foreground">
-              JAXforge isn't just one tool; it's the first step in a complete journey. This guide explains the purpose of each stage in our agent creation pipeline.
+              We're not a factory for mass-produced agents; we're the specialist workshop where you equip your AI for its mission. We are the Q to your Bond.
             </p>
           </div>
 
           <Separator className="my-8" />
             <p className="lead mb-8 text-lg">
-                Building a truly custom AI agent is a complex process that requires expertise across multiple domains, from data science to software engineering. Our pipeline abstracts this complexity into a series of logical stages, allowing you to focus on what you do best while leveraging AI to handle the rest.
+                An agent's success depends on the quality of its tools. Our Forge Pipeline is a structured workflow designed to help you create, refine, and deploy specialized capabilities. You bring the agent; we provide the forge to craft its gear.
             </p>
 
-          <Section title="The 5 Stages of Creation">
+          <Section title="The 5 Stages of Arming an Agent">
             <div className="space-y-6">
                 <StageCard 
                     icon={<Target className="w-10 h-10 text-primary"/>}
-                    title="Stage 0: Define Goal & Data (The AI Doctor)"
-                    description="This is the most critical stage. Before writing a single line of code, you must define the problem. The Forge acts as a consultant, asking clarifying questions to define the agent's persona, objectives, and necessary data schemas."
+                    title="Stage 0: Mission Briefing"
+                    description="Every mission starts with a clear objective. This stage acts as a mission planner, helping you define the agent's goal and the data it will need to succeed."
                 />
                  <StageCard 
                     icon={<Cog className="w-10 h-10 text-chart-1"/>}
-                    title="Stage 1: JAXforge"
-                    description="Once the goal is clear, you need an 'engine'. This stage forges the high-performance JAX/FLAX model code—the core computational block that will power your agent's intelligence."
+                    title="Stage 1: JAXforge (Engine Crafting)"
+                    description="Every great gadget needs a powerful core. This stage forges the high-performance JAX model—the computational engine that drives the agent's intelligence."
                 />
                  <StageCard 
                     icon={<Wrench className="w-10 h-10 text-accent"/>}
-                    title="Stage 2: ToolForge"
-                    description="An engine is useless without a chassis. This stage is about taking your core model (and other capabilities, like APIs) and wrapping them into secure, callable 'tools' that an agent can understand and use."
+                    title="Stage 2: ToolForge (Gadget Creation)"
+                    description="An engine is useless without a device. This is where you wrap your models and other capabilities into secure, callable 'tools' that an agent can intelligently decide to use on its mission."
                 />
                 <StageCard 
                     icon={<Bot className="w-10 h-10 text-chart-3"/>}
-                    title="Stage 3: AgentForge"
-                    description="This is the final assembly. You give the agent a 'brain' and a 'personality' by defining its persona, core directives, and goals. Then, you equip it with the tools it needs to succeed."
+                    title="Stage 3: AgentForge (Final Assembly)"
+                    description="This is the final assembly. You define the agent's persona and directives, then equip it with the newly forged tools it needs to accomplish its objectives."
                 />
                 <StageCard 
                     icon={<Rocket className="w-10 h-10 text-chart-4"/>}
-                    title="Stage 4: DeployForge"
-                    description="An agent is only valuable when it's live. This final stage provides one-click deployment to a scalable environment, complete with the dashboards needed to monitor its performance and success in the real world."
+                    title="Stage 4: DeployForge (Field Deployment)"
+                    description="A tool is only useful in the field. This final stage provides one-click deployment, getting your newly equipped agent out into the world where it can execute its mission."
                 />
             </div>
           </Section>
