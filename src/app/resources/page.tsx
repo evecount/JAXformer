@@ -1,3 +1,4 @@
+
 import { Header } from '@/components/header';
 import {
   Card,
@@ -12,6 +13,12 @@ import Link from 'next/link';
 import { placeholderImages } from '@/lib/placeholder-images';
 
 const articles = [
+  {
+    title: 'JAXformer App Walkthrough',
+    description: 'Learn how to use the core features of the JAXformer application, from code generation to configuration management.',
+    href: '/resources/app-walkthrough',
+    image: placeholderImages.find((p) => p.id === 'app-walkthrough-thumb'),
+  },
   {
     title: 'JAX and Transformer LLM: Core Concepts',
     description:
@@ -88,11 +95,6 @@ export default function ResourcesPage() {
                 </Link>
               </Card>
             ))}
-            <Card className="flex items-center justify-center border-2 border-dashed bg-muted/50">
-              <div className="text-center text-muted-foreground">
-                <p>More articles coming soon!</p>
-              </div>
-            </Card>
           </div>
         </div>
       </main>
