@@ -20,12 +20,43 @@ import {
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Clock, ShoppingCart, Code } from 'lucide-react';
-import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
-import { Template } from '@/services/template-service';
-import { collection } from 'firebase/firestore';
 import { Skeleton } from '@/components/ui/skeleton';
 
-function TemplateCard({ template }: { template: Template }) {
+// Mocked data for templates
+const mockTemplates = [
+    {
+        id: 'moe-template',
+        name: 'Mixture-of-Experts (MoE) JAX Template',
+        creatorId: 'JAXformer Labs',
+        description: 'A highly optimized implementation of a Mixture-of-Experts layer in JAX/FLAX, perfect for scaling model capacity efficiently. Increase parameters without a proportional compute increase.',
+        price: 99,
+        timeSaved: '40+ hours',
+        jaxCode: `from flax import linen as nn
+# ... (Example implementation of MoE layer) ...`
+    },
+    {
+        id: 'rope-template',
+        name: 'RoPE Positional Encoding Module',
+        creatorId: 'Community Contributor',
+        description: 'Replace standard positional encodings with Rotary Positional Embeddings (RoPE) for better performance on long sequences. The new standard in many leading LLMs.',
+        price: 29,
+        timeSaved: '10+ hours',
+        jaxCode: `def apply_rotary_pos_emb(x, freqs):
+# ... (Example implementation of RoPE) ...`
+    },
+    {
+        id: 'tpu-attention-template',
+        name: 'TPU-Optimized Attention & SwiGLU FFN',
+        creatorId: 'Performance Gurus',
+        description: 'A custom multi-head attention and SwiGLU FFN block designed for maximum throughput on Google TPUs. A drop-in replacement for faster and more accurate model computation.',
+        price: 49,
+        timeSaved: '20+ hours',
+        jaxCode: `class OptimizedAttention(nn.Module):
+# ... (Example implementation of TPU-optimized attention) ...`
+    }
+];
+
+function TemplateCard({ template }: { template: (typeof mockTemplates)[0] }) {
   return (
     <Dialog>
       <DialogTrigger asChild>
@@ -92,34 +123,7 @@ function TemplateCard({ template }: { template: Template }) {
   );
 }
 
-function TemplateSkeleton() {
-    return (
-        <Card className="flex flex-col overflow-hidden shadow-lg">
-            <CardHeader>
-                <Skeleton className="h-6 w-3/4" />
-                <Skeleton className="h-4 w-1/4 mt-2" />
-            </CardHeader>
-            <CardContent className="flex-grow space-y-2">
-                <Skeleton className="h-4 w-full" />
-                <Skeleton className="h-4 w-full" />
-                <Skeleton className="h-4 w-2/3" />
-            </CardContent>
-            <CardFooter className="flex items-center justify-between mt-auto bg-muted/50 p-4">
-                <Skeleton className="h-8 w-20" />
-                <Skeleton className="h-10 w-32" />
-            </CardFooter>
-        </Card>
-    )
-}
-
 export default function MarketplacePage() {
-  const firestore = useFirestore();
-  const templatesQuery = useMemoFirebase(
-    () => (firestore ? collection(firestore, 'templates') : null),
-    [firestore]
-  );
-  const { data: templates, isLoading } = useCollection<Template>(templatesQuery);
-
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <Header />
@@ -136,22 +140,9 @@ export default function MarketplacePage() {
           </div>
 
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {isLoading ? (
-                <>
-                    <TemplateSkeleton />
-                    <TemplateSkeleton />
-                    <TemplateSkeleton />
-                </>
-            ) : (
-                 templates?.map((template) => (
-                    <TemplateCard key={template.id} template={template} />
-                ))
-            )}
-            {
-                !isLoading && templates?.length === 0 && (
-                    <p className="text-center text-muted-foreground col-span-3">No templates available yet. Be the first to contribute!</p>
-                )
-            }
+            {mockTemplates.map((template) => (
+                <TemplateCard key={template.id} template={template} />
+            ))}
           </div>
         </div>
       </main>
