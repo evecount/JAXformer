@@ -3,7 +3,7 @@ import { Header } from '@/components/header';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
-import { Bot, Code, SlidersHorizontal, FileJson, Database } from 'lucide-react';
+import { Bot, Code, SlidersHorizontal, FileJson, Database, KeyRound } from 'lucide-react';
 
 const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
   <section className="mb-8">
@@ -64,6 +64,25 @@ export default function AppWalkthroughPage() {
                 />
             </div>
           </Section>
+
+          <Section title="Your Keys, Your Control">
+             <p>
+              We believe in transparency and user control. JAXformer is designed so that you are always in charge of your own intellectual property and resources.
+            </p>
+            <div className="mt-6 space-y-4">
+              <div className="flex items-start gap-4">
+                <div className="flex-shrink-0 w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
+                    <KeyRound className="w-5 h-5 text-primary"/>
+                </div>
+                <div>
+                    <h3 className="font-semibold">Bring Your Own API Key</h3>
+                    <p className="text-muted-foreground">
+                        The "Settings" tab in the LLM Configurator allows you to enter your own Google AI (Gemini) API key. When you provide your own key, all AI-powered features (like code and config generation) are run through your personal account. We do not see or store your key; it is only kept in your browser for the duration of your session. This ensures that you have full control over API usage and costs.
+                    </p>
+                </div>
+              </div>
+            </div>
+           </Section>
 
           <Section title="Saving and Loading Configurations">
              <p>
