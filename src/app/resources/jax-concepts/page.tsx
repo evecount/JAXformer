@@ -134,4 +134,5 @@ export default function JaxConceptsPage() {
         </article>
       </main>
     </div>
-  
+  );
+}
