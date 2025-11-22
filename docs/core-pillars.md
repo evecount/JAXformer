@@ -1,15 +1,23 @@
-# The Three Pillars of ForgePipeline
+# The Unifying Principle: Selective Curation
 
-These are three absolutely essential pillars for building a successful platform like ForgePipeline. They represent the key takeaways from the DevFest sessions that inspired this project.
+This document outlines the universal governing principle for high-performance AI on the Forgepipeline platform: **Selective Curation**.
 
-## 1. Modularizing Tools
+This principle is founded on efficiency, precision, and conscious control. It is about the careful and deliberate selection of resources at every layer of the architecture, recognizing that quality and relevance are more important than sheer quantity.
 
-This pillar relates directly to the concepts of **Function Calling** and a **Model Context Protocol (MCP)**. The primary goal is to break down complex tasks into discrete, reusable functions. By creating a library of well-defined tools, we enable an AI agent to intelligently select and combine capabilities to solve novel problems, rather than relying on a single monolithic model.
+### 1. Curation of Data (The Hyperplane)
 
-## 2. Creating Safety
+The quality of **Labeled Data** is more important than its volume. Poorly curated, noisy data forces a model to draw blurry, inefficient hyperplanes.
 
-Safety is the core of the **Code Executor and GCE Containers** concept. This pillar ensures that any user-generated code—whether it's JAX for a model or JavaScript for an agent tool—is executed in a secure, isolated sandbox environment. This prevents security vulnerabilities and ensures that one user's process cannot interfere with another's, providing a stable and trustworthy platform for all.
+**Selective Curation means:** Focusing on cleaning, augmenting, and selecting only the data that maximally contrasts the concepts you want the model to learn. This reduces the time and compute power needed to find the optimal decision boundary.
 
-## 3. Enforcing Best Practices
+### 2. Curation of Architecture (The JAXformer)
 
-This pillar is enforced by our **AI Architect Prompts**. When the system generates code or configurations, it must do so with precision. This requires correct parameter naming, adherence to defined data schemas, and constraint-aware decisions for both JAX model parameters and agent tool schemas. It ensures that the AI's output is not just functional, but also high-quality, maintainable, and efficient.
+This is the core function of the **Gemini AI Architect** within the JAXforge. Its job is to curate the hyperparameters (like `d_model` and `N_heads`).
+
+**Selective Curation means:** Choosing small, optimal architectures (e.g., a `d_k` of 32 or 64 on a TPU) and pruning away unnecessary complexity. This ensures the resulting model is lightweight, easily sharded, cost-effective, and purpose-built for its task.
+
+### 3. Curation of Cognition (The Memory Service)
+
+This is the central goal of our **Cognitive Storage and Retrieval** system. An agent's memory must be fast, relevant, and free of clutter.
+
+**Selective Curation means:** Actively managing and decaying old, low-salience memories. It involves using time-based metrics (`recency`) and importance scores (`salience`) to retrieve only the few, most relevant thoughts into the agent's working context. This prevents "context bloat" and keeps the decision-making loop fast and accurate.
