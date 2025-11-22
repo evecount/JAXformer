@@ -1,84 +1,104 @@
 {
   "entities": {
-    "LLMConfiguration": {
+    "UserProfile": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "LLMConfiguration",
+      "title": "UserProfile",
       "type": "object",
-      "description": "Represents a saved LLM configuration.",
+      "description": "Stores private user data, subscription tier, and compute credits.",
       "properties": {
-        "id": {
+        "userId": {
           "type": "string",
-          "description": "Unique identifier for the LLM configuration."
+          "description": "The unique identifier of the user."
         },
-        "name": {
+        "email": {
           "type": "string",
-          "description": "Name of the LLM configuration."
+          "format": "email",
+          "description": "The user's email address."
         },
-        "taskDescription": {
+        "subscriptionTier": {
           "type": "string",
-          "description": "Description of the task for which the LLM is configured."
+          "enum": ["free", "pro", "enterprise"],
+          "description": "The user's current subscription tier."
+        },
+        "computeCredits": {
+          "type": "number",
+          "description": "The number of available compute credits for the user."
+        },
+        "purchasedModules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "A list of one-time purchase modules the user has access to."
+        }
+      },
+      "required": ["userId", "email", "subscriptionTier"]
+    },
+    "ForgeConfig": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ForgeConfig",
+      "type": "object",
+      "description": "Represents a publicly shared artifact or configuration, like a JAX model or an Agent Tool.",
+      "properties": {
+        "configId": {
+          "type": "string",
+          "description": "Unique identifier for the forge configuration."
+        },
+        "userId": {
+          "type": "string",
+          "description": "The ID of the user who created this configuration."
         },
         "modelType": {
           "type": "string",
-          "description": "Type of LLM model (e.g., transformer)."
+          "description": "The type of model or tool (e.g., 'JAX_TRANSFORMER', 'AGENT_TOOL')."
         },
-        "numLayers": {
-          "type": "number",
-          "description": "Number of layers in the LLM."
-        },
-        "dModel": {
-          "type": "number",
-          "description": "Dimensionality of the model."
-        },
-        "numHeads": {
-          "type": "number",
-          "description": "Number of attention heads."
-        },
-        "dff": {
-          "type": "number",
-          "description": "Dimensionality of the feed-forward network."
-        },
-        "dropoutRate": {
-          "type": "number",
-          "description": "Dropout rate."
-        },
-        "activationFunction": {
+        "generatedCode": {
           "type": "string",
-          "description": "Activation function used in the LLM."
+          "description": "The code content of the configuration."
         },
-        "optimizer": {
-          "type": "string",
-          "description": "Optimization algorithm used for training."
+        "name": {
+          "type": "string"
         },
-        "learningRate": {
-          "type": "number",
-          "description": "Learning rate for training."
-        },
-        "batchSize": {
-          "type": "number",
-          "description": "Batch size for training."
-        },
-        "epochs": {
-          "type": "number",
-          "description": "Number of training epochs."
+        "description": {
+          "type": "string"
         }
       },
-      "required": [
-        "id",
-        "name",
-        "taskDescription",
-        "modelType",
-        "numLayers",
-        "dModel",
-        "numHeads",
-        "dff",
-        "dropoutRate",
-        "activationFunction",
-        "optimizer",
-        "learningRate",
-        "batchSize",
-        "epochs"
-      ]
+      "required": ["configId", "userId", "modelType", "generatedCode", "name", "description"]
+    },
+    "CognitiveContext": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "CognitiveContext",
+      "type": "object",
+      "description": "A single strategic thought, justification, or 'Memory' for cognitive retrieval.",
+      "properties": {
+        "content": {
+          "type": "string",
+          "description": "The main body of the thought or justification."
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Contextual tags for retrieval."
+        },
+        "salience": {
+          "type": "number",
+          "description": "A score from 0.0 to 1.0 indicating importance."
+        },
+        "parentId": {
+          "type": "string",
+          "description": "Optional ID linking this thought to a larger project or configuration."
+        },
+        "last_used": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "engagement_score": {
+          "type": "number"
+        }
+      },
+      "required": ["content", "salience"]
     }
   },
   "auth": {
@@ -88,28 +108,23 @@
     ]
   },
   "firestore": {
-    "structure": [
-      {
-        "path": "/users/{userId}/llm_configurations/{llmConfigurationId}",
-        "definition": {
-          "entityName": "LLMConfiguration",
-          "schema": {
-            "$ref": "#/backend/entities/LLMConfiguration"
-          },
-          "description": "Stores LLM configurations owned by a specific user. The 'userId' parameter identifies the owner, enabling path-based access control.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier of the user who owns the LLM configuration."
-            },
-            {
-              "name": "llmConfigurationId",
-              "description": "The unique identifier of the LLM configuration."
-            }
-          ]
-        }
-      }
-    ],
-    "reasoning": "The Firestore structure is designed to securely store and manage LLM configurations within the JAXformer application.  The primary focus is on user-owned LLM configurations, ensuring that each user can manage their own configurations independently.  Authorization Independence is achieved through path-based ownership, eliminating the need for complex `get()` calls in security rules. This allows atomic operations (transactions/batches) without compromising security. Segregation of user data ensures homogeneous security postures for all documents within a user's collection of configurations.  QAPs (Rules are not Filters) is supported by ensuring that listings can be performed securely within the scope of a user's configurations. Since there are no global roles or collaborative features in the user request, this design focuses on the private data use case, which simplifies the security model. Timestamps or denormalized data are omitted due to the lack of need in the user request."
+    "/users/{userId}/user_profiles/{profileId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Stores the private user profile, including subscription and credit information."
+    },
+    "/users/{userId}/cognitive_context/{memoryId}": {
+      "schema": {
+        "$ref": "#/entities/CognitiveContext"
+      },
+      "description": "Stores a user's private cognitive memories and strategic thoughts."
+    },
+    "/forge_configs/{configId}": {
+      "schema": {
+        "$ref": "#/entities/ForgeConfig"
+      },
+      "description": "A collection of publicly shared artifacts like JAX models and agent tools."
+    }
   }
 }
