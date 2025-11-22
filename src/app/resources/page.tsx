@@ -1,37 +1,78 @@
 import { Header } from '@/components/header';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import { ArrowRight } from 'lucide-react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { placeholderImages } from '@/lib/placeholder-images';
+
+const articles = [
+  {
+    title: 'JAX and Transformer LLM: Core Concepts',
+    description:
+      'Understand the key ideas behind JAX/FLAX and the Transformer architecture.',
+    href: '/resources/jax-concepts',
+    image: placeholderImages.find((p) => p.id === 'jax-concepts-thumb'),
+  },
+  // Add more articles here...
+];
 
 export default function ResourcesPage() {
   return (
-    <div className="flex flex-col min-h-screen bg-background dark:bg-slate-950">
+    <div className="flex flex-col min-h-screen bg-background">
       <Header />
       <main className="flex-1 p-4 md:p-6 lg:p-8">
         <div className="container mx-auto">
-          <h1 className="text-4xl font-bold tracking-tight">Resources</h1>
-          <p className="mt-4 text-lg text-muted-foreground">
-            Your hub for JAX/FLAX knowledge, from beginner tutorials to advanced
-            optimization techniques.
-          </p>
+          <div className="mb-12 text-center">
+            <h1 className="text-4xl font-bold tracking-tight md:text-5xl">
+              Knowledge Hub
+            </h1>
+            <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
+              Your central resource for JAX/FLAX knowledge, from beginner
+              tutorials to advanced optimization techniques.
+            </p>
+          </div>
 
-          <div className="mt-12 grid gap-8 md:grid-cols-2">
-            <div className="rounded-lg border bg-card p-6 text-card-foreground shadow-sm">
-              <h3 className="text-2xl font-semibold">
-                JAX/LLM Certification
-              </h3>
-              <p className="mt-3 text-muted-foreground">
-                Validate your skills with our industry-recognized certification
-                program. Master the art of high-performance model building.
-              </p>
-            </div>
-            <div className="rounded-lg border bg-card p-6 text-card-foreground shadow-sm">
-              <h3 className="text-2xl font-semibold">
-                Premium Template Marketplace
-              </h3>
-              <p className="mt-3 text-muted-foreground">
-                Browse and purchase production-ready JAX code templates for
-                complex architectures like Mixture-of-Experts, built by the
-                community.
-              </p>
-            </div>
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {articles.map((article) => (
+              <Card
+                key={article.title}
+                className="overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105 hover:shadow-xl"
+              >
+                <Link href={article.href} className="flex flex-col h-full">
+                  <div className="relative h-48 w-full">
+                    {article.image && (
+                      <Image
+                        src={article.image.imageUrl}
+                        alt={article.description}
+                        fill
+                        className="object-cover"
+                        data-ai-hint={article.image.imageHint}
+                      />
+                    )}
+                  </div>
+                  <CardHeader>
+                    <CardTitle>{article.title}</CardTitle>
+                    <CardDescription>{article.description}</CardDescription>
+                  </CardHeader>
+                  <CardContent className="mt-auto flex justify-end">
+                    <div className="flex items-center text-sm font-semibold text-primary">
+                      Read more <ArrowRight className="ml-2 h-4 w-4" />
+                    </div>
+                  </CardContent>
+                </Link>
+              </Card>
+            ))}
+            <Card className="flex items-center justify-center border-2 border-dashed bg-muted/50">
+              <div className="text-center text-muted-foreground">
+                <p>More articles coming soon!</p>
+              </div>
+            </Card>
           </div>
         </div>
       </main>
