@@ -3,11 +3,21 @@
 import { generateLLMConfig } from "@/ai/flows/generate-llm-config";
 import { displaySavedLLMConfigurations } from "@/ai/flows/display-saved-llm-configurations";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Book, Bot, SlidersHorizontal, Sparkles } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Book, Bot, Save, SlidersHorizontal, Sparkles } from "lucide-react";
+import { useEffect, useState, useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
+import {
+  useFirestore,
+  useUser,
+  useCollection,
+  useMemoFirebase,
+} from "@/firebase";
+import {
+  LLMConfiguration,
+  saveLLMConfiguration,
+} from "@/services/configuration-service";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -32,7 +42,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { CodeBlock } from "./code-block";
-import type { DisplaySavedLLMConfigurationsOutput } from "@/ai/flows/display-saved-llm-configurations";
+import { collection } from "firebase/firestore";
 
 const aiFormSchema = z.object({
   taskDescription: z
@@ -45,6 +55,8 @@ function AIConfigGenerator() {
   const [generatedConfig, setGeneratedConfig] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
+  const { user } = useUser();
+  const firestore = useFirestore();
 
   const form = useForm<AIFormValues>({
     resolver: zodResolver(aiFormSchema),
@@ -56,7 +68,11 @@ function AIConfigGenerator() {
     setGeneratedConfig(null);
     try {
       const result = await generateLLMConfig(values);
-      const formattedJson = JSON.stringify(JSON.parse(result.llmConfig), null, 2);
+      const formattedJson = JSON.stringify(
+        JSON.parse(result.llmConfig),
+        null,
+        2
+      );
       setGeneratedConfig(formattedJson);
     } catch (error) {
       console.error(error);
@@ -69,6 +85,30 @@ function AIConfigGenerator() {
       setIsLoading(false);
     }
   }
+
+  const handleSave = () => {
+    if (!generatedConfig || !user) return;
+
+    try {
+      const configToSave: Omit<LLMConfiguration, "id" | "userId" | "createdAt"> = {
+        name: `Generated Config - ${new Date().toLocaleTimeString()}`,
+        description: `Generated from: "${form.getValues("taskDescription")}"`,
+        hyperparameters: generatedConfig,
+      };
+      saveLLMConfiguration(firestore, user.uid, configToSave);
+      toast({
+        title: "Configuration Saved",
+        description: "Your generated configuration has been saved.",
+      });
+    } catch (error) {
+      console.error(error);
+      toast({
+        variant: "destructive",
+        title: "Error Saving Config",
+        description: "There was an issue saving the configuration.",
+      });
+    }
+  };
 
   return (
     <div className="space-y-4">
@@ -104,7 +144,13 @@ function AIConfigGenerator() {
       {isLoading ? (
         <Skeleton className="h-48 w-full" />
       ) : generatedConfig ? (
-        <CodeBlock code={generatedConfig} />
+        <div className="space-y-2">
+          <CodeBlock code={generatedConfig} />
+          <Button onClick={handleSave} disabled={!user} className="w-full">
+            <Save className="mr-2 h-4 w-4" />
+            Save Configuration
+          </Button>
+        </div>
       ) : null}
     </div>
   );
@@ -114,6 +160,44 @@ function ManualConfig() {
   const [temperature, setTemperature] = useState([0.7]);
   const [topP, setTopP] = useState([0.9]);
   const [maxLength, setMaxLength] = useState([256]);
+  const { toast } = useToast();
+  const { user } = useUser();
+  const firestore = useFirestore();
+
+  const handleSave = () => {
+    if (!user) {
+       toast({
+        variant: "destructive",
+        title: "Not Signed In",
+        description: "You must be signed in to save a configuration.",
+      });
+      return
+    };
+
+    try {
+       const configToSave: Omit<LLMConfiguration, "id" | "userId" | "createdAt"> = {
+        name: `Manual Config - ${new Date().toLocaleTimeString()}`,
+        description: "Manually configured parameters.",
+        hyperparameters: JSON.stringify({
+          temperature: temperature[0],
+          top_p: topP[0],
+          max_length: maxLength[0],
+        }, null, 2),
+      };
+      saveLLMConfiguration(firestore, user.uid, configToSave);
+      toast({
+        title: "Configuration Saved",
+        description: "Your manual configuration has been saved.",
+      });
+    } catch (error) {
+       console.error(error);
+      toast({
+        variant: "destructive",
+        title: "Error Saving Config",
+        description: "There was an issue saving the configuration.",
+      });
+    }
+  }
 
   return (
     <div className="space-y-6">
@@ -152,36 +236,30 @@ function ManualConfig() {
           onValueChange={setMaxLength}
         />
       </div>
+       <Button onClick={handleSave} disabled={!user} className="w-full">
+          <Save className="mr-2 h-4 w-4" />
+          Save Manual Configuration
+        </Button>
     </div>
   );
 }
 
 function SavedConfigsList() {
-  const [configs, setConfigs] = useState<DisplaySavedLLMConfigurationsOutput>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const { toast } = useToast();
+  const { user, isUserLoading } = useUser();
+  const firestore = useFirestore();
 
-  useEffect(() => {
-    async function fetchConfigs() {
-      setIsLoading(true);
-      try {
-        const result = await displaySavedLLMConfigurations();
-        setConfigs(result);
-      } catch (error) {
-        console.error(error);
-        toast({
-          variant: "destructive",
-          title: "Error",
-          description: "Could not load saved configurations.",
-        });
-      } finally {
-        setIsLoading(false);
-      }
-    }
-    fetchConfigs();
-  }, [toast]);
-  
-  if (isLoading) {
+  const configsQuery = useMemoFirebase(() => {
+    if (!firestore || !user?.uid) return null;
+    return collection(firestore, "users", user.uid, "llmConfigurations");
+  }, [firestore, user?.uid]);
+
+  const {
+    data: configs,
+    isLoading: isLoadingConfigs,
+    error,
+  } = useCollection<Omit<LLMConfiguration, "id">>(configsQuery);
+
+  if (isUserLoading || isLoadingConfigs) {
     return (
       <div className="space-y-4">
         <Skeleton className="h-24 w-full" />
@@ -190,16 +268,36 @@ function SavedConfigsList() {
     );
   }
 
+  if (!user) {
+    return (
+      <div className="text-center text-muted-foreground">
+        <p>Please sign in to view your saved configurations.</p>
+      </div>
+    );
+  }
+  
+  if (error) {
+    return <p className="text-destructive">Error loading configurations.</p>
+  }
+
+  if (configs && configs.length === 0) {
+    return (
+       <div className="text-center text-muted-foreground">
+        <p>You have no saved configurations yet.</p>
+      </div>
+    )
+  }
+
   return (
     <div className="space-y-4 max-h-96 overflow-y-auto pr-2">
-      {configs.map((c) => (
+      {configs?.map((c) => (
         <Card key={c.id} className="bg-muted/50">
           <CardHeader className="p-4">
             <CardTitle className="text-base">{c.name}</CardTitle>
           </CardHeader>
           <CardContent className="p-4 pt-0">
              <pre className="text-xs p-3 rounded-md bg-background overflow-x-auto font-code">
-              <code>{JSON.stringify(c.config, null, 2)}</code>
+              <code>{c.hyperparameters}</code>
             </pre>
           </CardContent>
         </Card>

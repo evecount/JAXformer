@@ -1,3 +1,4 @@
+import { AuthStatus } from "./auth-status";
 import { Icons } from "./icons";
 
 export function Header() {
@@ -9,6 +10,9 @@ export function Header() {
           <span className="font-bold text-xl font-headline text-foreground">
             JAXformer
           </span>
+        </div>
+        <div className="flex flex-1 items-center justify-end space-x-4">
+          <AuthStatus />
         </div>
       </div>
     </header>
