@@ -19,10 +19,16 @@ const articles = [
     image: placeholderImages.find((p) => p.id === 'pipeline-thumb'),
   },
   {
-    title: 'JAXforge App Walkthrough',
+    title: 'App Walkthrough',
     description: 'Learn how to use the core features of the JAXforge application, from code generation to configuration management.',
     href: '/resources/app-walkthrough',
     image: placeholderImages.find((p) => p.id === 'app-walkthrough-thumb'),
+  },
+  {
+    title: 'What is an AI Agent?',
+    description: 'A foundational guide to AI agents, their core components, and the main types you can build.',
+    href: '/resources/what-is-an-agent',
+    image: placeholderImages.find((p) => p.id === 'what-is-an-agent-thumb'),
   },
   {
     title: 'JAX and Transformer LLM: Core Concepts',

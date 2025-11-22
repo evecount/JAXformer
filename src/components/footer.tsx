@@ -5,6 +5,7 @@ import { Icons } from './icons';
 const resources = [
   { href: '/resources/why-the-pipeline', title: 'The "Why" Behind the Pipeline' },
   { href: '/resources/app-walkthrough', title: 'App Walkthrough' },
+  { href: '/resources/what-is-an-agent', title: 'What is an AI Agent?' },
   { href: '/resources/jax-concepts', title: 'JAX & Transformer Concepts' },
   { href: '/resources/jax-performance', title: 'JAX for Performance' },
   { href: '/resources/architectural-understanding', title: 'Architectural Understanding' },

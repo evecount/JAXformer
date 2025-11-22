@@ -13,6 +13,12 @@
       "imageHint": "user interface"
     },
     {
+      "id": "what-is-an-agent-thumb",
+      "description": "An abstract illustration of a robot or AI with a glowing brain.",
+      "imageUrl": "https://images.unsplash.com/photo-1677756119517-756a188d2d94?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhYiUyMHJvYm90JTIwYnJhaW58ZW58MHx8fHwxNzcyNDUwNjAyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "robot brain"
+    },
+    {
       "id": "jax-concepts-thumb",
       "description": "Abstract visualization of neural network connections.",
       "imageUrl": "https://images.unsplash.com/photo-1738082956213-aa554ba67bda?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxhYnN0cmFjdCUyMG5ldHdvcmt8ZW58MHx8fHwxNzYzNjY1NDczfDA&ixlib=rb-4.1.0&q=80&w=1080",
@@ -51,4 +57,7 @@
     {
       "id": "case-study-thumb",
       "description": "A magnifying glass over a chart or data, representing analysis.",
-      "imageUrl": "https://images.unsplash.com/photo-1523961131990-5ea7c61b2107?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxkYXRhJTIwYW5hbHlzaXN8ZW58MHx8fHwxNzYzNzA1MTk2fDA&ixlib=rb-4.1.0&q=80&w=
+      "imageUrl": "https://images.unsplash.com/photo-1523961131990-5ea7c61b2107?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxkYXRhJTIwYW5hbHlzaXN8ZW58MHx8fHwxNzYzNzA1MTk2fDA&ixlib=rb-4.1.0&q=80&w="
+    }
+  ]
+}
