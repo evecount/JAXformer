@@ -19,7 +19,27 @@ const articles = [
     href: '/resources/jax-concepts',
     image: placeholderImages.find((p) => p.id === 'jax-concepts-thumb'),
   },
-  // Add more articles here...
+  {
+    title: 'JAX for Performance & Scale',
+    description:
+      "Discover why JAX is the go-to library for high-performance ML, from JIT compilation to massive-scale parallelism.",
+    href: '/resources/jax-performance',
+    image: placeholderImages.find((p) => p.id === 'jax-performance-thumb'),
+  },
+  {
+    title: 'Deep Architectural Understanding',
+    description:
+      "Go beyond high-level libraries. Learn the Transformer's internal mechanics by building it from scratch.",
+    href: '/resources/architectural-understanding',
+    image: placeholderImages.find((p) => p.id === 'architectural-understanding-thumb'),
+  },
+  {
+    title: 'Customization and Innovation',
+    description:
+      'Gain the control to innovate by swapping components and fine-tuning your architecture for specific hardware.',
+    href: '/resources/customization-innovation',
+    image: placeholderImages.find((p) => p.id === 'customization-innovation-thumb'),
+  },
 ];
 
 export default function ResourcesPage() {
