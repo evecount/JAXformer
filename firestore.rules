@@ -128,6 +128,17 @@ service cloud.firestore {
           allow get, list, create: if isOwner(userId);
           allow update, delete: if false; // Purchases are immutable
       }
+
+      /**
+       * @description Controls access to a user's cognitive context (memories).
+       * @path /users/{userId}/cognitive_context/{contextId}
+       * @allow (create, get, list) An authenticated user managing their own memories.
+       * @principle Enforces strict ownership for private cognitive data.
+       */
+      match /cognitive_context/{contextId} {
+          allow get, list, create: if isOwner(userId);
+          allow update, delete: if isOwner(userId); // Allow owners to modify/delete their thoughts
+      }
     }
 
     /**
