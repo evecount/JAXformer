@@ -1,3 +1,4 @@
+
 import { Header } from '@/components/header';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
@@ -19,10 +20,10 @@ export default function JaxPerformancePage() {
           <div className="mb-8">
             <Badge variant="outline">Performance</Badge>
             <h1 className="mt-4 text-4xl font-bold tracking-tight md:text-5xl">
-              JAX for Performance & Scale
+              JAX: The High-Performance Engine
             </h1>
             <p className="mt-4 text-xl text-muted-foreground">
-              JAX is the modern, functional programming library from Google designed specifically for high-performance numerical computing, particularly for Machine Learning.
+              Think of it this way: if a standard ML library is a reliable family car, JAX is the engine for a track-focused supercar. It's built for one thing: maximum performance at scale.
             </p>
           </div>
 
@@ -34,7 +35,7 @@ export default function JaxPerformancePage() {
             </p>
           </Section>
 
-          <Section title="Functional Purity & Transformations">
+          <Section title="Functional Purity & Program Transformations">
             <p>
               JAX enforces pure functions (functions without side effects). This predictable structure allows for a set of powerful program transformations that are key to its performance.
             </p>
