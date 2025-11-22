@@ -1,4 +1,5 @@
 
+
 import { Header } from '@/components/header';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -120,7 +121,7 @@ export default function JaxConceptsPage() {
               </Card>
             </div>
              <p>
-              The two main challenges optimized by the AI builder are the choices for $d_{model}$ (Embedding Dimension) and $N_{heads}$ (Number of Heads). These must be balanced for task complexity and $d_k$ (head dimension) to ensure efficient sharding on a TPU.
+              The two main challenges optimized by the AI builder are the choices for the model dimension (d_model) and number of heads (N_heads). These must be balanced for task complexity and head dimension (d_k) to ensure efficient sharding on a TPU.
             </p>
             <p className="mt-4">
               The Multi-Head Attention formula is:
