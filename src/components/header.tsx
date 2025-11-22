@@ -41,6 +41,12 @@ export function Header() {
           >
             Marketplace
           </Link>
+          <Link
+            href="/about"
+            className="text-foreground/60 transition-colors hover:text-foreground/80"
+          >
+            About
+          </Link>
         </nav>
         <div className="flex flex-1 items-center justify-end space-x-4">
           <AuthStatus />
