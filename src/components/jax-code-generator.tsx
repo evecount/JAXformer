@@ -28,8 +28,19 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { CodeBlock } from "./code-block";
+import { RadioGroup, RadioGroupItem } from "./ui/radio-group";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "./ui/select";
 
 const formSchema = z.object({
+  taskType: z.string().min(1, { message: "Please select a task type." }),
+  latency: z.enum(["low", "medium", "high"]),
+  database: z.enum(["none", "firestore", "bigquery"]),
   taskDescription: z
     .string()
     .min(10, { message: "Please enter at least 10 characters." }),
@@ -45,6 +56,9 @@ export function JaxCodeGenerator() {
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
+      taskType: "text-classification",
+      latency: "medium",
+      database: "none",
       taskDescription: "",
     },
   });
@@ -60,7 +74,8 @@ export function JaxCodeGenerator() {
       toast({
         variant: "destructive",
         title: "Error Generating Code",
-        description: "There was an issue generating the JAX code. Please try again.",
+        description:
+          "There was an issue generating the JAX code. Please try again.",
       });
     } finally {
       setIsLoading(false);
@@ -78,7 +93,115 @@ export function JaxCodeGenerator() {
               will generate the JAX/FLAX code for it.
             </CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <FormField
+                control={form.control}
+                name="taskType"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Task Type</FormLabel>
+                    <Select
+                      onValueChange={field.onChange}
+                      defaultValue={field.value}
+                    >
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select a task type" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="text-classification">
+                          Text Classification
+                        </SelectItem>
+                        <SelectItem value="named-entity-recognition">
+                          Named Entity Recognition
+                        </SelectItem>
+                        <SelectItem value="image-generation">
+                          Image Generation
+                        </SelectItem>
+                        <SelectItem value="language-translation">
+                          Language Translation
+                        </SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="latency"
+                render={({ field }) => (
+                  <FormItem className="space-y-3">
+                    <FormLabel>Expected Latency</FormLabel>
+                    <FormControl>
+                      <RadioGroup
+                        onValueChange={field.onChange}
+                        defaultValue={field.value}
+                        className="flex space-x-4"
+                      >
+                        <FormItem className="flex items-center space-x-2 space-y-0">
+                          <FormControl>
+                            <RadioGroupItem value="low" />
+                          </FormControl>
+                          <FormLabel className="font-normal">Low</FormLabel>
+                        </FormItem>
+                        <FormItem className="flex items-center space-x-2 space-y-0">
+                          <FormControl>
+                            <RadioGroupItem value="medium" />
+                          </FormControl>
+                          <FormLabel className="font-normal">Medium</FormLabel>
+                        </FormItem>
+                        <FormItem className="flex items-center space-x-2 space-y-0">
+                          <FormControl>
+                            <RadioGroupItem value="high" />
+                          </FormControl>
+                          <FormLabel className="font-normal">High</FormLabel>
+                        </FormItem>
+                      </RadioGroup>
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+            <FormField
+              control={form.control}
+              name="database"
+              render={({ field }) => (
+                <FormItem className="space-y-3">
+                  <FormLabel>Database Integration</FormLabel>
+                  <FormControl>
+                    <RadioGroup
+                      onValueChange={field.onChange}
+                      defaultValue={field.value}
+                      className="flex flex-wrap gap-4"
+                    >
+                      <FormItem className="flex items-center space-x-2 space-y-0">
+                        <FormControl>
+                          <RadioGroupItem value="none" />
+                        </FormControl>
+                        <FormLabel className="font-normal">None</FormLabel>
+                      </FormItem>
+                      <FormItem className="flex items-center space-x-2 space-y-0">
+                        <FormControl>
+                          <RadioGroupItem value="firestore" />
+                        </FormControl>
+                        <FormLabel className="font-normal">Firestore</FormLabel>
+                      </FormItem>
+                      <FormItem className="flex items-center space-x-2 space-y-0">
+                        <FormControl>
+                          <RadioGroupItem value="bigquery" />
+                        </FormControl>
+                        <FormLabel className="font-normal">BigQuery</FormLabel>
+                      </FormItem>
+                    </RadioGroup>
+                  </FormControl>
+                   <FormMessage />
+                </FormItem>
+              )}
+            />
             <FormField
               control={form.control}
               name="taskDescription"
@@ -113,7 +236,7 @@ export function JaxCodeGenerator() {
         <div className="p-6 pt-0">
           {isLoading ? (
             <div className="space-y-4">
-               <div className="flex items-center justify-between px-4 py-2 border-b rounded-t-lg border-slate-700 bg-slate-900">
+              <div className="flex items-center justify-between px-4 py-2 border-b rounded-t-lg border-slate-700 bg-slate-900">
                 <span className="text-xs font-semibold text-slate-400">
                   Generated Code
                 </span>

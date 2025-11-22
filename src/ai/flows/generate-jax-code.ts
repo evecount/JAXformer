@@ -12,9 +12,20 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const GenerateJaxCodeInputSchema = z.object({
+  taskType: z.string().describe('The type of task for the model.'),
+  latency: z
+    .string()
+    .describe('The expected latency for the model (low, medium, or high).'),
+  database: z
+    .string()
+    .describe(
+      'The database integration preference (none, firestore, bigquery).'
+    ),
   taskDescription: z
     .string()
-    .describe('The description of the task for which the JAX/FLAX code should be generated.'),
+    .describe(
+      'The detailed description of the task for which the JAX/FLAX code should be generated.'
+    ),
 });
 export type GenerateJaxCodeInput = z.infer<typeof GenerateJaxCodeInputSchema>;
 
@@ -25,7 +36,9 @@ const GenerateJaxCodeOutputSchema = z.object({
 });
 export type GenerateJaxCodeOutput = z.infer<typeof GenerateJaxCodeOutputSchema>;
 
-export async function generateJaxCode(input: GenerateJaxCodeInput): Promise<GenerateJaxCodeOutput> {
+export async function generateJaxCode(
+  input: GenerateJaxCodeInput
+): Promise<GenerateJaxCodeOutput> {
   return generateJaxCodeFlow(input);
 }
 
@@ -35,9 +48,12 @@ const prompt = ai.definePrompt({
   output: {schema: GenerateJaxCodeOutputSchema},
   prompt: `You are an expert JAX/FLAX code generator for transformer models.
 
-  Based on the task description, generate the JAX/FLAX code for a transformer block.
+  Based on the user's requirements, generate the JAX/FLAX code for a transformer block or a related component. Pay close attention to the constraints and preferences provided.
 
-  Task Description: {{{taskDescription}}}
+  - Task Type: {{{taskType}}}
+  - Expected Latency: {{{latency}}} (Optimize for speed if low, for accuracy if high)
+  - Database Integration: {{{database}}} (If not 'none', consider adding placeholders or comments for data loading from this source)
+  - Detailed Description: {{{taskDescription}}}
   `,
 });
 
