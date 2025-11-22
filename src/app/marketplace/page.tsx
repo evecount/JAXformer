@@ -354,7 +354,7 @@ export default function MarketplacePage() {
             <div className="text-center py-12">
               <Code className="w-16 h-16 mx-auto text-muted-foreground mb-4" />
               <h3 className="text-xl font-semibold">No Templates Yet</h3>
-              <p className="text-muted-foreground mt-2">Be the first to contribute to the marketplace! Run `npm run db:seed` to populate initial templates.</p>
+              <p className="text-muted-foreground mt-2">Be the first to contribute to the marketplace!</p>
             </div>
           )}
 
