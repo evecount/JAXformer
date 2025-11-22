@@ -42,40 +42,6 @@ import React from 'react';
 import { collection } from 'firebase/firestore';
 import Link from 'next/link';
 
-const mockTemplates: WithId<Template>[] = [
-  {
-    id: 'mock-1',
-    name: 'TPU-Optimized Attention',
-    description: 'A highly optimized multi-head attention implementation designed for maximum throughput on Google TPUs.',
-    creatorId: 'JaxProf',
-    price: 49,
-    timeSaved: '15+ hours',
-    jaxCode: `import jax.numpy as jnp\nfrom flax import linen as nn\n\nclass OptimizedAttention(nn.Module):\n    num_heads: int\n    head_dim: int\n\n    @nn.compact\n    def __call__(self, x):\n        # Fused QKV projection for efficiency\n        qkv = nn.Dense(features=self.num_heads * self.head_dim * 3)(x)\n        # ... more optimized JAX code ...\n        return qkv # Placeholder`,
-    createdAt: new Date().toISOString(),
-  },
-  {
-    id: 'mock-2',
-    name: 'Mixture-of-Experts (MoE) Layer',
-    description: 'A sparse MoE layer for JAX/FLAX that allows for a massive increase in model parameters with a minimal increase in computational cost.',
-    creatorId: 'ExpertCoder',
-    price: 99,
-    timeSaved: '40+ hours',
-    jaxCode: `import jax\nfrom flax import linen as nn\n\nclass MoELayer(nn.Module):\n    num_experts: int\n    top_k: int\n\n    @nn.compact\n    def __call__(self, x):\n        # Gating network to select best experts\n        gate = nn.Dense(features=self.num_experts)(x)\n        # ... expert selection and routing logic ...\n        return x # Placeholder`,
-    createdAt: new Date().toISOString(),
-  },
-  {
-    id: 'mock-3',
-    name: 'RoPE (Rotary Positional Embeddings)',
-    description: 'An implementation of Rotary Positional Embeddings (RoPE) to improve long-sequence performance without absolute positional encodings.',
-    creatorId: 'PositionMaster',
-    price: 29,
-    timeSaved: '10+ hours',
-    jaxCode: `import jax.numpy as jnp\n\ndef apply_rotary_embeddings(x, freqs):\n    # Apply rotary embeddings to query and key matrices\n    # ... implementation of RoPE ...\n    return x_rotated # Placeholder`,
-    createdAt: new Date().toISOString(),
-  },
-];
-
-
 function TemplateCard({ template }: { template: WithId<Template> }) {
   const useTemplateLink = `/pipeline?templateName=${encodeURIComponent(template.name)}&templateDescription=${encodeURIComponent(template.description)}&templateCode=${encodeURIComponent(template.jaxCode)}`;
   return (
@@ -344,9 +310,6 @@ export default function MarketplacePage() {
   );
   const { data: templates, isLoading, error } = useCollection<Template>(templatesQuery);
 
-  const displayTemplates = (!isLoading && templates?.length === 0) ? mockTemplates : templates;
-
-
   return (
     <div className="flex flex-col w-full bg-background">
       <Header />
@@ -387,16 +350,16 @@ export default function MarketplacePage() {
             </div>
           )}
           
-          {!isLoading && !templates?.length && !mockTemplates?.length && (
+          {!isLoading && !templates?.length && (
             <div className="text-center py-12">
               <Code className="w-16 h-16 mx-auto text-muted-foreground mb-4" />
               <h3 className="text-xl font-semibold">No Templates Yet</h3>
-              <p className="text-muted-foreground mt-2">Be the first to contribute to the marketplace!</p>
+              <p className="text-muted-foreground mt-2">Be the first to contribute to the marketplace! Run `npm run db:seed` to populate initial templates.</p>
             </div>
           )}
 
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {displayTemplates?.map((template) => (
+            {templates?.map((template) => (
               <TemplateCard key={template.id} template={template} />
             ))}
           </div>
@@ -405,5 +368,3 @@ export default function MarketplacePage() {
     </div>
   );
 }
-
-    
