@@ -6,6 +6,7 @@ const resources = [
   { href: '/resources/why-the-pipeline', title: 'The "Why" Behind the Pipeline' },
   { href: '/resources/app-walkthrough', title: 'App Walkthrough' },
   { href: '/resources/what-is-an-agent', title: 'What is an AI Agent?' },
+  { href: '/resources/core-pillars', title: 'Core Pillars' },
   { href: '/resources/jax-concepts', title: 'JAX & Transformer Concepts' },
   { href: '/resources/compendium', title: 'The Compendium' },
   { href: '/resources/jax-performance', title: 'JAX for Performance' },

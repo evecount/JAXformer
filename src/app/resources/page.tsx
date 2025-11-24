@@ -30,6 +30,12 @@ const articles = [
     href: '/resources/what-is-an-agent',
     image: placeholderImages.find((p) => p.id === 'what-is-an-agent-thumb'),
   },
+   {
+    title: 'The Unifying Principle: Core Pillars',
+    description: 'The philosophical foundation of the JAXforge, explaining our approach to building intelligent systems.',
+    href: '/resources/core-pillars',
+    image: placeholderImages.find((p) => p.id === 'compendium-thumb'),
+  },
   {
     title: 'JAX and Transformer LLM: Core Concepts',
     description:
