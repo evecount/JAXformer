@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import TelegramBot from 'node-telegram-bot-api';
-import { processTelegramMessage } from '@/ai/flows/telegram-chat';
+import { processSupportMessage } from '@/ai/flows/support-chat-flow';
 
 const token = process.env.TELEGRAM_BOT_TOKEN;
 
@@ -29,7 +29,7 @@ export async function POST(req: NextRequest) {
       const userMessage = message.text;
 
       // Call the Genkit flow to get the AI's response.
-      const aiResponse = await processTelegramMessage({ message: userMessage });
+      const aiResponse = await processSupportMessage({ message: userMessage });
 
       // Send the response back to the user via the Telegram API.
       // We use fetch directly here to avoid running a full bot instance on the server.
