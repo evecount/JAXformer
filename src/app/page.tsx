@@ -55,8 +55,8 @@ export default function Home() {
               </div>
               <div className="mt-8 flex justify-center">
                 <Button asChild size="lg">
-                  <Link href="/agent-zero">
-                    Begin Consultation
+                  <Link href="/register">
+                    Get Started
                     <ArrowRight className="ml-2" />
                   </Link>
                 </Button>

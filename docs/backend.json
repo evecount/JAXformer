@@ -65,6 +65,50 @@
         "configData",
         "createdDate"
       ]
+    },
+    "CognitiveContext": {
+      "title": "Cognitive Context",
+      "description": "Represents a single strategic thought, justification, or action taken by the user, forming a node in their cognitive graph.",
+      "type": "object",
+      "properties": {
+        "content": {
+          "type": "string",
+          "description": "The core text of the memory or thought."
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Keywords for categorizing the context (e.g., 'jax-generation', 'stage-1')."
+        },
+        "salience": {
+          "type": "number",
+          "description": "Importance score of the memory (0.0 to 1.0)."
+        },
+        "parentId": {
+          "type": "string",
+          "description": "Optional ID of a parent context, for creating threaded thoughts."
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation time of the memory."
+        },
+        "last_used": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of the last time this memory was accessed."
+        },
+        "engagement_score": {
+          "type": "number",
+          "description": "A score that decays over time, boosted by usage."
+        }
+      },
+      "required": [
+        "content",
+        "salience"
+      ]
     }
   },
   "auth": {

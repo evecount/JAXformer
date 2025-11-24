@@ -2,18 +2,14 @@
 
 import { useAuth, useUser } from '@/firebase';
 import { Button } from './ui/button';
-import { initiateAnonymousSignIn } from '@/firebase/non-blocking-login';
 import { Avatar, AvatarFallback } from './ui/avatar';
 import { LogIn, User as UserIcon } from 'lucide-react';
 import { Skeleton } from './ui/skeleton';
+import Link from 'next/link';
 
 export function AuthStatus() {
   const { user, isUserLoading } = useUser();
   const auth = useAuth();
-
-  const handleSignIn = () => {
-    initiateAnonymousSignIn(auth);
-  };
 
   if (isUserLoading) {
     return <Skeleton className="h-8 w-24" />;
@@ -21,10 +17,17 @@ export function AuthStatus() {
 
   if (!user) {
     return (
-      <Button variant="outline" onClick={handleSignIn}>
-        <LogIn className="mr-2 h-4 w-4" />
-        Sign In
-      </Button>
+      <div className="flex items-center gap-2">
+        <Button variant="ghost" asChild>
+           <Link href="/login">
+            <LogIn className="mr-2 h-4 w-4" />
+            Login
+          </Link>
+        </Button>
+        <Button asChild>
+          <Link href="/register">Register</Link>
+        </Button>
+      </div>
     );
   }
 
