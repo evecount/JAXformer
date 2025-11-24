@@ -3,6 +3,7 @@
 import { Header } from '@/components/header';
 import { JaxCodeGenerator } from '@/components/jax-code-generator';
 import { LLMConfigurator } from '@/components/llm-configurator';
+import { ToolForge } from '@/components/tool-forge';
 import { TransformerArchitecture } from '@/components/transformer-architecture';
 import {
   Card,
@@ -93,34 +94,7 @@ export default function PipelinePage() {
             </TabsContent>
 
             <TabsContent value="stage-2" className="mt-6">
-              <Card className="p-6">
-                <CardHeader>
-                  <CardTitle>Stage 2: Forge Agent Tools (ToolForge)</CardTitle>
-                  <CardDescription>
-                    This is where you give an agent its capabilities. Wrap core
-                    models and external APIs into secure, callable tools.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <StageCard
-                    icon={Wrench}
-                    title="Coming Soon: The ToolForge UI"
-                  >
-                    <CardDescription>
-                      The ToolForge will allow you to wrap any
-                      capability—from your JAX model to a third-party API—into a
-                      secure tool that your agent can intelligently decide to
-                      use.
-                    </CardDescription>
-                    <p className="text-xs font-mono text-muted-foreground mt-4">
-                      [Agent decides to call `calculate_market_value`]
-                      <br />
-                      [Agent executes tool with arguments: &#123;company:
-                      "Example Inc"&#125;]
-                    </p>
-                  </StageCard>
-                </CardContent>
-              </Card>
+              <ToolForge />
             </TabsContent>
 
             <TabsContent value="stage-3" className="mt-6">
