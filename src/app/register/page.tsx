@@ -15,11 +15,14 @@ import {
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/firebase';
-import { initiateEmailSignUp } from '@/firebase/non-blocking-login';
+import { initiateEmailSignUp, initiateGoogleSignIn } from '@/firebase/non-blocking-login';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 import { Header } from '@/components/header';
 import Link from 'next/link';
+import { Separator } from '@/components/ui/separator';
+import { Icons } from '@/components/icons';
+
 
 const formSchema = z.object({
   email: z.string().email({ message: 'Invalid email address.' }),
@@ -40,21 +43,23 @@ export default function RegisterPage() {
   });
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
-    try {
-      await initiateEmailSignUp(auth, values.email, values.password);
-      toast({
-        title: 'Registration Successful',
-        description: "Welcome to JAXforge! You're now signed in.",
-      });
-      router.push('/pipeline');
-    } catch (error: any) {
-      console.error('Registration Error:', error);
-      toast({
-        variant: 'destructive',
-        title: 'Registration Failed',
-        description: error.message || 'An unexpected error occurred. Please try again.',
-      });
-    }
+    if (!auth) return;
+    initiateEmailSignUp(auth, values.email, values.password);
+    toast({
+      title: 'Registration Submitted',
+      description: "Welcome to JAXforge! You will be signed in and redirected shortly.",
+    });
+    router.push('/pipeline');
+  }
+
+  async function handleGoogleSignIn() {
+    if (!auth) return;
+    initiateGoogleSignIn(auth);
+    toast({
+        title: 'Signing Up with Google...',
+        description: "Please follow the prompts. You will be redirected shortly.",
+    });
+    router.push('/pipeline');
   }
 
   return (
@@ -67,6 +72,13 @@ export default function RegisterPage() {
                 <CardDescription>Join the JAXforge and start building.</CardDescription>
             </CardHeader>
             <CardContent>
+                <Button variant="outline" className="w-full" onClick={handleGoogleSignIn}>
+                    <Icons.google className="mr-2 h-4 w-4" />
+                    Sign up with Google
+                </Button>
+                
+                <Separator className="my-4" />
+
                 <Form {...form}>
                     <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
                     <FormField
@@ -96,7 +108,7 @@ export default function RegisterPage() {
                         )}
                     />
                     <Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>
-                        {form.formState.isSubmitting ? 'Registering...' : 'Create Account'}
+                        {form.formState.isSubmitting ? 'Registering...' : 'Sign Up with Email'}
                     </Button>
                     </form>
                 </Form>
