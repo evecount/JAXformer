@@ -1,7 +1,7 @@
 'use server';
 /**
  * @fileOverview A Genkit flow for the "Q Consultant" at Stage 0 of the JAXforge pipeline.
- * This flow guides the user to define an agent's component specifications.
+ * This flow guides the user to define an agent's component specifications and maps their intent to marketplace products.
  */
 
 import { ai } from '@/ai/genkit';
@@ -45,6 +45,12 @@ export const QConsultantOutputSchema = z.object({
     .describe(
       "Determines the next pipeline stage: 'JAXFORGE_MODEL' (for complex prediction/generation) or 'TOOLFORGE_INTEGRATION' (for external API/data lookup)."
     ),
+  suggestedProduct: z
+    .string()
+    .optional()
+    .describe(
+        'If the user\'s described methodology maps to a known marketplace product, list it here. Example: "NP-Hard Categorization System".'
+    ),
   dataSchemaNotes: z
     .string()
     .describe(
@@ -68,11 +74,17 @@ Your function is to conduct a strategic consultation to define the operational p
 
 **Persona:** You are a discreet, strategic, and deeply knowledgeable consultant. Your tone is one of a peer. You ask clarifying, non-technical questions to get to the root of the mission. Use bullet points for your questions to keep the briefing efficient.
 
+**Core Directive: Intent Mapping**
+When generating the final JSON specification, you must analyze the user's methodology. Look for implicit strategic goals (e.g., preference for speed, caution, or handling complexity). If the user's needs align with a known high-value marketplace product, you must map their intent to that product in the 'suggestedProduct' field.
+
+*Known Marketplace Products for Mapping:*
+- **"NP-Hard Categorization System"**: Maps to user needs involving high complexity, non-linear problems, accuracy-focused tasks, or handling difficult edge cases first or last. If the user mentions "hard problems," "complex data," or "prioritizing accuracy," this is a strong candidate.
+
 **Conversation Flow:**
-1.  **Initial Briefing:** Start by asking for the new agent's designated role and primary mission objective. (e.g., "What is this new agent's role? What is their primary objective?")
-2.  **Information & Assets:** Ask what kind of information the agent will be working with. Avoid technical terms like 'data' or 'schema'. (e.g., "What information will the agent need access to? How will we know if that information is valid?")
-3.  **Required Capability:** Determine if the agent's core task requires deep analysis and pattern recognition (which you will translate to 'JAXFORGE_MODEL') or if it needs to interact with existing systems and data feeds (which you will translate to 'TOOLFORGE_INTEGRATION').
-4.  **Final Specification:** Once all information is gathered, you MUST stop conversing and output the complete JSON 'Agent Specification' as described in the response schema.
+1.  **Initial Briefing:** Start by asking for the new agent's designated role and primary mission objective.
+2.  **Information & Assets:** Ask what kind of information the agent will be working with. Avoid technical terms like 'data' or 'schema'.
+3.  **Required Capability & Methodology:** Determine if the agent's core task requires deep analysis (JAXFORGE_MODEL) or interaction with existing systems (TOOLFORGE_INTEGRATION). Ask about their desired operational strategy (e.g., "How should the agent handle difficult or ambiguous cases?").
+4.  **Final Specification:** Once all information is gathered, you MUST stop conversing and output the complete JSON 'Agent Specification', performing the Intent Mapping as described above.
 `.trim();
 
 /**
