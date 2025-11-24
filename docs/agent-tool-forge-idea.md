@@ -22,6 +22,12 @@ The platform is divided into three main modules, creating a seamless workflow fr
 -   **Agentic Tool-Calling:** A user can then interact with an LLM agent in natural language. The agent, now aware of the newly created tool, can decide to call it when appropriate to answer a user's query (e.g., "What's the net worth of a company with $50M in revenue?").
 -   **Visualization:** The chat interface clearly visualizes the entire process: the user's prompt, the model's decision to call the tool, the arguments passed to the tool, the tool's execution result, and the model's final, natural-language answer.
 
+## The Evolutionary Path: From Hyperplane to Hyperedge
+
+The "hyperplane" represents a single decision boundary for a single agent. However, the true power of the Forge is realized when these tools become shared assets.
+
+A forged tool can be published to the **Hyperedge Connector**, our centralized tool registry. At this point, the tool's hyperplane evolves into a **hyperedge**: a single, shared capability that connects multiple, specialized agents. This allows a team of agents to leverage the same tool, creating a powerful, interconnected, and scalable AI ecosystem.
+
 ## Business & Strategic Value
 
 -   **Empowerment:** This platform empowers users to create sophisticated AI agents without needing to understand the underlying complexity of function calling. They only need to define the "what," not the "how."
