@@ -109,6 +109,174 @@
         "content",
         "salience"
       ]
+    },
+    "JAXforgeSpec": {
+      "title": "JAXforge Specification (Stage 1)",
+      "description": "Data contract for the JAXforge engine to generate a JAX/FLAX model.",
+      "type": "object",
+      "properties": {
+        "modelId": { "type": "string", "description": "Unique identifier for the model." },
+        "modelCode": { "type": "string", "description": "Runnable Python/FLAX code for the model." },
+        "architectureParams": {
+          "type": "object",
+          "description": "The Core JAX Architecture Blueprint.",
+          "properties": {
+            "dModel": { "type": "number", "description": "Embedding Dimension." },
+            "nHeads": { "type": "number", "description": "Number of Attention Heads." },
+            "layers": { "type": "number", "description": "Depth of the Transformer Stack." }
+          },
+          "required": ["dModel", "nHeads", "layers"]
+        },
+        "trainingConfig": {
+          "type": "object",
+          "description": "The Antigravity Optimization Contract for GCE.",
+          "properties": {
+            "optimizer": { "type": "string", "description": "Optimization algorithm (e.g., ADAMW)." },
+            "maxSteps": { "type": "number", "description": "Maximum training steps allowed." },
+            "targetHardware": { "type": "string", "description": "Target hardware (e.g., TPU_V4)." }
+          },
+          "required": ["optimizer", "maxSteps", "targetHardware"]
+        },
+        "deploymentNotes": { "type": "string", "description": "Guidance on security and sharding strategy." }
+      },
+      "required": ["modelId", "modelCode", "architectureParams", "trainingConfig"]
+    },
+    "ToolForgeSpec": {
+      "title": "ToolForge Specification (Stage 2)",
+      "description": "Data contract to create a secure, runnable agent tool.",
+      "type": "object",
+      "properties": {
+        "toolId": { "type": "string", "description": "Unique identifier for the tool." },
+        "functionDeclaration": { "type": "object", "description": "The Gemini Function Declaration schema for the tool.", "additionalProperties": true },
+        "functionCode": { "type": "string", "description": "The runnable JavaScript code for the tool's logic." },
+        "agentPersonaHint": { "type": "string", "description": "A hint for Stage 3 on how the agent should use this tool." },
+        "runtimeConfig": {
+          "type": "object",
+          "description": "The Execution Security Contract.",
+          "properties": {
+            "timeoutSeconds": { "type": "number", "description": "Max execution time." },
+            "networkAccess": { "type": "boolean", "description": "If the tool requires external network access." },
+            "billingCategory": { "type": "string", "description": "Category for calculating compute credits." }
+          },
+          "required": ["timeoutSeconds", "networkAccess", "billingCategory"]
+        }
+      },
+      "required": ["toolId", "functionDeclaration", "functionCode", "runtimeConfig"]
+    },
+    "AgentForgeSpec": {
+      "title": "AgentForge Specification (Stage 3)",
+      "description": "Final assembly instructions for the complete agent.",
+      "type": "object",
+      "properties": {
+        "agentId": { "type": "string", "description": "Unique identifier for the assembled agent." },
+        "baseModel": { "type": "string", "description": "The foundational LLM (e.g., gemini-2.5-flash)." },
+        "agentPersona": { "type": "string", "description": "The Personality Contract defining the agent's tone and role." },
+        "coreDirectives": { "type": "array", "items": { "type": "string" }, "description": "Core operational rules for governance." },
+        "toolSequence": { "type": "array", "items": { "type": "string" }, "description": "The Orchestration Contract defining the order of tool use." },
+        "governanceCheck": {
+          "type": "object",
+          "description": "Defines Expert-in-the-Loop requirements.",
+          "properties": {
+            "confidenceThreshold": { "type": "number", "description": "Minimum confidence required before outputting a result." },
+            "humanInterventionToolId": { "type": "string", "description": "The tool to call if the threshold is not met." }
+          }
+        },
+        "componentDependencies": { "type": "array", "items": { "type": "string" }, "description": "List of Stage 1/2 component IDs used." }
+      },
+      "required": ["agentId", "baseModel", "agentPersona", "coreDirectives", "componentDependencies"]
+    },
+    "DeployForgeSpec": {
+      "title": "DeployForge Specification (Stage 4)",
+      "description": "MLOps configuration to deploy the agent to production.",
+      "type": "object",
+      "properties": {
+        "deploymentId": { "type": "string", "description": "Unique ID for the live service instance." },
+        "agentId": { "type": "string", "description": "Reference to the assembled agent from Stage 3." },
+        "serviceEndpoint": { "type": "string", "format": "uri", "description": "The final API endpoint for the agent." },
+        "resourceConfig": {
+          "type": "object",
+          "description": "The Scalability Contract for cloud resources.",
+          "properties": {
+            "minInstances": { "type": "number" },
+            "maxInstances": { "type": "number" },
+            "hardwareAssignment": { "type": "string" }
+          },
+          "required": ["minInstances", "maxInstances", "hardwareAssignment"]
+        },
+        "monitoringMetrics": { "type": "array", "items": { "type": "string" }, "description": "List of KPIs to track." },
+        "billingHook": {
+          "type": "object",
+          "description": "The Antigravity Billing Contract.",
+          "properties": {
+            "queueTarget": { "type": "string", "description": "Pub/Sub topic for usage logs." },
+            "deductionRateModel": { "type": "string", "description": "ID of the formula for credit deduction." }
+          }
+        },
+        "cognitiveDecaySchedule": { "type": "string", "description": "CRON schedule for the cognitive decay service." }
+      },
+      "required": ["deploymentId", "agentId", "serviceEndpoint", "resourceConfig", "billingHook"]
+    },
+    "FeedbackLoopSpec": {
+      "title": "Feedback & Evolution Loop (Stage 5)",
+      "description": "Contract for ingesting raw performance data from the live agent.",
+      "type": "object",
+      "properties": {
+        "ingestionId": { "type": "string", "description": "Unique ID for this feedback batch." },
+        "deploymentId": { "type": "string", "description": "Reference to the live service instance." },
+        "dataBatch": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "sessionId": { "type": "string" },
+              "eventTime": { "type": "string", "format": "date-time" },
+              "toolCallOutcome": { "type": "object", "additionalProperties": true },
+              "userRating": { "type": "number" },
+              "missionDriftFlag": { "type": "boolean" }
+            },
+            "required": ["sessionId", "eventTime"]
+          }
+        },
+        "storageTarget": { "type": "string", "description": "Cloud Storage location for the raw data batch." }
+      },
+      "required": ["ingestionId", "deploymentId", "dataBatch", "storageTarget"]
+    },
+    "GovernForgeSpec": {
+      "title": "GovernForge Specification (Stage 6)",
+      "description": "Contract for the continuous governance and reinforcement learning loop.",
+      "type": "object",
+      "properties": {
+        "governanceId": { "type": "string", "description": "Unique ID for this continuous optimization pipeline." },
+        "deploymentId": { "type": "string", "description": "Reference to the live service instance." },
+        "feedbackSource": { "type": "array", "items": { "type": "string" }, "description": "Sources of governance data." },
+        "reinforcementConfig": {
+          "type": "object",
+          "description": "The RLHF Contract.",
+          "properties": {
+            "humanApprovalRate": { "type": "number" },
+            "retrainingThreshold": { "type": "number" }
+          },
+          "required": ["retrainingThreshold"]
+        },
+        "memoryMaintenance": {
+          "type": "object",
+          "description": "The Cognitive Decay Contract.",
+          "properties": {
+            "decayRate": { "type": "number" },
+            "pruningAge": { "type": "number", "description": "Age in days." }
+          },
+          "required": ["decayRate", "pruningAge"]
+        },
+        "missionDriftMonitor": {
+          "type": "object",
+          "description": "The Alignment Contract.",
+          "properties": {
+            "originalObjective": { "type": "string" },
+            "keywordAlerts": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      },
+      "required": ["governanceId", "deploymentId", "reinforcementConfig", "memoryMaintenance"]
     }
   },
   "auth": {
@@ -160,3 +328,4 @@
     "reasoning": "The Firestore structure is designed to ensure Authorization Independence, support required QAPs (Queries and Permissions), and maintain data clarity.  Authorization Independence is achieved by leveraging path-based ownership for `LLMConfiguration` entities, which are owned by users. This means that access control can be enforced based on the path `/users/{userId}/llmConfigurations/{llmConfigurationId}` without requiring `get()` calls to parent documents.  Structural Segregation ensures that all documents within a collection have the same security requirements. We accomplish this by dedicating the `llmConfigurations` subcollection exclusively to LLM configurations owned by a particular user. Access Modeling is used for user-owned data via hierarchical paths. QAPs are supported by this structure because listing configurations for a specific user is a simple query based on the collection group and `userId`."
   }
 }
+    
