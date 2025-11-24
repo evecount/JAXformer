@@ -6,25 +6,12 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
 import { defineTool } from 'genkit';
-
-// Define schemas for chat interaction
-const ChatMessageSchema = z.object({
-  role: z.enum(['user', 'model', 'tool']),
-  content: z.string(),
-});
-export type ChatMessage = z.infer<typeof ChatMessageSchema>;
-
-export const AgentChatInputSchema = z.object({
-  history: z.array(ChatMessageSchema),
-  // The tool definition is passed as a JSON string to be parsed on the server
-  toolDefinitionJson: z.string().optional(),
-});
-export type AgentChatInput = z.infer<typeof AgentChatInputSchema>;
-
-export const AgentChatOutputSchema = z.object({
-  message: ChatMessageSchema,
-});
-export type AgentChatOutput = z.infer<typeof AgentChatOutputSchema>;
+import {
+  AgentChatInputSchema,
+  ChatMessageSchema,
+  type AgentChatInput,
+  type AgentChatOutput,
+} from './types';
 
 export async function agentChat(
   input: AgentChatInput

@@ -3,13 +3,8 @@
 import { useState, useEffect, useRef } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
-import { forgeTool, ForgeToolOutput } from '@/ai/flows/forge-tool-flow';
-import {
-  agentChat,
-  ChatMessage,
-  AgentChatInput,
-} from '@/ai/flows/agent-chat-flow';
+import { forgeTool } from '@/ai/flows/forge-tool-flow';
+import { agentChat } from '@/ai/flows/agent-chat-flow';
 import {
   Card,
   CardContent,
@@ -33,13 +28,13 @@ import { cn } from '@/lib/utils';
 import { Bot, Code, Hammer, Sparkles, User, FileJson, Play } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Skeleton } from './ui/skeleton';
-
-const toolForgeSchema = z.object({
-  description: z
-    .string()
-    .min(10, 'Please describe the tool in at least 10 characters.'),
-});
-type ToolForgeValues = z.infer<typeof toolForgeSchema>;
+import {
+  AgentChatInput,
+  ChatMessage,
+  ForgeToolOutput,
+  toolForgeSchema,
+  ToolForgeValues,
+} from '@/ai/flows/types';
 
 const LoadingSpinner = () => (
   <div className="border-2 border-background/20 border-t-background rounded-full w-4 h-4 animate-spin"></div>

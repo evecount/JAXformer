@@ -4,38 +4,12 @@
  */
 
 import { ai } from '@/ai/genkit';
-import { z } from 'zod';
-
-export const ForgeToolInputSchema = z.object({
-  description: z
-    .string()
-    .describe('A natural language description of what the tool should do.'),
-});
-export type ForgeToolInput = z.infer<typeof ForgeToolInputSchema>;
-
-const ToolParameterSchema = z.object({
-  name: z.string().describe('The parameter name.'),
-  description: z.string().describe('A description of the parameter.'),
-  type: z.string().describe("The parameter's data type (e.g., 'string')."),
-});
-
-const FunctionDeclarationSchema = z.object({
-  name: z.string().describe('The name of the function.'),
-  description: z.string().describe('A description of what the function does.'),
-  parameters: z
-    .array(ToolParameterSchema)
-    .describe('The list of parameters for the function.'),
-});
-
-export const ForgeToolOutputSchema = z.object({
-  functionDeclaration: FunctionDeclarationSchema.describe(
-    "The Gemini function declaration (JSON schema) for the tool, which tells the LLM how and when to call it."
-  ),
-  runnableCode: z
-    .string()
-    .describe("The runnable JavaScript code for the tool's execution."),
-});
-export type ForgeToolOutput = z.infer<typeof ForgeToolOutputSchema>;
+import {
+  ForgeToolInputSchema,
+  ForgeToolOutputSchema,
+  type ForgeToolInput,
+  type ForgeToolOutput,
+} from './types';
 
 export async function forgeTool(
   input: ForgeToolInput
