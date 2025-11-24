@@ -1,3 +1,4 @@
+
 [
   {
     "id": "tpu-optimized-attention",
@@ -28,10 +29,10 @@
   },
   {
     "id": "np-hard-categorization-system",
-    "name": "NP-Hard Categorization System",
-    "description": "A complete system for solving non-linear, high-dimensional classification problems. Includes a curated, barely-separable dataset and a JAX model optimized for maximum feature extraction.",
+    "name": "NP-Hard Categorization System: JAX/FLAX Advanced Classifier",
+    "description": "The Forge's most challenging and rewarding training package. Designed to teach AI agents to solve complex, non-linear classification tasks—the true measure of a model's representational capacity. This package is rooted in superior learning methodology and architectural efficiency. Includes: 1) Curated NP-Hard Synthetic Dataset: A uniquely engineered, small dataset that forces the JAX model to find non-obvious, high-dimensional decision boundaries, maximizing the efficiency of your TPU training time. 2) Optimized JAXforge Code: Includes the complete Python/FLAX architecture (optimized for d_model=256 and N_heads=16) and a step-by-step guide on SPMD sharding for instantaneous deployment on high-performance accelerators. 3) AgentForge Logic & Governance: Features a pre-built Agentic workflow with a Confidence Check Tool (simulating the Expert-in-the-Loop methodology). The agent will only output a classification if its prediction confidence exceeds 95%, ensuring the AI learns to prioritize accuracy and safety. This package not only delivers high performance but also generates Cognitive Context data, proving the strategic trade-offs made during its creation.",
     "creatorId": "TheArchitect",
-    "price": 249,
+    "price": 200,
     "timeSaved": "100+ hours",
     "jaxCode": "import jax\nimport jax.numpy as jnp\nfrom flax import linen as nn\n\n# This system requires a high-capacity model to solve.\n# Recommended hyperparameters: d_model=256, N_heads=16\n\nclass ResidualBlock(nn.Module):\n    @nn.compact\n    def __call__(self, x):\n        # ... implementation of a residual block with LayerNorm ...\n        return x\n\nclass HighCapacityTransformer(nn.Module):\n    d_model: int = 256\n    n_heads: int = 16\n\n    @nn.compact\n    def __call__(self, x):\n        # ... full transformer implementation ...\n        return x"
   }
