@@ -38,6 +38,12 @@ const articles = [
     image: placeholderImages.find((p) => p.id === 'jax-concepts-thumb'),
   },
   {
+    title: 'The Compendium: Standard ML Concepts',
+    description: 'A Rosetta Stone that translates our pipeline language into standard machine learning and DevOps terminology.',
+    href: '/resources/compendium',
+    image: placeholderImages.find((p) => p.id === 'compendium-thumb'),
+  },
+  {
     title: 'JAX for Performance & Scale',
     description:
       "Discover why JAX is the go-to library for high-performance ML, from JIT compilation to massive-scale parallelism.",

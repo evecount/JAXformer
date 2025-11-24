@@ -7,6 +7,7 @@ const resources = [
   { href: '/resources/app-walkthrough', title: 'App Walkthrough' },
   { href: '/resources/what-is-an-agent', title: 'What is an AI Agent?' },
   { href: '/resources/jax-concepts', title: 'JAX & Transformer Concepts' },
+  { href: '/resources/compendium', title: 'The Compendium' },
   { href: '/resources/jax-performance', title: 'JAX for Performance' },
   { href: '/resources/architectural-understanding', title: 'Architectural Understanding' },
   { href: '/resources/customization-innovation', title: 'Customization & Innovation' },
