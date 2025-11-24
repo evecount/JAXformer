@@ -1,3 +1,4 @@
+
 "use client";
 
 import { generateJaxCode } from "@/ai/flows/generate-jax-code";
@@ -38,6 +39,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "./ui/select";
+import { useFirestore, useUser } from "@/firebase";
+import { saveCognitiveContext } from "@/services/cognitive-service";
 
 const formSchema = z.object({
   taskType: z.string().min(1, { message: "Please select a task type." }),
@@ -55,6 +58,8 @@ function JaxCodeGeneratorComponent() {
   const [generatedCode, setGeneratedCode] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
+  const firestore = useFirestore();
+  const { user } = useUser();
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -81,6 +86,20 @@ function JaxCodeGeneratorComponent() {
   async function onSubmit(values: FormValues) {
     setIsLoading(true);
     setGeneratedCode(null);
+
+    if (user && firestore) {
+      const contextToSave = {
+        content: `User initiated a JAX code generation with the following parameters:
+        - Task: ${values.taskType}
+        - Latency: ${values.latency}
+        - Database: ${values.database}
+        - Description: ${values.taskDescription}`,
+        tags: ['jax-generation', 'stage-1', values.taskType],
+        salience: 0.8, // High salience for an explicit user action
+      };
+      saveCognitiveContext(firestore, user.uid, contextToSave);
+    }
+
     try {
       const result = await generateJaxCode(values);
       setGeneratedCode(result.jaxCode);
@@ -281,5 +300,3 @@ export function JaxCodeGenerator() {
     </Suspense>
   )
 }
-
-    
