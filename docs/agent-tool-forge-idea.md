@@ -13,7 +13,7 @@ The platform is divided into three main modules, creating a seamless workflow fr
 
 ### 2. Tool Blueprints (The "Hyperplanes")
 
--   **Gemini Function Declaration (LLM Blueprint):** The system generates the precise JSON schema that the LLM needs to understand *when* and *how* to call the tool. This is the "hyperplane" or decision boundary that the agent uses. It includes detailed descriptions for the function and its parameters.
+-   **Gemini Function Declaration (LLM Blueprint):** The system generates the precise JSON schema that the LLM needs to understand *when* and *how* to call the tool. This is the **"hyperplane"** or decision boundary that the agent uses. It includes detailed descriptions for the function and its parameters.
 -   **Tool Execution Code (Runnable JavaScript):** The system also generates the corresponding JavaScript function that actually performs the task. This code is designed to be safely executed in a sandboxed environment.
 
 ### 3. Live Agent Chat Playground
