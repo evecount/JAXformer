@@ -16,19 +16,21 @@ import { Bot, Cog, Rocket, Wrench } from 'lucide-react';
 
 function StageCard({
   icon: Icon,
+  title,
   children,
 }: {
   icon: React.ElementType;
+  title: string;
   children: React.ReactNode;
 }) {
   return (
-    <Card className="border-dashed bg-muted">
+    <Card className="border-dashed bg-muted/30">
       <CardHeader className="flex flex-row items-center gap-4">
         <div className="w-12 h-12 rounded-full flex-shrink-0 flex items-center justify-center bg-muted-foreground/10">
           <Icon className="w-6 h-6 text-muted-foreground" />
         </div>
         <div>
-          <CardTitle className="text-lg">Coming Soon</CardTitle>
+          <CardTitle className="text-lg">{title}</CardTitle>
         </div>
       </CardHeader>
       <CardContent>{children}</CardContent>
@@ -93,16 +95,19 @@ export default function PipelinePage() {
             <TabsContent value="stage-2" className="mt-6">
               <Card className="p-6">
                 <CardHeader>
-                  <CardTitle>Stage 2: Forge Agent Tools</CardTitle>
+                  <CardTitle>Stage 2: Forge Agent Tools (ToolForge)</CardTitle>
                   <CardDescription>
-                    Once the core model is built, this stage focuses on wrapping
-                    it and other capabilities into secure, callable tools.
+                    This is where you give an agent its capabilities. Wrap core
+                    models and external APIs into secure, callable tools.
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <StageCard icon={Wrench}>
+                  <StageCard
+                    icon={Wrench}
+                    title="Coming Soon: The ToolForge UI"
+                  >
                     <CardDescription>
-                      The Agent Tool Forge will allow you to wrap any
+                      The ToolForge will allow you to wrap any
                       capability—from your JAX model to a third-party API—into a
                       secure tool that your agent can intelligently decide to
                       use.
@@ -121,16 +126,16 @@ export default function PipelinePage() {
             <TabsContent value="stage-3" className="mt-6">
               <Card className="p-6">
                 <CardHeader>
-                  <CardTitle>Stage 3: Forge Agent</CardTitle>
+                  <CardTitle>Stage 3: Forge Agent (AgentForge)</CardTitle>
                   <CardDescription>
                     This is the final assembly line. Define the agent's persona
                     and goals, then equip it with the tools it needs to succeed.
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <StageCard icon={Bot}>
+                  <StageCard icon={Bot} title="Coming Soon: The AgentForge UI">
                     <CardDescription>
-                      The Agent Forge is the final assembly line. Define your
+                      The AgentForge is the final assembly line. Define your
                       agent's purpose and personality, grant it the tools it
                       needs, and prepare it for deployment as an interactive
                       application or a secure API.
@@ -149,16 +154,19 @@ export default function PipelinePage() {
             <TabsContent value="stage-4" className="mt-6">
               <Card className="p-6">
                 <CardHeader>
-                  <CardTitle>Stage 4: Deploy & Monitor Agent</CardTitle>
+                  <CardTitle>Stage 4: Deploy & Monitor (DeployForge)</CardTitle>
                   <CardDescription>
                     The final step is to push your fully-formed agent to
-                    production and observe its performance.
+                    production and observe its performance in the real world.
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <StageCard icon={Rocket}>
+                  <StageCard
+                    icon={Rocket}
+                    title="Coming Soon: The DeployForge UI"
+                  >
                     <CardDescription>
-                      The Deployment Forge will provide one-click deployment to a
+                      The DeployForge will provide one-click deployment to a
                       scalable, secure environment, complete with logging,
                       monitoring, and performance dashboards for your live agent.
                     </CardDescription>
