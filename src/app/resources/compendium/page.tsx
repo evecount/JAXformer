@@ -15,17 +15,13 @@ const Section = ({
   title,
   children,
 }: {
-  title: string;
+  title:string;
   children: React.ReactNode;
 }) => (
   <section className="mb-12">
     <h2 className="text-3xl font-semibold tracking-tight mb-6">{title}</h2>
     {children}
   </section>
-);
-
-const PhaseHeader = ({ title }: { title: string }) => (
-    <h3 className="text-2xl font-bold tracking-tight text-primary mb-4">{title}</h3>
 );
 
 export default function CompendiumPage() {
