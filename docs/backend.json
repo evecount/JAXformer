@@ -1,104 +1,70 @@
 {
   "entities": {
-    "UserProfile": {
+    "User": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "UserProfile",
+      "title": "User",
       "type": "object",
-      "description": "Stores private user data, subscription tier, and compute credits.",
+      "description": "Represents a user of the JAXformer application.",
       "properties": {
-        "userId": {
+        "id": {
           "type": "string",
-          "description": "The unique identifier of the user."
+          "description": "Unique identifier for the User entity."
         },
         "email": {
           "type": "string",
-          "format": "email",
-          "description": "The user's email address."
+          "description": "Email address of the user.",
+          "format": "email"
         },
-        "subscriptionTier": {
+        "username": {
           "type": "string",
-          "enum": ["free", "pro", "enterprise"],
-          "description": "The user's current subscription tier."
-        },
-        "computeCredits": {
-          "type": "number",
-          "description": "The number of available compute credits for the user."
-        },
-        "purchasedModules": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "description": "A list of one-time purchase modules the user has access to."
+          "description": "Username of the user."
         }
       },
-      "required": ["userId", "email", "subscriptionTier"]
+      "required": [
+        "id",
+        "email",
+        "username"
+      ]
     },
-    "ForgeConfig": {
+    "LLMConfiguration": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "ForgeConfig",
+      "title": "LLMConfiguration",
       "type": "object",
-      "description": "Represents a publicly shared artifact or configuration, like a JAX model or an Agent Tool.",
+      "description": "Represents a saved LLM configuration.",
       "properties": {
-        "configId": {
+        "id": {
           "type": "string",
-          "description": "Unique identifier for the forge configuration."
+          "description": "Unique identifier for the LLMConfiguration entity."
         },
         "userId": {
           "type": "string",
-          "description": "The ID of the user who created this configuration."
-        },
-        "modelType": {
-          "type": "string",
-          "description": "The type of model or tool (e.g., 'JAX_TRANSFORMER', 'AGENT_TOOL')."
-        },
-        "generatedCode": {
-          "type": "string",
-          "description": "The code content of the configuration."
+          "description": "Reference to User. (Relationship: User 1:N LLMConfiguration)"
         },
         "name": {
-          "type": "string"
+          "type": "string",
+          "description": "Name of the LLM configuration."
         },
         "description": {
-          "type": "string"
-        }
-      },
-      "required": ["configId", "userId", "modelType", "generatedCode", "name", "description"]
-    },
-    "CognitiveContext": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "CognitiveContext",
-      "type": "object",
-      "description": "A single strategic thought, justification, or 'Memory' for cognitive retrieval.",
-      "properties": {
-        "content": {
           "type": "string",
-          "description": "The main body of the thought or justification."
+          "description": "Description of the LLM configuration."
         },
-        "tags": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "description": "Contextual tags for retrieval."
-        },
-        "salience": {
-          "type": "number",
-          "description": "A score from 0.0 to 1.0 indicating importance."
-        },
-        "parentId": {
+        "configData": {
           "type": "string",
-          "description": "Optional ID linking this thought to a larger project or configuration."
+          "description": "The LLM configuration data (JSON string)."
         },
-        "last_used": {
+        "createdDate": {
           "type": "string",
+          "description": "Timestamp of LLM configuration creation.",
           "format": "date-time"
-        },
-        "engagement_score": {
-          "type": "number"
         }
       },
-      "required": ["content", "salience"]
+      "required": [
+        "id",
+        "userId",
+        "name",
+        "configData",
+        "createdDate"
+      ]
     }
   },
   "auth": {
@@ -108,23 +74,44 @@
     ]
   },
   "firestore": {
-    "/users/{userId}/user_profiles/{profileId}": {
-      "schema": {
-        "$ref": "#/entities/UserProfile"
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Collection for storing user profiles.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            }
+          ]
+        }
       },
-      "description": "Stores the private user profile, including subscription and credit information."
-    },
-    "/users/{userId}/cognitive_context/{memoryId}": {
-      "schema": {
-        "$ref": "#/entities/CognitiveContext"
-      },
-      "description": "Stores a user's private cognitive memories and strategic thoughts."
-    },
-    "/forge_configs/{configId}": {
-      "schema": {
-        "$ref": "#/entities/ForgeConfig"
-      },
-      "description": "A collection of publicly shared artifacts like JAX models and agent tools."
-    }
+      {
+        "path": "/users/{userId}/llmConfigurations/{llmConfigurationId}",
+        "definition": {
+          "entityName": "LLMConfiguration",
+          "schema": {
+            "$ref": "#/backend/entities/LLMConfiguration"
+          },
+          "description": "Subcollection for storing LLM configurations owned by a specific user.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "llmConfigurationId",
+              "description": "The unique identifier for the LLM configuration."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to ensure Authorization Independence, support required QAPs (Queries and Permissions), and maintain data clarity.  Authorization Independence is achieved by leveraging path-based ownership for `LLMConfiguration` entities, which are owned by users. This means that access control can be enforced based on the path `/users/{userId}/llmConfigurations/{llmConfigurationId}` without requiring `get()` calls to parent documents.  Structural Segregation ensures that all documents within a collection have the same security requirements. We accomplish this by dedicating the `llmConfigurations` subcollection exclusively to LLM configurations owned by a particular user. Access Modeling is used for user-owned data via hierarchical paths. QAPs are supported by this structure because listing configurations for a specific user is a simple query based on the collection group and `userId`."
   }
 }

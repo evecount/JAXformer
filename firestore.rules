@@ -1,47 +1,130 @@
+/**
+ * This ruleset enforces a strict user-ownership security model for the JAXformer application.
+ *
+ * Core Philosophy:
+ * All user-generated data is considered private and is only accessible by the user who created it.
+ * The rules ensure that users cannot see or modify data belonging to other users.
+ *
+ * Data Structure:
+ * The data is organized hierarchically under a top-level `users` collection. Each user's
+ * document (`/users/{userId}`) serves as the root for their private data, such as their
+ * LLM configurations which are stored in a subcollection (`/users/{userId}/llmConfigurations`).
+ *
+ * Key Security Decisions:
+ * - User Enumeration is Disabled: Listing the top-level `/users` collection is prohibited to
+ *   protect user privacy and prevent data scraping.
+ * - Path-Based Security: Authorization is primarily determined by the document path. For example,
+ *   access to `/users/abc/...` is granted only if the authenticated user's ID is 'abc'.
+ *   This is efficient as it avoids extra database reads (`get()` calls) for authorization checks.
+ * - Relational Integrity: On document creation, the rules validate that internal ID fields
+ *   (e.g., `User.id`, `LLMConfiguration.userId`) correctly match the user ID in the document path,
+ *   enforcing data consistency. These IDs are immutable once set.
+ *
+ * Denormalization for Authorization:
+ * The hierarchical structure `/users/{userId}` is a form of denormalization where ownership is
+ * encoded in the path, allowing for fast and simple security rules without needing to read
+ * other documents for authorization context.
+ *
+ * Structural Segregation:
+ * User-specific data (`llmConfigurations`) is stored in a private subcollection under the
+ * user's document. This cleanly separates private data and ensures consistent security rules
+ * can be applied to the entire collection.
+ */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // =========================================================================
-    // HELPER FUNCTIONS
-    // =========================================================================
+    // Helper functions for reusable logic
+    // ------------------------------------
+
+    /**
+     * Checks if a user is authenticated.
+     */
     function isSignedIn() {
       return request.auth != null;
     }
 
+    /**
+     * Checks if the currently authenticated user is the owner of the resource
+     * identified by the provided userId.
+     */
     function isOwner(userId) {
       return isSignedIn() && request.auth.uid == userId;
     }
 
-    // =========================================================================
-    // RULE A: PUBLIC FORGE CONFIGS
-    // =========================================================================
-    match /forge_configs/{configId} {
-      // Anyone can read public, shared configurations.
-      allow read;
-      
-      // Any authenticated user can create a new public configuration.
-      // We must ensure they set themselves as the owner.
-      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
-      
-      // Only the original creator can update or delete their configuration.
-      allow update, delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    /**
+     * Checks for ownership on an existing document. Used for update/delete
+     * to prevent operations on non-existent data.
+     */
+    function isExistingOwner(userId) {
+      return isOwner(userId) && resource != null;
     }
 
-    // =========================================================================
-    // RULE B & C: USER-SPECIFIC DATA (PROFILES & COGNITIVE CONTEXT)
-    // This combines the user-private data rule with the "Antigravity"
-    // backend access rule into a single, secure structure.
-    // =========================================================================
-    match /users/{userId}/{allSubCollections=**} {
-      // A user can read, write, update, and delete anything within their own
-      // data tree. This covers their user_profile, cognitive_context,
-      // and any future private collections. This is the core of our
-      // secure, multi-tenant data model.
-      // This rule also inherently allows our backend service (acting as an
-      // authenticated user via custom tokens) to write to any user's
-      // documents to perform administrative tasks like deducting compute credits.
-      allow read, write: if isOwner(userId);
+    /**
+     * On user document creation, validates that the document's internal `id`
+     * field matches the document's path ID (`userId`).
+     * This enforces relational integrity from the start.
+     */
+    function hasValidUserDataOnCreate(userId) {
+      return request.resource.data.id == userId;
+    }
+
+    /**
+     * On user document update, ensures the internal `id` field is immutable.
+     * This prevents changing the document's fundamental link to the user.
+     */
+    function hasImmutableUserData() {
+      return request.resource.data.id == resource.data.id;
+    }
+
+    /**
+     * On LLM configuration creation, validates the `userId` field in the document
+     * data matches the `userId` from the path.
+     */
+    function hasValidLLMConfigDataOnCreate(userId) {
+      return request.resource.data.userId == userId;
+    }
+
+    /**
+     * On LLM configuration update, ensures the `userId` field is immutable.
+     */
+    function hasImmutableLLMConfigData() {
+      return request.resource.data.userId == resource.data.userId;
+    }
+
+
+    /**
+     * @description Manages user profile documents.
+     * @path /users/{userId}
+     * @allow (get) A user reads their own profile: `auth.uid == 'user_abc'`, `get /users/user_abc`
+     * @allow (create) A new user creates their own profile: `auth.uid == 'user_abc'`, `create /users/user_abc` with `{ id: 'user_abc', ... }`
+     * @deny (list) An attacker tries to list all users in the system.
+     * @deny (update) A user tries to modify another user's profile: `auth.uid == 'user_xyz'`, `update /users/user_abc`
+     * @principle Restricts access to a user's own data tree and prevents user enumeration.
+     */
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId) && hasValidUserDataOnCreate(userId);
+      allow update: if isExistingOwner(userId) && hasImmutableUserData();
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Manages a user's private LLM configurations.
+     * @path /users/{userId}/llmConfigurations/{llmConfigurationId}
+     * @allow (create) A user creates a new config in their own subcollection: `auth.uid == 'user_abc'`, `create /users/user_abc/llmConfigurations/config_123`
+     * @allow (list) A user lists their own configurations: `auth.uid == 'user_abc'`, `list /users/user_abc/llmConfigurations`
+     * @deny (get) A user tries to read a config from another user's profile: `auth.uid == 'user_xyz'`, `get /users/user_abc/llmConfigurations/config_123`
+     * @deny (create) A user tries to create a config in another user's profile: `auth.uid == 'user_xyz'`, `create /users/user_abc/llmConfigurations/config_456`
+     * @principle Enforces strict document ownership within a user's private subcollection.
+     */
+    match /users/{userId}/llmConfigurations/{llmConfigurationId} {
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId) && hasValidLLMConfigDataOnCreate(userId);
+      allow update: if isExistingOwner(userId) && hasImmutableLLMConfigData();
+      allow delete: if isExistingOwner(userId);
     }
   }
 }
