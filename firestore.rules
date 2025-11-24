@@ -2,33 +2,19 @@
  * This ruleset enforces a strict user-ownership security model for the JAXformer application.
  *
  * Core Philosophy:
- * All user-generated data is considered private and is only accessible by the user who created it.
+ * All user-generated data is considered private and is only accessible by the user who created it,
+ * with the exception of public templates which are read-only for everyone.
  * The rules ensure that users cannot see or modify data belonging to other users.
  *
  * Data Structure:
- * The data is organized hierarchically under a top-level `users` collection. Each user's
- * document (`/users/{userId}`) serves as the root for their private data, such as their
- * LLM configurations which are stored in a subcollection (`/users/{userId}/llmConfigurations`).
+ * - /users/{userId}/... : Each user's document serves as the root for their private data.
+ * - /templates/{templateId}: A public collection for community-contributed code templates.
  *
  * Key Security Decisions:
- * - User Enumeration is Disabled: Listing the top-level `/users` collection is prohibited to
- *   protect user privacy and prevent data scraping.
- * - Path-Based Security: Authorization is primarily determined by the document path. For example,
- *   access to `/users/abc/...` is granted only if the authenticated user's ID is 'abc'.
- *   This is efficient as it avoids extra database reads (`get()` calls) for authorization checks.
- * - Relational Integrity: On document creation, the rules validate that internal ID fields
- *   (e.g., `User.id`, `LLMConfiguration.userId`) correctly match the user ID in the document path,
- *   enforcing data consistency. These IDs are immutable once set.
- *
- * Denormalization for Authorization:
- * The hierarchical structure `/users/{userId}` is a form of denormalization where ownership is
- * encoded in the path, allowing for fast and simple security rules without needing to read
- * other documents for authorization context.
- *
- * Structural Segregation:
- * User-specific data (`llmConfigurations`) is stored in a private subcollection under the
- * user's document. This cleanly separates private data and ensures consistent security rules
- * can be applied to the entire collection.
+ * - User Enumeration is Disabled: Listing the top-level `/users` collection is prohibited.
+ * - Path-Based Security: Authorization is primarily determined by the document path.
+ * - Public Read, Private Write: The `/templates` collection is publicly readable but writable
+ *   only by authenticated users, with updates/deletes restricted to the original creator.
  */
 rules_version = '2';
 service cloud.firestore {
@@ -59,11 +45,17 @@ service cloud.firestore {
     function isExistingOwner(userId) {
       return isOwner(userId) && resource != null;
     }
+    
+    /**
+     * Checks if the user trying to update/delete a template is the original creator.
+     */
+    function isTemplateCreator() {
+      return isSignedIn() && request.auth.uid == resource.data.creatorId;
+    }
 
     /**
      * On user document creation, validates that the document's internal `id`
      * field matches the document's path ID (`userId`).
-     * This enforces relational integrity from the start.
      */
     function hasValidUserDataOnCreate(userId) {
       return request.resource.data.id == userId;
@@ -71,7 +63,6 @@ service cloud.firestore {
 
     /**
      * On user document update, ensures the internal `id` field is immutable.
-     * This prevents changing the document's fundamental link to the user.
      */
     function hasImmutableUserData() {
       return request.resource.data.id == resource.data.id;
@@ -95,12 +86,6 @@ service cloud.firestore {
 
     /**
      * @description Manages user profile documents.
-     * @path /users/{userId}
-     * @allow (get) A user reads their own profile: `auth.uid == 'user_abc'`, `get /users/user_abc`
-     * @allow (create) A new user creates their own profile: `auth.uid == 'user_abc'`, `create /users/user_abc` with `{ id: 'user_abc', ... }`
-     * @deny (list) An attacker tries to list all users in the system.
-     * @deny (update) A user tries to modify another user's profile: `auth.uid == 'user_xyz'`, `update /users/user_abc`
-     * @principle Restricts access to a user's own data tree and prevents user enumeration.
      */
     match /users/{userId} {
       allow get: if isOwner(userId);
@@ -112,12 +97,6 @@ service cloud.firestore {
 
     /**
      * @description Manages a user's private LLM configurations.
-     * @path /users/{userId}/llmConfigurations/{llmConfigurationId}
-     * @allow (create) A user creates a new config in their own subcollection: `auth.uid == 'user_abc'`, `create /users/user_abc/llmConfigurations/config_123`
-     * @allow (list) A user lists their own configurations: `auth.uid == 'user_abc'`, `list /users/user_abc/llmConfigurations`
-     * @deny (get) A user tries to read a config from another user's profile: `auth.uid == 'user_xyz'`, `get /users/user_abc/llmConfigurations/config_123`
-     * @deny (create) A user tries to create a config in another user's profile: `auth.uid == 'user_xyz'`, `create /users/user_abc/llmConfigurations/config_456`
-     * @principle Enforces strict document ownership within a user's private subcollection.
      */
     match /users/{userId}/llmConfigurations/{llmConfigurationId} {
       allow get: if isOwner(userId);
@@ -125,6 +104,18 @@ service cloud.firestore {
       allow create: if isOwner(userId) && hasValidLLMConfigDataOnCreate(userId);
       allow update: if isExistingOwner(userId) && hasImmutableLLMConfigData();
       allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Manages the public marketplace of JAX templates.
+     * @allow (read) Anyone can read the list of templates.
+     * @allow (create) Any authenticated user can create a new template.
+     * @allow (update, delete) Only the original creator can modify or delete their own template.
+     */
+    match /templates/{templateId} {
+      allow read: if true;
+      allow create: if isSignedIn() && request.resource.data.creatorId == request.auth.uid;
+      allow update, delete: if isTemplateCreator();
     }
   }
 }
