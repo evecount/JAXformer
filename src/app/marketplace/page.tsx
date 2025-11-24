@@ -41,6 +41,7 @@ import { saveTemplate, Template } from '@/services/template-service';
 import React from 'react';
 import { collection } from 'firebase/firestore';
 import Link from 'next/link';
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 function TemplateCard({ template }: { template: WithId<Template> }) {
   const useTemplateLink = `/pipeline?templateName=${encodeURIComponent(template.name)}&templateDescription=${encodeURIComponent(template.description)}&templateCode=${encodeURIComponent(template.jaxCode)}`;
@@ -199,67 +200,20 @@ function ContributeTemplateDialog() {
             add your template to the marketplace.
           </DialogDescription>
         </DialogHeader>
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-            <FormField
-              control={form.control}
-              name="name"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Template Name</FormLabel>
-                  <FormControl>
-                    <Input
-                      placeholder="e.g., TPU-Optimized Attention"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="description"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Description</FormLabel>
-                  <FormControl>
-                    <Textarea
-                      placeholder="Describe what your template does and why it's valuable."
-                      className="resize-y"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="jaxCode"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>JAX/FLAX Code</FormLabel>
-                  <FormControl>
-                    <Textarea
-                      placeholder="Paste your full JAX/FLAX code snippet here."
-                      className="font-code min-h-[150px] resize-y"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <div className="grid grid-cols-2 gap-4">
+        <ScrollArea className="max-h-[70vh] p-4">
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 pr-6">
               <FormField
                 control={form.control}
-                name="price"
+                name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Price ($)</FormLabel>
+                    <FormLabel>Template Name</FormLabel>
                     <FormControl>
-                      <Input type="number" placeholder="e.g., 49" {...field} />
+                      <Input
+                        placeholder="e.g., TPU-Optimized Attention"
+                        {...field}
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -267,36 +221,85 @@ function ContributeTemplateDialog() {
               />
               <FormField
                 control={form.control}
-                name="timeSaved"
+                name="description"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Est. Time Saved</FormLabel>
+                    <FormLabel>Description</FormLabel>
                     <FormControl>
-                      <Input placeholder="e.g., 20+ hours" {...field} />
+                      <Textarea
+                        placeholder="Describe what your template does and why it's valuable."
+                        className="resize-y"
+                        {...field}
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
-            </div>
-            <DialogFooter>
-              <Button
-                type="submit"
-                disabled={isSubmitting || !user}
-                className="w-full sm:w-auto"
-              >
-                {isSubmitting
-                  ? 'Submitting...'
-                  : 'Submit to Marketplace'}
-              </Button>
-            </DialogFooter>
-            {!user && !isUserLoading && (
-              <p className="text-xs text-center text-destructive">
-                Please sign in to contribute a template.
-              </p>
-            )}
-          </form>
-        </Form>
+              <FormField
+                control={form.control}
+                name="jaxCode"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>JAX/FLAX Code</FormLabel>
+                    <FormControl>
+                      <Textarea
+                        placeholder="Paste your full JAX/FLAX code snippet here."
+                        className="font-code min-h-[150px] resize-y"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <div className="grid grid-cols-2 gap-4">
+                <FormField
+                  control={form.control}
+                  name="price"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Price ($)</FormLabel>
+                      <FormControl>
+                        <Input type="number" placeholder="e.g., 49" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="timeSaved"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Est. Time Saved</FormLabel>
+                      <FormControl>
+                        <Input placeholder="e.g., 20+ hours" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+              <DialogFooter>
+                <Button
+                  type="submit"
+                  disabled={isSubmitting || !user}
+                  className="w-full sm:w-auto"
+                >
+                  {isSubmitting
+                    ? 'Submitting...'
+                    : 'Submit to Marketplace'}
+                </Button>
+              </DialogFooter>
+              {!user && !isUserLoading && (
+                <p className="text-xs text-center text-destructive">
+                  Please sign in to contribute a template.
+                </p>
+              )}
+            </form>
+          </Form>
+        </ScrollArea>
       </DialogContent>
     </Dialog>
   );
