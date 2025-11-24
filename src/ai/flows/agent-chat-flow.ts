@@ -5,12 +5,7 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
-import {
-  defineTool,
-  GENKIT_CLIENT_HEADER,
-  getFlow,
-  runFlow,
-} from 'genkit/client';
+import { defineTool } from 'genkit';
 
 // Define schemas for chat interaction
 const ChatMessageSchema = z.object({
@@ -34,14 +29,9 @@ export type AgentChatOutput = z.infer<typeof AgentChatOutputSchema>;
 export async function agentChat(
   input: AgentChatInput
 ): Promise<AgentChatOutput> {
-  const agentChatFlow = getFlow('agentChatFlow');
-
-  const result = await runFlow(agentChatFlow, input, {
-    headers: { [GENKIT_CLIENT_HEADER]: 'agentChat' },
-  });
-
+  const result = await agentChatFlow(input);
   return {
-    message: result.output!,
+    message: result,
   };
 }
 
@@ -49,7 +39,7 @@ export async function agentChat(
  * This is the core agentic flow. It dynamically creates a tool based on the
  * provided JSON definition and makes it available to the LLM.
  */
-ai.defineFlow(
+const agentChatFlow = ai.defineFlow(
   {
     name: 'agentChatFlow',
     inputSchema: AgentChatInputSchema,
