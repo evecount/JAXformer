@@ -5,13 +5,6 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { Rocket, Server, Workflow } from 'lucide-react';
 
-const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
-  <section className="mb-8">
-    <h2 className="text-2xl font-semibold tracking-tight mb-4">{title}</h2>
-    {children}
-  </section>
-);
-
 export default function DeployingJaxModelPage() {
   return (
     <div className="flex flex-col w-full bg-background">
@@ -30,13 +23,15 @@ export default function DeployingJaxModelPage() {
 
           <Separator className="my-8" />
 
-          <Section title="The Deployment Challenge">
+          <section className="mb-8">
+            <h2 className="text-2xl font-semibold tracking-tight mb-4">The Deployment Challenge</h2>
             <p>
               You've generated the code, tweaked the hyperparameters, and understand the architecture. Now what? Getting a trained model from your development environment to a production-ready, scalable API can be a complex process involving infrastructure provisioning, dependency management, and performance monitoring.
             </p>
-          </Section>
+          </section>
 
-          <Section title="JAXforge's Simplified Workflow">
+          <section className="mb-8">
+            <h2 className="text-2xl font-semibold tracking-tight mb-4">JAXforge's Simplified Workflow</h2>
             <p>
               Our platform is designed to make this last step as seamless as the first. We handle the heavy lifting so you can focus on what matters: your model's logic.
             </p>
@@ -58,8 +53,9 @@ export default function DeployingJaxModelPage() {
                 </CardContent>
               </Card>
             </div>
-          </Section>
-           <Section title="The Path to Production">
+          </section>
+           <section className="mb-8">
+            <h2 className="text-2xl font-semibold tracking-tight mb-4">The Path to Production</h2>
             <Card className="bg-muted/30">
                 <CardHeader>
                     <CardTitle className="flex items-center gap-2 text-xl"><Rocket className="w-8 h-8 text-chart-3" />Your Journey with JAXforge</CardTitle>
@@ -73,4 +69,7 @@ export default function DeployingJaxModelPage() {
             </Card>
            </section>
         </article>
-      
+      </main>
+    </div>
+  );
+}
