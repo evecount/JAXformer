@@ -1,3 +1,4 @@
+
 {
   "entities": {
     "User": {
@@ -27,44 +28,48 @@
       ]
     },
     "LLMConfiguration": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "LLMConfiguration",
+      "title": "LLMConfiguration (Pipeline Contract)",
       "type": "object",
-      "description": "Represents a saved LLM configuration.",
+      "description": "Represents a saved pipeline artifact, linking it to the specific stage specification it contains.",
       "properties": {
         "id": {
           "type": "string",
-          "description": "Unique identifier for the LLMConfiguration entity."
+          "description": "Unique artifact identifier."
         },
         "userId": {
           "type": "string",
-          "description": "Reference to User. (Relationship: User 1:N LLMConfiguration)"
+          "description": "Owner of the configuration."
         },
         "name": {
           "type": "string",
-          "description": "Name of the LLM configuration."
+          "description": "Name of the artifact (e.g., 'Financial-NetWorth-Tool')."
         },
         "description": {
           "type": "string",
-          "description": "Description of the LLM configuration."
+          "description": "Description of the artifact."
+        },
+        "configType": {
+          "type": "string",
+          "description": "CRITICAL: The type of specification contained in configData (e.g., JAXFORGE_MODEL, TOOLFORGE_INTEGRATION)."
         },
         "configData": {
-          "type": "string",
-          "description": "The LLM configuration data (JSON string)."
+          "type": "object",
+          "description": "The payload containing the specialized Forge Specification.",
+          "oneOf": [
+            { "$ref": "#/entities/JAXforgeSpec" },
+            { "$ref": "#/entities/ToolForgeSpec" },
+            { "$ref": "#/entities/AgentForgeSpec" },
+            { "$ref": "#/entities/DeployForgeSpec" },
+            { "$ref": "#/entities/FeedbackLoopSpec" },
+            { "$ref": "#/entities/GovernForgeSpec" }
+          ]
         },
         "createdDate": {
           "type": "string",
-          "description": "Timestamp of LLM configuration creation.",
           "format": "date-time"
         }
       },
-      "required": [
-        "id",
-        "userId",
-        "name",
-        "configData",
-        "createdDate"
-      ]
+      "required": ["id", "userId", "name", "configType", "configData", "createdDate"]
     },
     "CognitiveContext": {
       "title": "Cognitive Context",
@@ -328,4 +333,6 @@
     "reasoning": "The Firestore structure is designed to ensure Authorization Independence, support required QAPs (Queries and Permissions), and maintain data clarity.  Authorization Independence is achieved by leveraging path-based ownership for `LLMConfiguration` entities, which are owned by users. This means that access control can be enforced based on the path `/users/{userId}/llmConfigurations/{llmConfigurationId}` without requiring `get()` calls to parent documents.  Structural Segregation ensures that all documents within a collection have the same security requirements. We accomplish this by dedicating the `llmConfigurations` subcollection exclusively to LLM configurations owned by a particular user. Access Modeling is used for user-owned data via hierarchical paths. QAPs are supported by this structure because listing configurations for a specific user is a simple query based on the collection group and `userId`."
   }
 }
+    
+
     
