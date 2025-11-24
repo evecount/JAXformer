@@ -11,19 +11,6 @@ import {
   TableRow,
 } from '@/components/ui/table';
 
-const Section = ({
-  title,
-  children,
-}: {
-  title:string;
-  children: React.ReactNode;
-}) => (
-  <section className="mb-12">
-    <h2 className="text-3xl font-semibold tracking-tight mb-6">{title}</h2>
-    {children}
-  </section>
-);
-
 export default function CompendiumPage() {
   return (
     <div className="flex flex-col w-full bg-background">
@@ -43,7 +30,8 @@ export default function CompendiumPage() {
 
           <Separator className="my-12" />
 
-          <Section title="Phase 1: Problem Definition & Data Sourcing">
+          <section className="mb-12">
+            <h2 className="text-3xl font-semibold tracking-tight mb-6">Phase 1: Problem Definition & Data Sourcing</h2>
             <div className="overflow-x-auto">
               <Table>
                 <TableHeader>
@@ -76,9 +64,10 @@ export default function CompendiumPage() {
                 </TableBody>
               </Table>
             </div>
-          </Section>
+          </section>
 
-          <Section title="Phase 2: Core Model and Tool Development">
+          <section className="mb-12">
+             <h2 className="text-3xl font-semibold tracking-tight mb-6">Phase 2: Core Model and Tool Development</h2>
              <div className="overflow-x-auto">
               <Table>
                 <TableHeader>
@@ -119,7 +108,8 @@ export default function CompendiumPage() {
             </div>
           </section>
 
-          <Section title="Phase 3: Assembly, Deployment, and Maintenance">
+          <section className="mb-12">
+             <h2 className="text-3xl font-semibold tracking-tight mb-6">Phase 3: Assembly, Deployment, and Maintenance</h2>
              <div className="overflow-x-auto">
               <Table>
                 <TableHeader>
