@@ -147,7 +147,7 @@ export default function CompendiumPage() {
                     <TableCell className="font-semibold">Agent Feedback Loop</TableCell>
                     <TableCell>Q Tutor / Cognitive Data Collection</TableCell>
                     <TableCell>Reinforcement Learning from Human Feedback (RLHF) & Data Instrumentation</TableCell>
-                    <TableCell>Collecting data points on user satisfaction and successful tool calls to continuously refine the agent's behavior.</TableCell>
+                    <TableCell>Collecting data points on user satisfaction and successful tool calls to continuously refine the agent's behavior over time.</TableCell>
                   </TableRow>
                 </TableBody>
               </Table>
