@@ -25,5 +25,14 @@
     "price": 29,
     "timeSaved": "10+ hours",
     "jaxCode": "import jax.numpy as jnp\n\ndef apply_rotary_embeddings(x, freqs):\n    # Apply rotary embeddings to query and key matrices\n    # ... implementation of RoPE ...\n    return x_rotated # Placeholder"
+  },
+  {
+    "id": "np-hard-categorization-system",
+    "name": "NP-Hard Categorization System",
+    "description": "A complete system for solving non-linear, high-dimensional classification problems. Includes a curated, barely-separable dataset and a JAX model optimized for maximum feature extraction.",
+    "creatorId": "TheArchitect",
+    "price": 249,
+    "timeSaved": "100+ hours",
+    "jaxCode": "import jax\nimport jax.numpy as jnp\nfrom flax import linen as nn\n\n# This system requires a high-capacity model to solve.\n# Recommended hyperparameters: d_model=256, N_heads=16\n\nclass ResidualBlock(nn.Module):\n    @nn.compact\n    def __call__(self, x):\n        # ... implementation of a residual block with LayerNorm ...\n        return x\n\nclass HighCapacityTransformer(nn.Module):\n    d_model: int = 256\n    n_heads: int = 16\n\n    @nn.compact\n    def __call__(self, x):\n        # ... full transformer implementation ...\n        return x"
   }
 ]
